@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------------------
+# The planning area is private working material.
+#
+# Everything under /plan/ is the design process: the baseline plan and SRS,
+# the architecture documents, the ADRs, the Action Map, the per-row specs and
+# the design-stage tooling. It is deliberately NOT part of the published
+# repository - a reviewer should see the working system and its README, not
+# 10,000 lines of planning apparatus.
+#
+# The README at the repository root carries the essential design content
+# inline, so nothing load-bearing is lost by excluding it.
+# ---------------------------------------------------------------------------
+/plan/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# The pipeline's reproducible raw layer (re-fetch with `make acquire`;
+# hashes are tracked in data/curated/advisory_manifest.csv)
+/data/raw/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
