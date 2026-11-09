@@ -129,6 +129,7 @@ Each was made against a stated constraint and confirmed by an observable check.
 |---|---|---|
 | **Planetary Computer STAC + local `rasterio`** for the satellite layer | No account, no quota, no activation delay, no credentials in CI — and the index, phenology and water maths stay **in this repository**, unit-tested | Google Earth Engine: since 27 Apr 2026 every noncommercial project runs on a monthly EECU quota with a mandatory tier selection; it also needs a second language (JavaScript) and hides the maths server-side. GEE is retained as a documented optional fast path. |
 | **Multi-tile, multi-orbit mosaic** with per-pixel validity masks | A single Sentinel-2 pass covers only ~64 % of the district AOI — the rest is genuine swath-edge nodata | A single-tile median composite is silently built on partial coverage and biases the phenology fit. |
+| **Every scene warped onto one district grid** with Rasterio's `WarpedVRT` | Scenes from different MGRS tiles have different origins; a common 10 m EPSG:32644 grid makes the composite a straight `nanmedian` over the stack | Hand-written pixel-offset arithmetic between tiles — an off-by-one waiting to happen |
 | **Self-hosted vector basemap** (geoBoundaries ADM1/ADM2) | Zero network requests at view time; no API key; the basemap geometry *is* the choropleth geometry | OSM/Mapbox tiles: break the offline requirement, and the commercial ones need a key in a public repo. |
 | **No frontend framework, no build step** | `site/` is committed as-is and published verbatim; no npm supply chain; one code path for `file://` and Pages | React/Vue + Vite: a lockfile, a toolchain and a `dist/` for a seven-view static site. |
 | **Makefile + a thin CLI** | Seven linear stages need no DAG engine | Airflow / Prefect / Dagster / dbt / Spark: heavyweight orchestration explicitly ruled out for this scope. |
@@ -161,6 +162,14 @@ real build time.
    days**. Because GSL ≥ 90 days is a *delineation criterion*, the fitted curve would silently
    remove real cotton fields. GSL is therefore taken from threshold crossings on the **observed**
    composite series; the fitted logistic supplies onset-of-greenness and peak.
+
+4. **Library APIs, checked against current documentation.** Every library in the stack was
+   re-verified against its live docs rather than recalled, and ten corrections followed — among
+   them: the Plotly `basic` bundle carries only bar/pie/scatter, so the `cartesian` bundle is
+   required for the validation panel's box plots and histograms; `curve_fit` with bounds uses
+   the trust-region reflective method, not Levenberg–Marquardt; and
+   `HistGradientBoostingClassifier` disables early stopping below 10,000 samples, which this
+   dataset's ~1,800 rows falls under.
 
 ---
 
