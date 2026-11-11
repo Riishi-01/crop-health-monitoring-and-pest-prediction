@@ -1,0 +1,22 @@
+{
+  "categories": {
+    "advisories": {
+      "bytes": 245147188,
+      "files": 374
+    },
+    "auxiliary": {
+      "bytes": 185764077,
+      "files": 163
+    },
+    "satellite": {
+      "bytes": 11040103129,
+      "files": 48
+    }
+  },
+  "reserved": {
+    "advisories": {},
+    "auxiliary": {},
+    "satellite": {}
+  },
+  "total_bytes": 12884901888
+}

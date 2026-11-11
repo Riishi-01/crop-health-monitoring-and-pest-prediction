@@ -1,0 +1,2 @@
+district,mapped_ha,official_cotton_ha,official_total_cropped_ha,official_geographical_ha,pct_diff_vs_cotton,pct_diff_vs_total_cropped,data_limited,note
+warangal,80707.3,74115.0,232811.0,340414.0,8.9,-65.3,false,the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have

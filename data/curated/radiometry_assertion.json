@@ -1,0 +1,95 @@
+{
+  "district": "warangal",
+  "generated_utc": "2026-11-11T18:11:09Z",
+  "strong_median_ndvi": 0.7382,
+  "strong_median_red": 0.0522,
+  "strong_ndvi_ok": true,
+  "strong_ok": true,
+  "strong_reason": "pass",
+  "strong_red_ok": true,
+  "strong_window": 12,
+  "strong_window_is_peak_season": true,
+  "vegetation_filter_fired": true,
+  "windows": {
+    "0": {
+      "fraction_reflectance_le_1.05": 0.999998,
+      "median_ndvi": 0.6128,
+      "median_red": 0.0734,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 1960427,
+      "weak_ok": true
+    },
+    "1": {
+      "fraction_reflectance_le_1.05": 0.999996,
+      "median_ndvi": 0.6216,
+      "median_red": 0.0726,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 2151127,
+      "weak_ok": true
+    },
+    "10": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.6243,
+      "median_red": 0.074,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 8849965,
+      "weak_ok": true
+    },
+    "11": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.7076,
+      "median_red": 0.0555,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 40508906,
+      "weak_ok": true
+    },
+    "12": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.7382,
+      "median_red": 0.0522,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 48249668,
+      "weak_ok": true
+    },
+    "13": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.7242,
+      "median_red": 0.0536,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 50656857,
+      "weak_ok": true
+    },
+    "14": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.6785,
+      "median_red": 0.0647,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 26301896,
+      "weak_ok": true
+    },
+    "15": {
+      "fraction_reflectance_le_1.05": 0.999999,
+      "median_ndvi": 0.6344,
+      "median_red": 0.0622,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 6709682,
+      "weak_ok": true
+    },
+    "16": {
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.6691,
+      "median_red": 0.0568,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 40679129,
+      "weak_ok": true
+    },
+    "7": {
+      "fraction_reflectance_le_1.05": 0.999996,
+      "median_ndvi": 0.6572,
+      "median_red": 0.0642,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 34937990,
+      "weak_ok": true
+    }
+  }
+}

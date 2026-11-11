@@ -1,0 +1,65 @@
+PY ?= .venv/bin/python
+PIP ?= .venv/bin/pip
+DISTRICT ?= warangal
+WINDOW ?= 0
+
+.DEFAULT_GOAL := help
+.PHONY: help install acquire advisories geo index plan composite spatial classify goal budget test verify validate publish all serve clean-dist
+
+help: ## Show this help
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
+
+install: ## Create the venv and install the package
+	python3 -m venv .venv
+	$(PIP) install --quiet --upgrade pip
+	$(PIP) install --quiet -e ".[dev]"
+
+advisories: ## Scrape the CICR advisory corpus (network)
+	$(PY) -m cotton_ews advisories
+
+geo: ## Resolve the district AOIs (network, once)
+	$(PY) -m cotton_ews geo
+
+index: ## Build the satellite scene index (network)
+	$(PY) -m cotton_ews index --district $(DISTRICT)
+
+plan: ## Build the budget-aware batch plan (no network)
+	$(PY) -m cotton_ews plan --district $(DISTRICT)
+
+composite: ## Run the batch plan: read, mask, composite (network)
+	$(PY) -m cotton_ews composite --district $(DISTRICT)
+
+spatial: ## Indices, delineation, field polygons (offline)
+	$(PY) -m cotton_ews spatial --district $(DISTRICT)
+
+classify: ## The per-pixel crop classification (offline)
+	$(PY) -m cotton_ews classify --district $(DISTRICT)
+
+acquire: advisories geo index ## Everything that needs the network
+
+goal: ## Print the goal state, the budget and the task table
+	$(PY) -m cotton_ews goal
+
+budget: ## Print the byte ledger
+	$(PY) -m cotton_ews budget
+
+test: ## Run the test suite
+	$(PY) -m pytest -q
+
+verify: ## Verify a composite against an independent direct read
+	$(PY) tools/verify_composite.py --district $(DISTRICT) --window $(WINDOW)
+
+validate: ## Schema-validate every artefact
+	$(PY) -m cotton_ews validate
+
+publish: ## data/curated -> site/data/*.js
+	$(PY) -m cotton_ews publish
+
+all: ## Everything offline against the cached raw layer
+	$(PY) -m cotton_ews all
+
+serve: ## Serve site/ at http://localhost:8000
+	$(PY) -m http.server --directory site 8000
+
+clean-dist: ## Remove the composites (keeps the ledger and the index)
+	rm -rf data/raw/composite

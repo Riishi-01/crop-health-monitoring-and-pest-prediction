@@ -1,0 +1,55 @@
+{
+  "goal": "G1",
+  "sessions": [],
+  "tasks": {
+    "S1.1": {
+      "artefact": null,
+      "note": "package + Makefile + pyproject + config/aoi.yaml",
+      "status": "done",
+      "updated_utc": "2026-11-10T12:34:58Z"
+    },
+    "S1.2": {
+      "artefact": null,
+      "note": "ledger refuses over-cap reads; 12/12 tests green",
+      "status": "done",
+      "updated_utc": "2026-11-10T12:34:58Z"
+    },
+    "S1.3": {
+      "artefact": null,
+      "note": "216 links -> 189 PDFs (125 MB); 27 unreachable on a dead host; 170 windows parsed",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S1.4": {
+      "artefact": null,
+      "note": "6/6 AOIs resolved in EPSG:32644, 0.00% area deviation",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S1.5": {
+      "artefact": null,
+      "note": "90 scenes indexed; phase-1 plan = 31 scenes / 13 windows / 3.87 GiB",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S1.6": {
+      "artefact": null,
+      "note": "parallel resumable reader; verified against a direct read (|diff| = 0.000000)",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S1.7": {
+      "artefact": null,
+      "note": "indices + delineation + field polygons implemented and run end-to-end",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S1.8": {
+      "artefact": null,
+      "note": "run_state.json + `make goal`",
+      "status": "done",
+      "updated_utc": "2026-11-10T13:51:45Z"
+    }
+  },
+  "updated_utc": "2026-11-10T13:51:45Z"
+}

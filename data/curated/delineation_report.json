@@ -1,0 +1,163 @@
+{
+  "aoi": {
+    "aoi_area_ha": 304729.1,
+    "aoi_share_of_grid_pct": 53.7,
+    "grid_area_ha": 567564.5,
+    "mask_area_in_aoi_ha": 112393.2,
+    "note": "the analysis grid is the AOI's bounding box, so ~46 % of the grid is outside the district; every area here is clipped to the polygon"
+  },
+  "area_in_blocks_ha": 34887.3,
+  "area_in_fields_ha": 45820.1,
+  "area_reconciliation": {
+    "data_limited": "false",
+    "district": "warangal",
+    "mapped_ha": 80707.3,
+    "note": "the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have",
+    "official_cotton_ha": 74115.0,
+    "official_geographical_ha": 340414.0,
+    "official_total_cropped_ha": 232811.0,
+    "pct_diff_vs_cotton": 8.9,
+    "pct_diff_vs_total_cropped": -65.3
+  },
+  "artefacts": [
+    "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_geometry.geojson",
+    "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_table.csv",
+    "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_series.csv"
+  ],
+  "candidate_pixels": 53055705,
+  "contiguous_cropland_blocks": 499,
+  "delineation": {
+    "components": 55193,
+    "largest_component_ha": 1577.0,
+    "note": "the threshold mask is a mesh, not a set of parcels: one-pixel bunds, tracks and canal edges join neighbouring fields. The morphological opening breaks those bridges; the size floor compensates for the erosion it performs. Both are configurable and both are reported.",
+    "opening_iterations": 1,
+    "report_floors": {
+      "0.5": {
+        "area_ha": 72228.4,
+        "components": 18323
+      },
+      "1.0": {
+        "area_ha": 66401.9,
+        "components": 9947
+      }
+    },
+    "retain_min_area_ha": 0.1,
+    "retain_min_pixels": 10
+  },
+  "district": "warangal",
+  "fields": 55193,
+  "fields_within_the_max_field_size": 54694,
+  "generated_utc": "2026-11-11T18:16:23Z",
+  "gsl_passing": 38796959,
+  "low_confidence_windows": [
+    10,
+    15
+  ],
+  "max_field_ha_limit": 20.0,
+  "phenology": {
+    "hole_note": "the 2026 record has no observation in these windows; the onset of a crop that greened up inside them is reconstructed by interpolation, not by the first observed crossing",
+    "lambda": 0.3,
+    "method": "the Whittaker upper envelope on the per-pixel NDVI series, with the start of season taken at a fraction of the pixel's own seasonal amplitude and interpolated in time",
+    "missing_windows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      17,
+      18
+    ],
+    "sos_before_record_ha": 209035.1,
+    "sos_hidden_by_hole_ha": 0.0,
+    "sos_missing_ha": 259265.4,
+    "sos_observed_ha": 62256.6,
+    "windows": [
+      0,
+      1,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "radiometry": {
+    "strong_median_ndvi": 0.7382,
+    "strong_median_red": 0.0522,
+    "strong_ok": true,
+    "strong_reason": "pass",
+    "strong_window": 12,
+    "strong_window_is_peak_season": true,
+    "vegetation_filter_fired": true
+  },
+  "size_note": "a connected component above the maximum field size is a contiguous block of cropland, not a field: 10 m imagery cannot resolve a boundary inside a homogeneous crop, so individual fields need 0.5-2 m imagery or a published field-boundary layer",
+  "sos_passing": 27738213,
+  "total_field_area_ha": 80707.34,
+  "windows_clear_fraction": {
+    "0": 0.9967,
+    "1": 0.8671,
+    "10": 0.2984,
+    "11": 0.8031,
+    "12": 0.9364,
+    "13": 0.9892,
+    "14": 0.5443,
+    "15": 0.1478,
+    "16": 0.9695,
+    "7": 0.9489
+  },
+  "windows_used": [
+    0,
+    1,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "worldcover": {
+    "area_adjusted": {
+      "area_difference_ha": -148394.0,
+      "area_difference_pct": -69.17,
+      "confidence": 0.95,
+      "confidence_interval_ha": [
+        66089.5,
+        66166.8
+      ],
+      "mapped_area_ha": 66128.1,
+      "ok": true,
+      "reference_area_ha": 214522.1,
+      "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+      "standard_error_ha": 19.7,
+      "strata": {
+        "mapped_and_cropland": 6612815,
+        "mapped_not_cropland": 4626501,
+        "not_mapped_cropland": 14839400,
+        "not_mapped_not_cropland": 30677732
+      }
+    },
+    "f1": 0.4046,
+    "generated_utc": "2026-11-11T18:16:23Z",
+    "inside_the_aoi": {
+      "both_ha": 66128.1,
+      "our_cropland_ha": 112393.2,
+      "our_only_ha": 46265.0,
+      "worldcover_cropland_ha": 214522.1,
+      "worldcover_only_ha": 148394.0
+    },
+    "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+    "precision": 0.5884,
+    "precision_denominator": 11239316,
+    "precision_denominator_ha": 112393.2,
+    "recall": 0.3083,
+    "recall_denominator": 21452215,
+    "recall_denominator_ha": 214522.1
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "areas": {
+    "cotton": {
+      "area_ha": 23592.2,
+      "pixels": 2359221
+    },
+    "domain": {
+      "area_ha": 232039.9,
+      "pixels": 23203987
+    },
+    "maize": {
+      "area_ha": 53764.4,
+      "pixels": 5376445
+    },
+    "other": {
+      "area_ha": 56442.4,
+      "pixels": 5644240
+    },
+    "paddy": {
+      "area_ha": 96587.1,
+      "pixels": 9658711
+    },
+    "unclassified": {
+      "area_ha": 1653.7,
+      "pixels": 165370
+    }
+  },
+  "assignment": {
+    "0": 4,
+    "1": 1,
+    "2": 2,
+    "3": 3
+  },
+  "assignment_reasons": {
+    "0": "the weakest canopy: the peak NDVI is only 0.673 and the red-edge index is 0.404, with a red reflectance of 0.071 - the canopy never closes, so it is a degraded or fallow field, not a crop",
+    "1": "the highest red-edge index (0.588, against 0.571 for the next cluster): the red edge rises with the age of the canopy, and the peak date cannot separate the crops - the district's peak-date histogram is unimodal",
+    "2": "the highest moisture index (0.605) among the remaining clusters: it is irrigated, and it is the only one of the three that is",
+    "3": "the earliest peak (day 120) and the shortest growing season (90 days): sown in June and harvested in September, while the other crops stand"
+  },
+  "cluster_statistics": {
+    "0": {
+      "gsl_days": 120.0,
+      "n": 97331,
+      "ndmi": 0.39826950430870056,
+      "ndre": 0.4039347767829895,
+      "peak_doy": 110.0,
+      "peak_ndvi": 0.672613263130188,
+      "peak_red": 0.07129999995231628
+    },
+    "1": {
+      "gsl_days": 60.0,
+      "n": 40553,
+      "ndmi": 0.6219966411590576,
+      "ndre": 0.5881959795951843,
+      "peak_doy": 130.0,
+      "peak_ndvi": 0.8331479430198669,
+      "peak_red": 0.031599998474121094
+    },
+    "2": {
+      "gsl_days": 90.0,
+      "n": 166410,
+      "ndmi": 0.6053463220596313,
+      "ndre": 0.5707951784133911,
+      "peak_doy": 120.0,
+      "peak_ndvi": 0.8230397701263428,
+      "peak_red": 0.03949999809265137
+    },
+    "3": {
+      "gsl_days": 90.0,
+      "n": 92912,
+      "ndmi": 0.5340092778205872,
+      "ndre": 0.5123124122619629,
+      "peak_doy": 120.0,
+      "peak_ndvi": 0.7859517335891724,
+      "peak_red": 0.04569999873638153
+    }
+  },
+  "district": "warangal",
+  "features": [
+    "peak_ndvi",
+    "peak_doy",
+    "amplitude",
+    "sos_doy",
+    "gsl_days",
+    "n_above",
+    "peak_red",
+    "ndre",
+    "ndmi",
+    "sos_before_record"
+  ],
+  "generated_utc": "2026-11-11T20:54:53Z",
+  "k": 4,
+  "method": "unsupervised clustering of the per-pixel phenological and spectral features; the cluster-to-crop assignment is made by published spectral and phenological rules, never by matching the official areas",
+  "note": "the classification is unsupervised: there is no crop-level ground truth in the project, so the official crop areas are a post-hoc check and the headline metric is the WorldCover agreement of the cropland domain",
+  "official_area_check": {
+    "caveat": "a post-hoc check: the crop names were assigned from the pixels, never from these areas",
+    "crops": {
+      "cotton": {
+        "difference_ha": -50522.8,
+        "difference_pct": -68.2,
+        "mapped_ha": 23592.2,
+        "official_ha": 74115.0
+      },
+      "maize": {
+        "difference_ha": 14733.4,
+        "difference_pct": 37.7,
+        "mapped_ha": 53764.4,
+        "official_ha": 39031.0
+      },
+      "paddy": {
+        "difference_ha": 39922.1,
+        "difference_pct": 70.5,
+        "mapped_ha": 96587.1,
+        "official_ha": 56665.0
+      }
+    },
+    "source": "Telangana government district profile, IPASS (ipass.telangana.gov.in)",
+    "year": "2016-17 (the district profile's own vintage)"
+  },
+  "raster": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/crop_class.tif",
+  "sample_pixels": 397206,
+  "silhouette": 0.2373,
+  "silhouette_by_k": {
+    "3": 0.2061,
+    "4": 0.2373,
+    "5": 0.2126,
+    "6": 0.2185,
+    "7": 0.2282
+  }
+}

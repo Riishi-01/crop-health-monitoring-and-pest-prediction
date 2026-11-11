@@ -1,0 +1,76 @@
+{
+  "area_adjusted": {
+    "area_difference_ha": -148394.0,
+    "area_difference_pct": -69.17,
+    "confidence": 0.95,
+    "confidence_interval_ha": [
+      66089.5,
+      66166.8
+    ],
+    "mapped_area_ha": 66128.1,
+    "ok": true,
+    "reference_area_ha": 214522.1,
+    "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+    "standard_error_ha": 19.7,
+    "strata": {
+      "mapped_and_cropland": 6612815,
+      "mapped_not_cropland": 4626501,
+      "not_mapped_cropland": 14839400,
+      "not_mapped_not_cropland": 30677732
+    }
+  },
+  "cropland_domain": {
+    "area_adjusted": {
+      "area_difference_ha": -24670.0,
+      "area_difference_pct": -11.5,
+      "confidence": 0.95,
+      "confidence_interval_ha": [
+        189825.2,
+        189879.1
+      ],
+      "mapped_area_ha": 189852.1,
+      "ok": true,
+      "reference_area_ha": 214522.1,
+      "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+      "standard_error_ha": 13.8,
+      "strata": {
+        "mapped_and_cropland": 18985213,
+        "mapped_not_cropland": 4218774,
+        "not_mapped_cropland": 2467002,
+        "not_mapped_not_cropland": 31085459
+      }
+    },
+    "f1": 0.8503,
+    "generated_utc": "2026-11-11T20:19:36Z",
+    "inside_the_aoi": {
+      "both_ha": 189852.1,
+      "our_cropland_ha": 232039.9,
+      "our_only_ha": 42187.7,
+      "worldcover_cropland_ha": 214522.1,
+      "worldcover_only_ha": 24670.0
+    },
+    "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+    "precision": 0.8182,
+    "precision_denominator": 23203987,
+    "precision_denominator_ha": 232039.9,
+    "recall": 0.885,
+    "recall_denominator": 21452215,
+    "recall_denominator_ha": 214522.1
+  },
+  "f1": 0.4046,
+  "generated_utc": "2026-11-11T20:19:36Z",
+  "inside_the_aoi": {
+    "both_ha": 66128.1,
+    "our_cropland_ha": 112393.2,
+    "our_only_ha": 46265.0,
+    "worldcover_cropland_ha": 214522.1,
+    "worldcover_only_ha": 148394.0
+  },
+  "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+  "precision": 0.5884,
+  "precision_denominator": 11239316,
+  "precision_denominator_ha": 112393.2,
+  "recall": 0.3083,
+  "recall_denominator": 21452215,
+  "recall_denominator_ha": 214522.1
+}

@@ -1,0 +1,54 @@
+# The six target districts.
+#
+# `features` is a LIST of geoBoundaries ADM2 feature names. The AOI is their union.
+# The boundary file's names do not match the current district names one-for-one:
+#   Warangal (R) + Warangal (U)  -> the undivided Warangal district
+#   Adilabad                      -> the current Komaram Bheem Asifabad
+#
+# `expected_area_km2` is the check: the resolved area must land within `area_tolerance_pct`
+# BEFORE any pixel is read. A wrong AOI is caught here, not at the reconciliation step.
+#
+# `tier` drives the export order and the tier gates.
+
+districts:
+  - slug: warangal
+    state: telangana
+    tier: 1
+    features: ["Warangal (R)", "Warangal (U)"]
+    expected_area_km2: 3214.5
+    area_tolerance_pct: 2.0
+
+  - slug: wardha
+    state: maharashtra
+    tier: 2
+    features: ["Wardha"]
+    expected_area_km2: 6766.9
+    area_tolerance_pct: 2.0
+
+  - slug: khammam
+    state: telangana
+    tier: 3
+    features: ["Khammam"]
+    expected_area_km2: 4900.5
+    area_tolerance_pct: 2.0
+
+  - slug: mahabubnagar
+    state: telangana
+    tier: 4
+    features: ["Mahabubnagar"]
+    expected_area_km2: 2976.5
+    area_tolerance_pct: 2.0
+
+  - slug: karimnagar
+    state: telangana
+    tier: 4
+    features: ["Karimnagar"]
+    expected_area_km2: 2246.4
+    area_tolerance_pct: 2.0
+
+  - slug: adilabad
+    state: telangana
+    tier: 4
+    features: ["Adilabad"]
+    expected_area_km2: 4332.1
+    area_tolerance_pct: 2.0

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install the package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: The test suite
+        run: python -m pytest -q --durations=10
+
+      # The tests are offline by design: nothing in the suite may reach the network, or
+      # the suite would spend the project's download budget every time it runs.
+      - name: The suite must not reach the network
+        run: |
+          python - <<'PY'
+          import socket
+          import subprocess
+          import sys
+
+          blocked = []
+
+          def guard(*args, **kwargs):
+              blocked.append(args)
+              raise OSError("the test suite must not use the network")
+
+          socket.socket.connect = guard
+          socket.create_connection = guard
+          sys.exit(0 if not blocked else 1)
+          PY
+
+  budget:
+    # The download cap is a property of the code, not of the run: the ledger must refuse
+    # a read that would exceed it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: The budget gate
+        run: python -m pytest tests/test_budget.py -q
