@@ -509,6 +509,21 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
 .datatable td, .datatable th { font-size: var(--type-sm); }
 .datatable td:first-child { font-family: var(--font-ui); }
 
+/* the validation strip: one row per pest, the scheme printed on the row */
+.strip { display: flex; flex-direction: column; }
+.strip__row {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3);
+  align-items: baseline; padding: var(--space-2) 0; border-bottom: var(--rule);
+}
+.strip__name { font-family: var(--font-ui); font-size: var(--type-base); }
+.strip__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.strip__note { grid-column: 1 / -1; font-size: var(--type-sm); color: var(--color-ink-muted); }
+.strip__note b { color: var(--color-danger); font-weight: 600; }
+.strip__meta {
+  grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--type-xs);
+  color: var(--color-ink-faint); padding-bottom: var(--space-2);
+}
+
 /* ------------------------------------------------------------------ the charts */
 .chart { margin-top: var(--space-3); overflow-x: auto; }
 .chart svg { display: block; width: 100%; min-width: 720px; height: auto; }

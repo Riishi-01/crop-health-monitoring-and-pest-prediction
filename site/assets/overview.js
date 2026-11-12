@@ -43,6 +43,11 @@
     return styles.getPropertyValue("--color-seq-" + i).trim() || "#ccc";
   }
 
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   function walk(coords, visit) {
     if (!coords) return;
     if (typeof coords[0] === "number") { visit(coords); return; }
@@ -150,38 +155,41 @@
     var metrics = DATA.model_metrics || {};
     var results = metrics.results || {};
     var pests = App.pests.length ? App.pests : Object.keys(results);
-    var rows = pests.map(function (pest) {
+    var html = "";
+    pests.forEach(function (pest) {
       var res = results[pest];
       if (!res || res.error) {
-        return [pest.replace(/_/g, " "), "—", "—", "not modelled", res ? res.error : ""];
+        html += "<div class=\"strip__row\"><span class=\"strip__name\">" +
+          esc(pest.replace(/_/g, " ")) + "</span><span class=\"strip__value\">—</span>" +
+          "<span class=\"strip__note\">not modelled</span></div>";
+        return;
       }
       var schemes = res.results || {};
       var model = (schemes.hist_gradient_boosting || {}).leave_one_location_out;
       var logistic = (schemes.logistic_regression || {}).leave_one_location_out;
       var base = (schemes.baseline_prevalence || {}).leave_one_location_out;
-      if (!model && !logistic) return [pest.replace(/_/g, " "), "—", "—", "no metrics", ""];
+      if (!model && !logistic) return;
       /* the better of the two models, as the metric object (not as a number) */
       var best = model && logistic
         ? ((model.pr_auc || 0) >= (logistic.pr_auc || 0) ? model : logistic)
         : (model || logistic);
       var beats = base && best ? (best.pr_auc > base.pr_auc) : null;
-      return [
-        pest.replace(/_/g, " "),
-        num(best.pr_auc, 3),
-        num(base ? base.pr_auc : null, 3),
-        beats === null ? "no baseline" : (beats ? "beats the baseline" : "does not beat the baseline"),
-        "leave-one-location-out · " + num(best.folds) + " folds · " +
-          num(best.fold_mean, 2) + " ± " + num(best.fold_std, 2)
-      ];
+      html += "<div class=\"strip__row\"><span class=\"strip__name\">" +
+        esc(pest.replace(/_/g, " ")) + "</span>" +
+        "<span class=\"strip__value\">" + num(best.pr_auc, 3) + "</span>" +
+        "<span class=\"strip__note\">against " + num(base ? base.pr_auc : null, 3) +
+        " — " + (beats === null ? "no baseline" : (beats ? "beats the baseline" :
+          "<b>does not beat the baseline</b>")) + "</span></div>" +
+        "<div class=\"strip__meta\">leave-one-location-out · " + num(best.folds) +
+        " folds · " + num(best.fold_mean, 2) + " ± " + num(best.fold_std, 2) + "</div>";
     });
-    var html = "<table class=\"datatable\"><thead><tr><th>pest</th><th>the model</th>" +
-      "<th>the prevalence baseline</th><th>the verdict</th><th>the scheme and the fold spread</th>" +
-      "</tr></thead><tbody>";
-    rows.forEach(function (r) {
-      html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
-    });
-    html += "</tbody></table>";
-    host.innerHTML = html;
+    if (!html) {
+      host.innerHTML = '<p class="detail__empty">No model metrics in this build.</p>';
+      return;
+    }
+    host.innerHTML = "<div class=\"strip\">" + html + "</div>" +
+      "<p class=\"panel__note\">The scheme and the fold spread are printed on every " +
+      "row, and the full table is on the <a href=\"#/validation\">Validation</a> page.</p>";
   }
 
   /* ------------------------------------------------------------------ the season timeline */
@@ -267,12 +275,13 @@
         }));
       }
     });
-    /* the probability band's own scale */
+    /* the probability band's own scale, on the right so it cannot collide with the
+     * millimetre axis on the left */
     svg.appendChild(el("line", { x1: padL, x2: width - padR, y1: padT, y2: padT, class: "chart__grid" }));
-    var one = el("text", { x: padL - 8, y: padT + 4, class: "chart__tick", "text-anchor": "end" });
+    var one = el("text", { x: width - padR + 6, y: padT + 4, class: "chart__tick", "text-anchor": "start" });
     one.textContent = "1";
     svg.appendChild(one);
-    var zero = el("text", { x: padL - 8, y: padT + probH + 4, class: "chart__tick", "text-anchor": "end" });
+    var zero = el("text", { x: width - padR + 6, y: padT + probH + 4, class: "chart__tick", "text-anchor": "start" });
     zero.textContent = "0";
     svg.appendChild(zero);
     var probLabel = el("text", { x: width - padR, y: padT - 10, class: "chart__axis", "text-anchor": "end" });
