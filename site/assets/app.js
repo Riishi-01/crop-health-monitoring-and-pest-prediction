@@ -40,11 +40,15 @@
     facets: { minarea: false, blocks: false, crops: false },
     sort: "area_ha",
     dir: "desc",
-    selected: null
+    selected: null,
+    /* the optional online basemap (AM-017) */
+    basemap: false
   };
 
   var App = window.App = {
     state: state,
+    /* the optional online basemap (AM-017): off until the reader asks for it */
+    basemapOn: false,
     GEO: GEO,
     DATA: DATA,
     LAYERS: LAYERS,
@@ -89,6 +93,7 @@
     if (params.sort) state.sort = params.sort;
     if (params.dir) state.dir = params.dir;
     if (params.sel) state.selected = params.sel;
+    if (params.basemap !== undefined) state.basemap = params.basemap === "1";
     if (params.facets) {
       params.facets.split(",").forEach(function (f) { if (f) state.facets[f] = true; });
     }
@@ -103,7 +108,8 @@
       "q=" + encodeURIComponent(state.q),
       "facets=" + encodeURIComponent(facets.join(",")),
       "sort=" + encodeURIComponent(state.sort),
-      "dir=" + encodeURIComponent(state.dir)
+      "dir=" + encodeURIComponent(state.dir),
+      "basemap=" + (state.basemap ? "1" : "0")
     ];
     if (state.selected) parts.push("sel=" + encodeURIComponent(state.selected));
     var next = "#/" + state.view + "?" + parts.join("&");
@@ -141,6 +147,23 @@
       if (String(opt.value) === String(value)) o.selected = true;
       el.appendChild(o);
     });
+  }
+
+  function renderBasemapControl() {
+    var btn = document.querySelector('[data-action="basemap"]');
+    if (btn) {
+      btn.setAttribute("aria-pressed", state.basemap ? "true" : "false");
+      btn.textContent = state.basemap ? "Basemap on" : "Basemap";
+    }
+    var att = document.getElementById("map-attribution");
+    if (att) {
+      att.hidden = !state.basemap;
+      var bm = GEO.basemap || {};
+      att.innerHTML = state.basemap
+        ? "The online basemap is opt-in and is the only thing on this page that reaches " +
+          "the network. " + (bm.attribution || "")
+        : "";
+    }
   }
 
   function renderFilters() {
@@ -189,7 +212,25 @@
     var wc = DATA.worldcover || {};
     var domain = wc.cropland_domain || {};
     var area = (DATA.area_validation || [])[0] || {};
-    var cls = DATA.crop_classification || {};
+    var district = state.district;
+
+    /* The strip belongs to the **selected district**. The satellite stage has run for
+     * Warangal only, so for the other five the field-layer metrics are simply absent -
+     * showing Warangal's numbers under another district's name would be a lie. */
+    var hasLayer = fieldsFor(district).length > 0;
+    if (!hasLayer) {
+      var d = null;
+      App.districts.forEach(function (x) { if (x.slug === district) d = x; });
+      host.innerHTML =
+        kpi(d && d.area_km2 ? d.area_km2.toLocaleString("en-IN") + " km²" : "—",
+            "the district", "the resolved boundary, from geoBoundaries ADM2") +
+        kpi("—", "cotton candidate layer",
+            "the satellite stage has not run for this district") +
+        kpi("—", "precision / recall vs ESA WorldCover",
+            "no field layer, so no independent check") +
+        kpi("—", "components published", "no field layer in this build");
+      return;
+    }
 
     var mapped = area.mapped_ha !== undefined ? area.mapped_ha : null;
     var official = area.des_cotton_ha !== undefined ? area.des_cotton_ha : null;
@@ -242,6 +283,7 @@
   /* ------------------------------------------------------------------ the router */
   function render() {
     renderFilters();
+    renderBasemapControl();
     renderStatus();
     if (state.view === "fields") {
       renderKpis();
@@ -303,6 +345,8 @@
           btn.textContent = dark ? "Dark" : "Light";
           btn.setAttribute("aria-pressed", dark ? "false" : "true");
           if (App.map) App.map.render();
+        } else if (action === "basemap" && App.map) {
+          App.set({ basemap: !state.basemap });
         } else if (action === "csv" && App.table) {
           App.table.exportCsv();
         } else if (App.map && App.map[action]) {

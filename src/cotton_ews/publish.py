@@ -169,6 +169,90 @@ def _class_at(classes: dict, lon: float, lat: float):
     return None
 
 
+#: The optional online basemap (AM-017). It is **opt-in**: the map is complete without
+#: it, and the site makes no request to a tile host until the reader asks for one.
+OSM_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+OSM_ATTRIBUTION = "© OpenStreetMap contributors"
+
+#: The zoom levels whose tiles are published per district. The tiles cover the whole
+#: district at two zooms, and the district that carries a field layer gets a third, so
+#: the reader can zoom into the fields and still have a basemap underneath.
+BASEMAP_ZOOMS = (11, 12)
+BASEMAP_ZOOMS_EXTRA = (13,)
+
+
+def _mercator_lat(y: int, n: int) -> float:
+    """The latitude of a Web Mercator tile row."""
+    import math
+
+    return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+
+
+def _basemap_tiles(geometry: dict, zooms: tuple[int, ...]) -> dict:
+    """The OSM raster tiles that cover a district, in the working CRS.
+
+    The tile grid is a Web Mercator grid and the map's coordinates are UTM metres, so
+    each tile's corners are projected into the working CRS **here**, at publish time: the
+    browser then places the tiles with a matrix and needs no projection code at all.
+    The matrix is the tile's own affine, which is exact at its corners.
+    """
+    import math
+    from rasterio.warp import transform as warp_transform
+
+    if not geometry or not geometry.get("coordinates"):
+        return {}
+
+    lons, lats = [], []
+    stack = [geometry["coordinates"]]
+    while stack:
+        item = stack.pop()
+        if isinstance(item[0], (int, float)):
+            lons.append(item[0])
+            lats.append(item[1])
+        else:
+            stack.extend(item)
+    if not lons:
+        return {}
+    lon_min, lon_max = min(lons), max(lons)
+    lat_min, lat_max = min(lats), max(lats)
+
+    def _ty(lat):
+        r = math.radians(lat)
+        return int(math.floor((1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n))
+
+    out = {}
+    for z in zooms:
+        n = 2 ** z
+        tx0 = int(math.floor((lon_min + 180) / 360 * n))
+        tx1 = int(math.floor((lon_max + 180) / 360 * n))
+        ty0 = _ty(lat_max)
+        ty1 = _ty(lat_min)
+        tiles = []
+        for tx in range(tx0, tx1 + 1):
+            for ty in range(max(0, ty0), min(n - 1, ty1) + 1):
+                lon_a = tx / n * 360 - 180
+                lon_b = (tx + 1) / n * 360 - 180
+                lat_a = _mercator_lat(ty, n)
+                lat_b = _mercator_lat(ty + 1, n)
+                def _utm(lon, lat):
+                    xs, ys = warp_transform("EPSG:4326", f"EPSG:{WORKING_EPSG}", [lon], [lat])
+                    return xs[0], ys[0]
+
+                p0 = _utm(lon_a, lat_a)
+                px = _utm(lon_b, lat_a)
+                py = _utm(lon_a, lat_b)
+                tiles.append({
+                    "x": tx, "y": ty,
+                    # the tile's affine, from its pixel space into the working CRS
+                    "m": [round((px[0] - p0[0]) / 256, 6), round((px[1] - p0[1]) / 256, 6),
+                          round((py[0] - p0[0]) / 256, 6), round((py[1] - p0[1]) / 256, 6),
+                          round(p0[0], 3), round(p0[1], 3)],
+                })
+        if tiles:
+            out[str(z)] = tiles
+    return out
+
+
 def build_geo() -> dict:
     """The geometry payload: the district outline and the field polygons.
 
@@ -196,7 +280,20 @@ def build_geo() -> dict:
             "slug": p.get("slug"),
             "area_km2": p.get("area_km2"),
             "geometry": _to_working_crs(geom),
+            # the basemap tiles are computed from the **display** geometry, before the
+            # transform: the tile grid is a Web Mercator grid, so it needs lon/lat
+            "_display": geom,
         })
+
+    # the optional online basemap: the tiles that cover each district, with their
+    # matrices in the working CRS
+    basemap = {"url": OSM_TILE_URL, "attribution": OSM_ATTRIBUTION, "tiles": {}}
+    for d in districts:
+        zooms = BASEMAP_ZOOMS + (BASEMAP_ZOOMS_EXTRA if d["slug"] == "warangal" else ())
+        tiles = _basemap_tiles(d.get("_display") or {}, zooms)
+        if tiles:
+            basemap["tiles"][d["slug"]] = tiles
+        d.pop("_display", None)
 
     classes = _crop_classes()
     fields = []
@@ -236,6 +333,7 @@ def build_geo() -> dict:
         "crs_work": f"EPSG:{WORKING_EPSG}",
         "crs_display": f"EPSG:{DISPLAY_EPSG}",
         "districts": districts,
+        "basemap": basemap,
         "fields": published,
         "published_cap": MAX_PUBLISHED_FIELDS,
         "published_rule": ("every contiguous cropland block, plus the largest individual fields "

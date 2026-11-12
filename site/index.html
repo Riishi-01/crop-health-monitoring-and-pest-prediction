@@ -66,11 +66,15 @@
             <button type="button" class="button button--icon" data-action="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" class="button" data-action="fit">Fit</button>
             <button type="button" class="button" data-action="print">Print</button>
+            <button type="button" class="button" data-action="basemap" aria-pressed="false"
+                    title="An optional online basemap. The map is complete without it, and
+                    nothing is requested from a tile host until you ask.">Basemap</button>
           </div>
         </div>
         <div class="map" id="map" tabindex="0" role="img" aria-labelledby="map-h"
              aria-describedby="map-desc"></div>
         <p class="panel__note" id="map-desc"></p>
+        <p class="panel__note panel__note--attribution" id="map-attribution" hidden></p>
         <div class="legend" id="legend"></div>
       </section>
 

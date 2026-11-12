@@ -121,13 +121,25 @@
         "the resolved boundary.</p>";
       var b = districtBounds(state.district);
       var emptySvg = el("svg", {
-        viewBox: b.x0 + " " + b.y0 + " " + (b.x1 - b.x0) + " " + (b.y1 - b.y0),
+        viewBox: b.x0 + " " + (-b.y1) + " " + (b.x1 - b.x0) + " " + (b.y1 - b.y0),
         preserveAspectRatio: "xMidYMid meet"
       });
+      var world = el("g", { transform: "scale(1,-1)" });
+      emptySvg.appendChild(world);
       App.districts.forEach(function (d) {
         if (d.slug !== state.district) return;
-        emptySvg.appendChild(el("path", { class: "map__district", d: pathOf(d.geometry) }));
+        world.appendChild(el("path", { class: "map__district", d: pathOf(d.geometry) }));
       });
+      if (state.basemap) {
+        basemapImages(b, state.district).forEach(function (img) {
+          var m = img.m;
+          world.appendChild(el("image", {
+            href: img.href, x: 0, y: 0, width: 256, height: 256,
+            transform: "matrix(" + m[0] + "," + m[1] + "," + m[2] + "," + m[3] + "," +
+              m[4] + "," + m[5] + ")", opacity: 0.9
+          }));
+        });
+      }
       host.appendChild(emptySvg);
       if (desc) desc.textContent = "The outline of " + state.district + ", with no fields.";
       renderLegend(null, []);
@@ -155,14 +167,32 @@
     }
 
     var svg = el("svg", {
-      viewBox: view.x0 + " " + view.y0 + " " + (view.x1 - view.x0) + " " + (view.y1 - view.y0),
+      viewBox: view.x0 + " " + (-view.y1) + " " + (view.x1 - view.x0) + " " + (view.y1 - view.y0),
       preserveAspectRatio: "xMidYMid meet"
     });
 
+    /* The SVG's y axis grows **down** and UTM's grows **north**, so the content is
+     * flipped: without this the district is mirrored and the map has no north. */
+    var world = el("g", { transform: "scale(1,-1)" });
+    svg.appendChild(world);
+
     /* the districts first, as hairlines under the fields */
     App.districts.forEach(function (d) {
-      svg.appendChild(el("path", { class: "map__district", d: pathOf(d.geometry) }));
+      world.appendChild(el("path", { class: "map__district", d: pathOf(d.geometry) }));
     });
+
+    /* the optional online basemap, behind everything */
+    if (state.basemap) {
+      basemapImages(view, state.district).forEach(function (img) {
+        var m = img.m;
+        world.appendChild(el("image", {
+          href: img.href, x: 0, y: 0, width: 256, height: 256,
+          transform: "matrix(" + m[0] + "," + m[1] + "," + m[2] + "," + m[3] + "," +
+            m[4] + "," + m[5] + ")",
+          "clip-path": "none", opacity: 0.9
+        }));
+      });
+    }
 
     /* the ramp's domain */
     var values = fields.map(layer.get).filter(function (v) {
@@ -201,7 +231,7 @@
       path.addEventListener("mousemove", function (e) { moveTip(e); });
       path.addEventListener("mouseleave", hideTip);
       path.addEventListener("click", function () { App.set({ selected: f.id }); });
-      svg.appendChild(path);
+      world.appendChild(path);
     });
 
     host.appendChild(svg);
@@ -220,6 +250,41 @@
     }
     renderLegend(layer, { lo: lo, hi: hi });
     wireKeyboard();
+  }
+
+  /* ------------------------------------------------------------------ the basemap
+   * The optional online basemap (AM-017). It is **opt-in**: the site makes no request
+   * to a tile host until the reader asks for one, and the map is complete without it.
+   * The tiles come with their own affine, computed at publish time, so the browser
+   * places them without any projection code.
+   */
+  function basemapImages(view, slug) {
+    var bm = App.GEO.basemap || {};
+    var sets = (bm.tiles || {})[slug];
+    if (!sets || !bm.url) return [];
+    var span = view.x1 - view.x0;
+    var best = null;
+    Object.keys(sets).forEach(function (z) {
+      var tiles = sets[z];
+      if (!tiles.length) return;
+      var size = Math.abs(tiles[0].m[0] * 256);
+      var score = Math.abs(size - span / 6);
+      if (!best || score < best.score) best = { z: z, tiles: tiles, score: score };
+    });
+    if (!best) return [];
+    var out = [];
+    best.tiles.forEach(function (tile) {
+      var m = tile.m;
+      var xs = [m[4], m[4] + m[0] * 256, m[4] + m[2] * 256, m[4] + (m[0] + m[2]) * 256];
+      var ys = [m[5], m[5] + m[1] * 256, m[5] + m[3] * 256, m[5] + (m[1] + m[3]) * 256];
+      if (Math.max.apply(null, xs) < view.x0 || Math.min.apply(null, xs) > view.x1) return;
+      if (Math.max.apply(null, ys) < view.y0 || Math.min.apply(null, ys) > view.y1) return;
+      out.push({
+        href: bm.url.replace("{z}", best.z).replace("{x}", tile.x).replace("{y}", tile.y),
+        m: m
+      });
+    });
+    return out;
   }
 
   /* ------------------------------------------------------------------ the scale bar
@@ -336,7 +401,7 @@
     view = { x0: mx - w / 2, y0: my - h / 2, x1: mx + w / 2, y1: my + h / 2 };
     var svg = document.querySelector("#map svg");
     if (svg) svg.setAttribute("viewBox",
-      view.x0 + " " + view.y0 + " " + (view.x1 - view.x0) + " " + (view.y1 - view.y0));
+      view.x0 + " " + (-view.y1) + " " + (view.x1 - view.x0) + " " + (view.y1 - view.y0));
   }
 
   /* ------------------------------------------------------------------ the keyboard
@@ -372,6 +437,11 @@
     "zoom-in": function () { applyZoom(0.6); },
     "zoom-out": function () { applyZoom(1.6); },
     fit: function () { render(); },
-    print: function () { window.print(); }
+    print: function () { window.print(); },
+    /* the optional online basemap (AM-017) */
+    basemap: function (on) {
+      state.basemap = on;
+      render();
+    }
   };
 })();

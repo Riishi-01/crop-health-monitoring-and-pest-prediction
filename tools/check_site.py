@@ -53,9 +53,21 @@ def fail(problems: list[str], message: str) -> None:
     problems.append(message)
 
 
+#: The one documented exception to "no remote reference": the **optional** online
+#: basemap (AM-017). It is opt-in - the reader asks for it - and it lives in the
+#: payload, not in the site's own source, so nothing is requested until then.
+ALLOWED_REMOTE = ("tile.openstreetmap.org",)
+
+
 def check_no_cdn(problems: list[str]) -> None:
-    """No remote reference of any kind: the site must work offline."""
-    for path in sorted(SITE.rglob("*")):
+    """No remote reference in the site's **source**.
+
+    The site must work with the network disconnected, so nothing in the page, the
+    stylesheet or the scripts may point at a remote host. The payload may carry the
+    optional basemap's tile template, and that is the only exception.
+    """
+    sources = [SITE / "index.html"] + sorted((SITE / "assets").rglob("*"))
+    for path in sources:
         if path.is_dir() or path.suffix not in (".html", ".css", ".js"):
             continue
         text = path.read_text(errors="replace")
@@ -65,6 +77,34 @@ def check_no_cdn(problems: list[str]) -> None:
             fail(problems, f"{path.relative_to(ROOT)}: a remote reference: {m.group(1)}")
         for m in re.finditer(r"""@import\s+["'](https?://[^"']+)""", text):
             fail(problems, f"{path.relative_to(ROOT)}: a remote import: {m.group(1)}")
+
+
+def check_basemap(problems: list[str]) -> dict:
+    """The optional online basemap: opt-in, and the only remote reference."""
+    geo = SITE / "data" / "geo.js"
+    if not geo.exists():
+        return {}
+    text = geo.read_text(errors="replace")
+    m = re.search(r"window\.GEO = (.*);\s*$", text, re.S)
+    if not m:
+        return {}
+    payload = json.loads(m.group(1))
+    bm = payload.get("basemap") or {}
+    hosts = set(re.findall(r'https?://([^/\"\']+)', json.dumps(bm)))
+    for host in hosts:
+        if host not in ALLOWED_REMOTE:
+            fail(problems, f"site/data/geo.js: the basemap points at an unexpected host: {host}")
+    if hosts and "tile" not in bm.get("url", ""):
+        fail(problems, "site/data/geo.js: the basemap has no tile template")
+    # the toggle must exist and must be off by default
+    html = (SITE / "index.html").read_text(errors="replace")
+    if "data-action=\"basemap\"" not in html:
+        fail(problems, "site/index.html: no basemap toggle")
+    app = (SITE / "assets" / "app.js").read_text(errors="replace")
+    if "basemap: false" not in app:
+        fail(problems, "site/assets/app.js: the basemap must default to off")
+    return {"hosts": sorted(hosts), "tiles": sum(
+        len(v) for zooms in (bm.get("tiles") or {}).values() for v in zooms.values())}
 
 
 def check_payload(problems: list[str]) -> dict:
@@ -111,6 +151,35 @@ def check_states(problems: list[str]) -> None:
                 fail(problems, f"the {state} state is missing: no '{phrase}' in the scripts")
 
 
+def check_fonts(problems: list[str]) -> dict:
+    """The three faces are vendored, and every @font-face points at a file that exists.
+
+    The CSS names Fraunces, IBM Plex Sans and IBM Plex Mono; without the binaries a
+    machine that does not have them gets a substitute, and the page stops looking like
+    what it is.
+    """
+    css = (SITE / "assets" / "app.css").read_text(errors="replace")
+    faces = re.findall(r"@font-face\s*\{.*?\}", css, re.S)
+    if not faces:
+        fail(problems, "site/assets/app.css: no @font-face rules - the faces are not vendored")
+    families = set()
+    for face in faces:
+        family = re.search(r'font-family:\s*"([^"]+)"', face)
+        if family:
+            families.add(family.group(1))
+        src = re.search(r'url\("([^"]+)"\)', face)
+        if not src:
+            fail(problems, "site/assets/app.css: an @font-face has no src")
+            continue
+        target = (SITE / "assets" / src.group(1)).resolve()
+        if not target.exists():
+            fail(problems, f"site/assets/app.css: the font file {src.group(1)} does not exist")
+    for family in ("Fraunces", "IBM Plex Sans", "IBM Plex Mono"):
+        if family not in families:
+            fail(problems, f"site/assets/app.css: the face '{family}' is not declared")
+    return {"families": sorted(families), "faces": len(faces)}
+
+
 def check_contract(problems: list[str]) -> None:
     """Every id the scripts reach for exists, and every route has a view."""
     html = (SITE / "index.html").read_text(errors="replace")
@@ -132,6 +201,8 @@ def main() -> int:
     problems: list[str] = []
     check_no_cdn(problems)
     payload = check_payload(problems)
+    basemap = check_basemap(problems)
+    fonts = check_fonts(problems)
     check_states(problems)
     check_contract(problems)
 
@@ -140,6 +211,8 @@ def main() -> int:
         "payload_mb": payload.get("sizes_mb"),
         "budget_mb": {"geo.js": GEO_BUDGET_MB, "bundle.js": BUNDLE_BUDGET_MB},
         "crs_work": payload.get("crs_work"),
+        "basemap": basemap,
+        "fonts": fonts,
         "problems": problems,
     }
     print(json.dumps(report, indent=2))

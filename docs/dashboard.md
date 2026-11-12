@@ -64,16 +64,52 @@ coordinates are integers (the grid is 10 m aligned, so nothing is lost), the JSO
 compact (it is a machine file, not a document), and the map's rings are simplified again
 at 30 m — the layer's own 10 m rings are right for measurement and wrong for a map.
 
+## The optional online basemap (AM-017)
+
+A toggle in the map's tool row, **off by default**. The map is complete without it, and
+the site makes no request to a tile host until the reader asks — the only remote
+reference in the whole page.
+
+The tiles are OSM raster tiles, and the tile grid is a Web Mercator grid while the
+map's coordinates are UTM metres, so the two do not mix. The publisher projects each
+tile's corners into the working CRS and writes the tile's own affine into the payload;
+the browser then places the tiles with a matrix and needs **no projection code at
+all**. 1 143 tiles are published (two zooms per district, a third for the district that
+carries the field layer).
+
+`tools/check_site.py` asserts that the basemap is the *only* remote host in the payload,
+that the toggle exists, and that it defaults to off.
+
+## The faces
+
+Three families, vendored: **Fraunces** (display), **IBM Plex Sans** (UI) and
+**IBM Plex Mono** (the numbers). 220 KB in total, subset to `latin` and `latin-ext`,
+each a variable file that serves both the 400 and the 600 instance. All three are under
+the SIL Open Font License 1.1; see `site/assets/fonts/README.md`.
+
+The point of vendoring them is not the licence but the **network**: a Google Fonts
+request would break the offline rule, and a machine without the faces installed would
+silently get a substitute.
+
 ## The contracts, checked in CI
 
-`python3 tools/check_site.py` asserts five rules, each of which has been broken once:
+`python3 tools/check_site.py` asserts seven rules, each of which has been broken once:
 
-1. **no remote reference** — the site works with the network disconnected;
+1. **no remote reference in the site's source** — the site works with the network
+   disconnected. The one documented exception is the optional basemap's tile template,
+   which lives in the payload and is opt-in;
 2. **the payload budget** — 6 MB and 3 MB;
 3. **one coordinate system** — the geometry is in the working CRS, and the payload says so;
 4. **the four component states** — loading, empty and error are all reachable;
 5. **the element contract** — every id the scripts reach for exists, and every route has
-   a view and a link.
+   a view and a link;
+6. **the basemap is opt-in** — the toggle exists, it defaults to off, and the only remote
+   host in the payload is the tile server;
+7. **the faces are vendored** — the three families are declared and every `@font-face`
+   points at a file that exists.
+
+`node tools/check_table.js` exercises what a screenshot cannot: the filter, the sort and
+the CSV export, against the published payload.
 
 ## What is published, and what is not
 
