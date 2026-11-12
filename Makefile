@@ -4,7 +4,7 @@ DISTRICT ?= warangal
 WINDOW ?= 0
 
 .DEFAULT_GOAL := help
-.PHONY: help install acquire advisories geo index plan composite spatial classify goal budget test verify validate publish all serve clean-dist
+.PHONY: help install acquire advisories geo index plan composite spatial classify goal budget test verify validate check-site publish all serve clean-dist
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -51,6 +51,9 @@ verify: ## Verify a composite against an independent direct read
 
 validate: ## Schema-validate every artefact
 	$(PY) -m cotton_ews validate
+
+check-site: ## The site's contracts: no CDN, the payload budget, the four states
+	$(PY) tools/check_site.py
 
 publish: ## data/curated -> site/data/*.js
 	$(PY) -m cotton_ews publish

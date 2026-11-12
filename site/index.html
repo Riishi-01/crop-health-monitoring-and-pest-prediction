@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotton Pest EWS — Warangal 2026</title>
+<meta name="description" content="What an open-data pipeline measured for the 2026 cotton season in the Warangal district of Telangana: the field layer, the independent cropland check, and the area reconciliation.">
+<script>
+  /* The theme is set before the first paint, so the page never flashes the wrong one. */
+  (function () {
+    try {
+      var saved = localStorage.getItem("cotton-ews-theme");
+      var dark = saved ? saved === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the content</a>
+
+<header class="masthead">
+  <div class="masthead__lead">
+    <p class="masthead__eyebrow">Cotton Pest EWS · Telangana · the 2026 season</p>
+    <h1 class="masthead__title">Which fields to visit first, and why — from open data only</h1>
+  </div>
+  <nav class="masthead__nav" aria-label="Views">
+    <a href="#/fields" data-route="fields">Fields</a>
+    <a href="#/validation" data-route="validation">Validation</a>
+    <a href="#/provenance" data-route="provenance">Provenance</a>
+    <a href="#/limits" data-route="limits">Limits</a>
+    <button type="button" class="masthead__toggle" data-action="theme" aria-pressed="false">Dark</button>
+  </nav>
+</header>
+
+<div class="filterbar" role="search" aria-label="Filters">
+  <div class="filterbar__group">
+    <label class="field">
+      <span class="field__label">District</span>
+      <select id="f-district" class="field__control"></select>
+    </label>
+    <label class="field">
+      <span class="field__label">Map layer</span>
+      <select id="f-layer" class="field__control"></select>
+    </label>
+    <label class="field">
+      <span class="field__label">Composite window</span>
+      <select id="f-window" class="field__control"></select>
+    </label>
+    <button type="button" class="button" data-action="reset">Reset</button>
+  </div>
+  <p class="statusstrip" id="status" aria-live="polite"></p>
+</div>
+
+<main id="main">
+  <section class="view" data-view="fields" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <section class="panel panel--map" aria-labelledby="map-h">
+        <div class="panel__head">
+          <h2 class="panel__title" id="map-h">The field layer</h2>
+          <div class="panel__tools">
+            <button type="button" class="button button--icon" data-action="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="button button--icon" data-action="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" class="button" data-action="fit">Fit</button>
+            <button type="button" class="button" data-action="print">Print</button>
+          </div>
+        </div>
+        <div class="map" id="map" tabindex="0" role="img" aria-labelledby="map-h"
+             aria-describedby="map-desc"></div>
+        <p class="panel__note" id="map-desc"></p>
+        <div class="legend" id="legend"></div>
+      </section>
+
+      <aside class="panel panel--detail" aria-labelledby="detail-h">
+        <h2 class="panel__title" id="detail-h">The selected field</h2>
+        <div id="detail"></div>
+      </aside>
+    </div>
+
+    <section class="panel panel--table" aria-labelledby="table-h">
+      <div class="panel__head">
+        <h2 class="panel__title" id="table-h">The fields</h2>
+        <div class="panel__tools">
+          <input type="search" id="f-search" class="input" placeholder="filter by id" aria-label="Filter the fields by id">
+          <button type="button" class="chip" data-facet="minarea" aria-pressed="false">≥ 0.5 ha</button>
+          <button type="button" class="chip" data-facet="blocks" aria-pressed="false">blocks only</button>
+          <button type="button" class="chip" data-facet="crops" aria-pressed="false">cropland only</button>
+          <button type="button" class="button" data-action="csv">CSV</button>
+        </div>
+      </div>
+      <div class="tablewrap" id="tablewrap"></div>
+      <p class="panel__note" id="table-note"></p>
+    </section>
+  </section>
+
+  <section class="view" data-view="validation" hidden>
+    <h2 class="view__title">Can I trust this number?</h2>
+    <div id="validation"></div>
+  </section>
+
+  <section class="view" data-view="provenance" hidden>
+    <h2 class="view__title">Where did every number come from?</h2>
+    <div id="provenance"></div>
+  </section>
+
+  <section class="view" data-view="limits" hidden>
+    <h2 class="view__title">What can this not do?</h2>
+    <div id="limits"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p id="footer-meta"></p>
+  <p class="footer__fine">
+    All sources are open and unauthenticated: Sentinel-2 L2A (Element84 Earth Search),
+    ESA WorldCover 2021, the Telangana Directorate of Economics and Statistics, and the
+    ICAR-CICR weekly advisory corpus. Every figure on this page comes from an executed
+    run of the pipeline; the build identifier and the artefact hashes are in
+    <a href="#/provenance">Provenance</a>.
+  </p>
+</footer>
+
+<script src="data/geo.js"></script>
+<script src="data/bundle.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/map.js"></script>
+<script src="assets/table.js"></script>
+<script src="assets/detail.js"></script>
+<script src="assets/notes.js"></script>
+</body>
+</html>

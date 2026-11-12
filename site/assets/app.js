@@ -1,0 +1,378 @@
+/* The state, the router and the chrome.
+ *
+ * There is no framework and no build step (ADR-0006): the page is committed as it is,
+ * and the state lives in the URL hash, so every view is a shareable link.
+ */
+(function () {
+  "use strict";
+
+  var GEO = window.GEO || {};
+  var DATA = window.DATA || {};
+
+  /* ------------------------------------------------------------------ the layers */
+  var CROP_NAMES = { 1: "cotton", 2: "paddy", 3: "maize", 4: "other" };
+
+  var LAYERS = [
+    { id: "ndvi", label: "Peak NDVI", ramp: "seq", unit: "",
+      get: function (f) { return f.peak_ndvi; },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(3); } },
+    { id: "area", label: "Area", ramp: "seq", unit: "ha",
+      get: function (f) { return f.area_ha; },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(2) + " ha"; } },
+    { id: "gsl", label: "Growing season", ramp: "seq", unit: "days",
+      get: function (f) { return f.gsl_days; },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v + " days"; } },
+    { id: "sos", label: "Start of season", ramp: "seq", unit: "day of the season",
+      get: function (f) { return f.sos_doy; },
+      fmt: function (v) { return v === null || v === undefined ? "—" : "day " + v; } },
+    { id: "crop", label: "Crop class (per pixel)", ramp: "cat", unit: "",
+      get: function (f) { return f.crop_class; },
+      fmt: function (v) { return v ? (CROP_NAMES[v] || "not cropland") : "not cropland"; } }
+  ];
+
+  /* ------------------------------------------------------------------ the state */
+  var state = {
+    view: "fields",
+    district: "warangal",
+    layer: "ndvi",
+    window: 12,
+    q: "",
+    facets: { minarea: false, blocks: false, crops: false },
+    sort: "area_ha",
+    dir: "desc",
+    selected: null
+  };
+
+  var App = window.App = {
+    state: state,
+    GEO: GEO,
+    DATA: DATA,
+    LAYERS: LAYERS,
+    CROP_NAMES: CROP_NAMES,
+    fields: [],
+    series: {},
+    windows: [],
+    districts: [],
+    onChange: [],
+    layer: function () {
+      for (var i = 0; i < LAYERS.length; i++) if (LAYERS[i].id === state.layer) return LAYERS[i];
+      return LAYERS[0];
+    },
+    subscribe: function (fn) { App.onChange.push(fn); },
+    notify: function () { for (var i = 0; i < App.onChange.length; i++) App.onChange[i](); },
+    set: function (patch) {
+      for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) state[k] = patch[k];
+      writeHash();
+      render();
+    }
+  };
+
+  /* ------------------------------------------------------------------ the URL */
+  function parseHash() {
+    var raw = location.hash.replace(/^#\/?/, "");
+    var q = raw.indexOf("?");
+    var path = q < 0 ? raw : raw.slice(0, q);
+    var query = q < 0 ? "" : raw.slice(q + 1);
+    var params = {};
+    query.split("&").forEach(function (pair) {
+      if (!pair) return;
+      var kv = pair.split("=");
+      params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+    });
+    var view = path || "fields";
+    if (["fields", "validation", "provenance", "limits"].indexOf(view) < 0) view = "fields";
+    state.view = view;
+    if (params.district) state.district = params.district;
+    if (params.layer) state.layer = params.layer;
+    if (params.window !== undefined && params.window !== "") state.window = parseInt(params.window, 10);
+    if (params.q !== undefined) state.q = params.q;
+    if (params.sort) state.sort = params.sort;
+    if (params.dir) state.dir = params.dir;
+    if (params.sel) state.selected = params.sel;
+    if (params.facets) {
+      params.facets.split(",").forEach(function (f) { if (f) state.facets[f] = true; });
+    }
+  }
+
+  function writeHash() {
+    var facets = Object.keys(state.facets).filter(function (f) { return state.facets[f]; });
+    var parts = [
+      "district=" + encodeURIComponent(state.district),
+      "layer=" + encodeURIComponent(state.layer),
+      "window=" + encodeURIComponent(state.window),
+      "q=" + encodeURIComponent(state.q),
+      "facets=" + encodeURIComponent(facets.join(",")),
+      "sort=" + encodeURIComponent(state.sort),
+      "dir=" + encodeURIComponent(state.dir)
+    ];
+    if (state.selected) parts.push("sel=" + encodeURIComponent(state.selected));
+    var next = "#/" + state.view + "?" + parts.join("&");
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+
+  /* ------------------------------------------------------------------ the data */
+  function load() {
+    App.districts = (GEO.districts || []).map(function (d) {
+      return { slug: d.slug, area_km2: d.area_km2, geometry: d.geometry };
+    });
+    App.fields = (GEO.fields || []).slice();
+    App.series = {};
+    (DATA.field_features || []).forEach(function (row) {
+      App.series[row.id] = row;
+    });
+    App.windows = (DATA.window_quality || []).slice().sort(function (a, b) {
+      return a.window - b.window;
+    });
+  }
+
+  function fieldsFor(district) {
+    return App.fields.filter(function (f) { return f.district === district; });
+  }
+
+  /* ------------------------------------------------------------------ the filters */
+  function fillSelect(id, options, value) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = "";
+    options.forEach(function (opt) {
+      var o = document.createElement("option");
+      o.value = opt.value;
+      o.textContent = opt.label;
+      if (String(opt.value) === String(value)) o.selected = true;
+      el.appendChild(o);
+    });
+  }
+
+  function renderFilters() {
+    fillSelect("f-district", App.districts.map(function (d) {
+      return { value: d.slug, label: d.slug + " · " + d.area_km2 + " km²" };
+    }), state.district);
+
+    fillSelect("f-layer", LAYERS.map(function (l) {
+      return { value: l.id, label: l.label };
+    }), state.layer);
+
+    var windowOptions = App.windows.map(function (w) {
+      return { value: w.window, label: "w" + w.window + " · " + windowLabel(w.window) +
+        " · " + (w.clear_fraction * 100).toFixed(0) + "% clear" +
+        (w.low_confidence ? " · low confidence" : "") };
+    });
+    fillSelect("f-window", windowOptions, state.window);
+
+    var search = document.getElementById("f-search");
+    if (search && search.value !== state.q) search.value = state.q;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-facet]"), function (btn) {
+      btn.setAttribute("aria-pressed", state.facets[btn.dataset.facet] ? "true" : "false");
+    });
+  }
+
+  /* The window's date span: the season starts on 1 June 2026, ten days per window. */
+  function windowLabel(w) {
+    var start = new Date(Date.UTC(2026, 5, 1) + w * 10 * 86400000);
+    var end = new Date(start.getTime() + 9 * 86400000);
+    var fmt = function (d) { return String(d.getUTCDate()).padStart(2, "0"); };
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return fmt(start) + " " + months[start.getUTCMonth()] + " – " + fmt(end) + " " + months[end.getUTCMonth()];
+  }
+
+  /* ------------------------------------------------------------------ the KPIs */
+  function kpi(value, label, source) {
+    return '<div class="kpi"><span class="kpi__value">' + value + "</span>" +
+      '<span class="kpi__label">' + label + "</span>" +
+      '<span class="kpi__source">' + source + "</span></div>";
+  }
+
+  function renderKpis() {
+    var host = document.getElementById("kpis");
+    if (!host) return;
+    var del = DATA.delineation || {};
+    var wc = DATA.worldcover || {};
+    var domain = wc.cropland_domain || {};
+    var area = (DATA.area_validation || [])[0] || {};
+    var cls = DATA.crop_classification || {};
+
+    var mapped = area.mapped_ha !== undefined ? area.mapped_ha : null;
+    var official = area.des_cotton_ha !== undefined ? area.des_cotton_ha : null;
+    var diff = area.pct_diff_vs_des_cotton;
+
+    host.innerHTML =
+      kpi(mapped === null ? "—" : mapped.toLocaleString("en-IN") + " ha",
+          "cotton candidate layer",
+          "the delineation stage, inside the district polygon") +
+      kpi(diff === undefined || diff === null ? "—" : (diff > 0 ? "+" : "") + diff + " %",
+          "against the official cotton area",
+          area.des_year ? "DES " + area.des_year + ": " +
+            (official === null ? "—" : official.toLocaleString("en-IN") + " ha") : "the district profile") +
+      kpi(domain.precision === undefined ? "—" :
+          (domain.precision * 100).toFixed(1) + " % / " + (domain.recall * 100).toFixed(1) + " %",
+          "precision / recall vs ESA WorldCover",
+          domain.precision_denominator_ha ?
+            (domain.precision_denominator_ha.toLocaleString("en-IN") + " ha of ours vs " +
+             domain.recall_denominator_ha.toLocaleString("en-IN") + " ha of theirs") : "the independent check") +
+      kpi(del.fields === undefined ? "—" : del.fields.toLocaleString("en-IN"),
+          "components published",
+          (del.delineation && del.delineation.largest_component_ha ?
+            "the largest is " + del.delineation.largest_component_ha + " ha" : "the delineation stage"));
+  }
+
+  /* ------------------------------------------------------------------ the status */
+  function renderStatus() {
+    var el = document.getElementById("status");
+    if (!el) return;
+    var layer = App.layer();
+    var district = state.district;
+    var fields = fieldsFor(district);
+    var w = null;
+    App.windows.forEach(function (x) { if (x.window === state.window) w = x; });
+    var parts = [];
+    parts.push("<b>" + district + "</b>");
+    parts.push("<b>" + layer.label + "</b>");
+    if (w) {
+      parts.push("window <b>" + w.window + "</b> (" + windowLabel(w.window) + ")");
+      parts.push((w.clear_fraction * 100).toFixed(1) + " % clear");
+      if (w.low_confidence) parts.push('<span class="warn">low confidence — below the 0.30 clear gate</span>');
+    } else {
+      parts.push("window <b>" + state.window + "</b> (not observed)");
+    }
+    parts.push(fields.length ? fields.length.toLocaleString("en-IN") + " fields published" :
+      "no satellite layer in this build");
+    el.innerHTML = parts.join("  ·  ");
+  }
+
+  /* ------------------------------------------------------------------ the router */
+  function render() {
+    renderFilters();
+    renderStatus();
+    if (state.view === "fields") {
+      renderKpis();
+      if (App.map) App.map.render();
+      if (App.table) App.table.render();
+      if (App.detail) App.detail.render();
+    } else if (App.notes) {
+      App.notes.render(state.view);
+    }
+    document.querySelectorAll("[data-view]").forEach(function (section) {
+      section.hidden = section.dataset.view !== state.view;
+    });
+    document.querySelectorAll("[data-route]").forEach(function (a) {
+      if (a.dataset.route === state.view) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  /* ------------------------------------------------------------------ the wiring */
+  function wire() {
+    window.addEventListener("hashchange", function () { parseHash(); render(); });
+
+    document.getElementById("f-district").addEventListener("change", function (e) {
+      App.set({ district: e.target.value, selected: null });
+    });
+    document.getElementById("f-layer").addEventListener("change", function (e) {
+      App.set({ layer: e.target.value });
+    });
+    document.getElementById("f-window").addEventListener("change", function (e) {
+      App.set({ window: parseInt(e.target.value, 10) });
+    });
+    document.getElementById("f-search").addEventListener("input", function (e) {
+      state.q = e.target.value;
+      writeHash();
+      if (App.table) App.table.render();
+    });
+    document.querySelectorAll("[data-facet]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.dataset.facet;
+        state.facets[key] = !state.facets[key];
+        writeHash();
+        render();
+      });
+    });
+    document.querySelectorAll("[data-action]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var action = btn.dataset.action;
+        if (action === "reset") {
+          state.q = "";
+          state.facets = { minarea: false, blocks: false, crops: false };
+          state.sort = "area_ha";
+          state.dir = "desc";
+          state.selected = null;
+          writeHash(); render();
+        } else if (action === "theme") {
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+          try { localStorage.setItem("cotton-ews-theme", dark ? "light" : "dark"); } catch (e) { /* private mode */ }
+          btn.textContent = dark ? "Dark" : "Light";
+          btn.setAttribute("aria-pressed", dark ? "false" : "true");
+          if (App.map) App.map.render();
+        } else if (action === "csv" && App.table) {
+          App.table.exportCsv();
+        } else if (App.map && App.map[action]) {
+          App.map[action]();
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ the footer */
+  function renderFooter() {
+    var el = document.getElementById("footer-meta");
+    if (!el) return;
+    var meta = DATA.meta || {};
+    var built = (DATA.generated_utc || "").replace("T", " ").replace("Z", " UTC");
+    el.innerHTML = "Built <b>" + (built || "—") + "</b> · the 2026 season · " +
+      "Warangal district, Telangana · " +
+      ((meta.not_built || []).length ? "the pest model is not built — see Limits" : "");
+  }
+
+  /* ------------------------------------------------------------------ the skeleton */
+  function skeleton() {
+    var map = document.getElementById("map");
+    if (map) {
+      map.innerHTML = '<div class="skeleton skeleton--map" aria-hidden="true"></div>' +
+        '<p class="detail__empty">drawing the field layer…</p>';
+    }
+    var table = document.getElementById("tablewrap");
+    if (table) {
+      var rows = "";
+      for (var i = 0; i < 8; i++) rows += '<div class="skeleton skeleton--row"></div>';
+      table.innerHTML = '<div class="skeletontable">' + rows + "</div>";
+    }
+  }
+
+  /* ------------------------------------------------------------------ the boot */
+  function boot() {
+    if (!window.GEO || !window.DATA) {
+      document.body.innerHTML = '<div class="notes" style="padding:64px">' +
+        "<h2>The payload is missing</h2><p>This page reads <code>site/data/geo.js</code> " +
+        "and <code>site/data/bundle.js</code>. Run <code>make publish</code> to produce them.</p></div>";
+      return;
+    }
+    load();
+    parseHash();
+    wire();
+    renderFooter();
+    /* The first paint is the shell: the map and the table show a skeleton matched to
+     * their final layout, so nothing jumps when the 6 000 polygons arrive. */
+    skeleton();
+    render();
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (App.map) App.map.render();
+        if (App.table) App.table.render();
+        if (App.detail) App.detail.render();
+      });
+    });
+    /* the theme button says what it will do, not what it is */
+    var themeBtn = document.querySelector('[data-action="theme"]');
+    if (themeBtn) {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = isDark ? "Light" : "Dark";
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

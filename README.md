@@ -226,6 +226,27 @@ in `docs/s1-repair-log.md`.
 
 ---
 
+## The dashboard
+
+`site/index.html` — a static, offline-capable report of the Warangal run. No framework,
+no build step, no network request at view time; open the file and it works.
+
+| | |
+|---|---|
+| the map | an **SVG** of the district and 6 000 field polygons, ramped by peak NDVI, area, growing season, start of season or crop class, with a scale bar, a legend and the keyboard path |
+| the selectors | district · map layer · composite window — all in the URL hash, so every view is a shareable link |
+| the table | the fields, sortable by any column, filterable by id and by facet, exportable as CSV; the table and the map are two views of one selection |
+| the notes | the validation, the provenance and the limits — every number with the artefact it came from |
+
+The **pest** routes of the design of record are absent rather than faked: the advisory
+parser, the label audit, the feature table, the per-pest model, the fusion and the UAV
+plan are not built, and the dashboard says so.
+
+The full description — the routes, the payload, the contracts CI enforces — is in
+[`docs/dashboard.md`](docs/dashboard.md).
+
+---
+
 ## The Warangal result (executed 2026-11-11/12)
 
 Every number below comes from an executed run. The artefacts are in `data/curated/` and

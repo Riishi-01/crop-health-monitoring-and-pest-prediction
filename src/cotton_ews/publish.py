@@ -17,8 +17,11 @@ from pathlib import Path
 
 from .paths import (
     CURATED,
+    CONFIG,
+    DISPLAY_EPSG,
     GEO,
     SITE_DATA,
+    WORKING_EPSG,
     ensure_dirs,
     read_json,
     utcnow,
@@ -61,32 +64,167 @@ def _simplify_ring(ring: list, max_points: int = 8) -> list:
 MAX_PUBLISHED_FIELDS = 6000
 
 
+def _to_working_crs(geom: dict) -> dict:
+    """A geometry in the **working** CRS (EPSG:32644), whatever it came in.
+
+    The district outlines arrive in the display CRS (EPSG:4326) and the field polygons
+    are already in the working CRS. A map that mixes the two cannot be drawn on one
+    axis, so everything is published in the working CRS - which is a planar grid, and
+    therefore the right coordinate system for an SVG map.
+    """
+    from rasterio.warp import transform_geom
+
+    if not geom or not geom.get("coordinates"):
+        return geom
+    try:
+        return transform_geom("EPSG:4326", WORKING_EPSG, geom)
+    except Exception:
+        return geom
+
+
+def _outer_ring(geom: dict) -> list:
+    """The outer ring of a polygon (or of the first polygon of a multi-polygon)."""
+    if not geom:
+        return []
+    coords = geom.get("coordinates") or []
+    if geom.get("type") == "MultiPolygon" and coords:
+        coords = coords[0]
+    if not coords or not coords[0]:
+        return []
+    return coords[0]
+
+
+def _ring_centroid(ring: list) -> tuple[float, float]:
+    """The area-weighted centroid of a closed ring."""
+    if not ring:
+        return (0.0, 0.0)
+    a = b = c = 0.0
+    for i in range(len(ring) - 1):
+        x0, y0 = ring[i][0], ring[i][1]
+        x1, y1 = ring[i + 1][0], ring[i + 1][1]
+        cross = x0 * y1 - x1 * y0
+        a += cross
+        b += (x0 + x1) * cross
+        c += (y0 + y1) * cross
+    if abs(a) < 1e-9:
+        xs = [p[0] for p in ring]
+        ys = [p[1] for p in ring]
+        return (sum(xs) / len(xs), sum(ys) / len(ys))
+    return (b / (3 * a), c / (3 * a))
+
+
+#: The map's simplification tolerance, in metres. The layer's own rings are at 10 m,
+#: which is the right tolerance for measurement and the wrong one for a map.
+MAP_TOLERANCE_M = 30.0
+
+
+def _simplify_ring(ring: list, tolerance: float) -> list:
+    """Douglas-Peucker on one ring, in the working CRS."""
+    from .spatial import _douglas_peucker
+
+    try:
+        simplified = _douglas_peucker([(float(p[0]), float(p[1])) for p in ring], tolerance)
+    except Exception:
+        return ring
+    if len(simplified) < 4:
+        return ring
+    out = [[int(round(x)), int(round(y))] for x, y in simplified]
+    if out[0] != out[-1]:
+        out.append(list(out[0]))
+    return out
+
+
+def _crop_classes() -> dict:
+    """The per-pixel crop class of the classification raster, in the working CRS."""
+    from .paths import CURATED
+
+    path = CURATED / "crop_class.tif"
+    if not path.exists():
+        return {}
+    import rasterio
+
+    with rasterio.open(path) as src:
+        arr = src.read(1)
+        transform = src.transform
+        crs = src.crs
+    return {"array": arr, "transform": transform, "crs": crs}
+
+
+def _class_at(classes: dict, lon: float, lat: float):
+    """The crop class at a display-CRS point, or None."""
+    if not classes:
+        return None
+    from rasterio.warp import transform as warp_transform
+
+    try:
+        x, y = warp_transform("EPSG:4326", classes["crs"], [lon], [lat])
+    except Exception:
+        return None
+    col, row = ~classes["transform"] * (x[0], y[0])
+    col, row = int(col), int(row)
+    arr = classes["array"]
+    if 0 <= row < arr.shape[0] and 0 <= col < arr.shape[1]:
+        code = int(arr[row, col])
+        return code or None
+    return None
+
+
 def build_geo() -> dict:
     """The geometry payload: the district outline and the field polygons.
 
     The payload is capped: every contiguous cropland block (the geometry a reader looks at)
     and the largest individual fields, up to ``MAX_PUBLISHED_FIELDS``. The full layer stays
     in the repository as Parquet/GeoJSON.
+
+    Three things are done here that the earlier version got wrong:
+
+    * **one coordinate system.** The district outlines arrive in EPSG:4326 and the field
+      polygons are in EPSG:32644; both are published in the working CRS, which is what a
+      map that plots both on one axis needs;
+    * **honest keys.** the key called ``centroid`` used to hold the whole polygon ring;
+      the ring is now ``geometry`` and ``centroid`` is the centroid;
+    * **a diet.** the coordinates are integers (the grid is 10 m aligned, so nothing is
+      lost) and the JSON is written compactly, which takes the payload from 28 MB to
+      about a quarter of that.
     """
     aoi = read_json(GEO / "aoi.geojson", {"features": []})
+    districts = []
+    for f in aoi.get("features", []):
+        p = f.get("properties", {})
+        geom = f.get("geometry") or {}
+        districts.append({
+            "slug": p.get("slug"),
+            "area_km2": p.get("area_km2"),
+            "geometry": _to_working_crs(geom),
+        })
+
+    classes = _crop_classes()
     fields = []
     geometry = read_json(CURATED / "field_geometry.geojson", {"features": []})
     for ft in geometry.get("features", []):
         p = ft.get("properties", {})
-        geom = ft.get("geometry") or {}
-        coords = geom.get("coordinates") or [0.0, 0.0]
+        ring = _outer_ring(ft.get("geometry") or {})
+        if not ring:
+            continue
+        # The map's ring is simplified **again**, at a coarser tolerance: the layer's
+        # 10 m rings are right for measurement and wrong for a district-scale map, and
+        # they cost 8 MB of payload. 30 m is three pixels - the shape stays recognisable.
+        ring = _simplify_ring(ring, MAP_TOLERANCE_M)
+        cx, cy = _ring_centroid(ring)
         fields.append({
             "id": p.get("field_id"),
             "district": p.get("field_id", "").split("-")[0],
             "area_ha": _num(p.get("area_ha")),
             "area_class": p.get("area_class", "field"),
-            "centroid": coords,
+            "geometry": [[int(round(x)), int(round(y))] for x, y in ring],
+            "centroid": [int(round(cx)), int(round(cy))],
             "peak_ndvi": _num(p.get("peak_ndvi")),
             "sos_doy": p.get("sos_doy"),
             "sos_source": p.get("sos_source"),
             "gsl_days": p.get("gsl_days"),
             "n_windows_above": p.get("n_windows_above"),
             "n_windows_used": p.get("n_windows_used"),
+            "crop_class": _class_at(classes, p.get("centroid_lon"), p.get("centroid_lat")),
         })
     blocks = [f for f in fields if f.get("area_class") == "block"]
     small = sorted((f for f in fields if f.get("area_class") != "block"),
@@ -94,12 +232,10 @@ def build_geo() -> dict:
     room = max(0, MAX_PUBLISHED_FIELDS - len(blocks))
     published = blocks + small[:room]
     return {
-        "districts": [
-            {"slug": f["properties"].get("slug"),
-             "area_km2": f["properties"].get("area_km2"),
-             "geometry": f.get("geometry")}
-            for f in aoi.get("features", [])
-        ],
+        # the CRS identifiers are strings, as the data contract says: "EPSG:32644"
+        "crs_work": f"EPSG:{WORKING_EPSG}",
+        "crs_display": f"EPSG:{DISPLAY_EPSG}",
+        "districts": districts,
         "fields": published,
         "published_cap": MAX_PUBLISHED_FIELDS,
         "published_rule": ("every contiguous cropland block, plus the largest individual fields "
@@ -112,14 +248,27 @@ def build_geo() -> dict:
 def build_bundle() -> dict:
     """The data payload: the features, the ranking, the plan, the quality, the reconciliation."""
     series = _read_csv(CURATED / "field_series.csv")
-    # the series of every field would be 400k rows; the published set is the published geometry
+    # the series of every field would be 400k rows; the published set is the published
+    # geometry. The rows are grouped **per field** - the field id is then written once
+    # instead of once per window, which is most of the payload's weight.
     geo = build_geo()
     published_ids = {f["id"] for f in geo["fields"]}
-    field_features = [
-        {"field_id": r["field_id"], "window_index": int(r["window_index"]),
-         "ndvi": _num(r["ndvi_median"]), "obs_count": _num(r["obs_count_median"])}
-        for r in series if r["field_id"] in published_ids
-    ]
+    by_field: dict[str, list] = {}
+    for r in series:
+        fid = r["field_id"]
+        if fid not in published_ids:
+            continue
+        by_field.setdefault(fid, []).append(
+            (int(r["window_index"]), _num(r["ndvi_median"]), _num(r["obs_count_median"])))
+    field_features = []
+    for fid in sorted(by_field):
+        rows = sorted(by_field[fid])
+        field_features.append({
+            "id": fid,
+            "w": [r[0] for r in rows],
+            "ndvi": [None if r[1] is None else round(r[1], 4) for r in rows],
+            "obs": [None if r[2] is None else int(r[2]) for r in rows],
+        })
     ranking = _read_csv(CURATED / "field_ranking.csv")
     field_ranking = [
         {"field_id": r.get("field_id"), "pest": r.get("pest"), "week": r.get("week"),
@@ -140,7 +289,23 @@ def build_bundle() -> dict:
         quality.append({"window": int(w), "clear_fraction": _num(cf),
                         "low_confidence": int(w) in (delineation.get("low_confidence_windows") or [])})
     area_validation = _read_csv(CURATED / "area_validation.csv")
+    limits = read_json(CONFIG / "limits.json", {}) or {}
     return {
+        "meta": {
+            "build_utc": utcnow(),
+            "season": 2026,
+            "district": "warangal",
+            "limits": limits.get("limits", []),
+            "prohibited_claims": limits.get("prohibited_claims", []),
+            "references": limits.get("references", []),
+            "statement": limits.get("statement", ""),
+            "not_built": [
+                "the rainfall parser, the label audit, the feature table, the per-pest "
+                "model, the fusion and the UAV plan (the advisory corpus is fetched and "
+                "indexed; the model is not)",
+                "the satellite stage for the other five districts",
+            ],
+        },
         "generated_utc": utcnow(),
         "field_features": field_features,
         "field_ranking": field_ranking,
@@ -162,6 +327,7 @@ def build_bundle() -> dict:
             for r in area_validation
         ],
         "radiometry": read_json(CURATED / "radiometry_assertion.json", {}) or {},
+        "delineation": read_json(CURATED / "delineation_report.json", {}) or {},
         # the independent check, the per-pixel crop classification and the validation
         # report: every metric in them comes from an executed run
         "worldcover": read_json(CURATED / "worldcover_validation.json", {}) or {},
@@ -175,13 +341,16 @@ def publish() -> dict:
     ensure_dirs()
     geo = build_geo()
     bundle = build_bundle()
+    # The payload is a **machine file**: it is parsed by the browser, never read by a
+    # person, so it is written compactly. The indented form was 28 MB; the compact form
+    # of the same content is about a third of that, and the coordinates are integers now.
     GEO_JS.write_text(
         "// Generated by `make publish`. Do not edit by hand.\n"
-        "window.GEO = " + json.dumps(geo, indent=1, sort_keys=True, default=str) + ";\n"
+        "window.GEO = " + json.dumps(geo, separators=(",", ":"), default=str) + ";\n"
     )
     BUNDLE_JS.write_text(
         "// Generated by `make publish`. Do not edit by hand.\n"
-        "window.DATA = " + json.dumps(bundle, indent=1, sort_keys=True, default=str) + ";\n"
+        "window.DATA = " + json.dumps(bundle, separators=(",", ":"), default=str) + ";\n"
     )
     return {
         "geo_js": {"path": str(GEO_JS), "bytes": GEO_JS.stat().st_size,
@@ -191,6 +360,9 @@ def publish() -> dict:
                       "field_ranking": len(bundle["field_ranking"]),
                       "uav_plan": len(bundle["uav_plan"]),
                       "window_quality": len(bundle["window_quality"])},
+        "budget": {"geo_js_mb": round(GEO_JS.stat().st_size / 1e6, 2),
+                   "bundle_js_mb": round(BUNDLE_JS.stat().st_size / 1e6, 2),
+                   "geo_js_budget_mb": 6.0, "bundle_js_budget_mb": 3.0},
     }
 
 

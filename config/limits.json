@@ -1,0 +1,109 @@
+{
+  "statement": "This dashboard reports what an open-data pipeline measured for the 2026 cotton season in the Warangal district of Telangana. It is a report, not a live product, and every number on screen is traceable to an executed run.",
+  "limits": [
+    {
+      "id": "L1",
+      "title": "It does not detect pests from satellite imagery",
+      "text": "Jassid is about 2 mm; a Sentinel-2 pixel is 10 m. The system deliberately does not try to detect pests from imagery. The satellite layer contributes geometry, canopy state, crop stage and heterogeneity context — and says so."
+    },
+    {
+      "id": "L2",
+      "title": "The crop classification is unsupervised",
+      "text": "There is no crop-level ground truth in the project. The clusters are assigned to crops by published spectral and phenological rules, never by matching the official areas. The cropland extent is validated independently against ESA WorldCover; the crop split is not."
+    },
+    {
+      "id": "L3",
+      "title": "The record has a six-week hole",
+      "text": "The 2026 monsoon closed the optical record from 21 June to 8 September: 10 of the season's 19 windows could be observed at all. The phenology is reconstructed through the hole by a Whittaker upper envelope, and the pixels whose onset falls inside it are reported as hidden_by_hole."
+    },
+    {
+      "id": "L4",
+      "title": "WorldCover is a 2021 map",
+      "text": "ESA WorldCover validates the cropland extent, not the 2026 season. It is masked to the district polygon, never to the bounding box, and every precision and recall is published with its denominator."
+    },
+    {
+      "id": "L5",
+      "title": "The official anchor is two vintages, and both are shown",
+      "text": "The Telangana district profile is 2016-17; the Directorate of Economics and Statistics publishes an annual report (2024-25 is used here). Neither is an independent check of the model — WorldCover is."
+    },
+    {
+      "id": "L6",
+      "title": "10 m imagery cannot resolve a field boundary inside a homogeneous crop",
+      "text": "A connected component above 20 ha is a contiguous block of cropland, not a field. 55 193 components are published; 500 of them are blocks carrying 43 % of the area."
+    },
+    {
+      "id": "L7",
+      "title": "The pest model is not built",
+      "text": "The advisory corpus is fetched, hashed and indexed (216 advisories, 194 parsed), but the rainfall parser, the label audit, the feature table, the per-pest model, the fusion and the UAV plan are not. The routes that depend on them are absent rather than faked."
+    },
+    {
+      "id": "L8",
+      "title": "Only one district has imagery",
+      "text": "The satellite stage has run for Warangal only. The other five configured districts resolve their boundaries and appear on the map, but they carry an explicit 'no satellite layer in this build' state."
+    }
+  ],
+  "prohibited_claims": [
+    {
+      "claim": "The system detects pests from satellite imagery.",
+      "status": "False.",
+      "why": "Jassid is about 2 mm; a Sentinel-2 pixel is 10 m."
+    },
+    {
+      "claim": "Real-time monitoring.",
+      "status": "False.",
+      "why": "Near-real-time with a weekly operational refresh, matching the advisory cadence."
+    },
+    {
+      "claim": "The system replaces CICR's advisory.",
+      "status": "False.",
+      "why": "That advisory is produced by people standing in the field."
+    },
+    {
+      "claim": "The system is novel.",
+      "status": "False.",
+      "why": "It assembles and operationalises existing components."
+    },
+    {
+      "claim": "Validated on ground truth.",
+      "status": "False.",
+      "why": "Validated against an independent published cropland map (ESA WorldCover), and against the government's own area statistics as a post-hoc check. There is no field truth in the project."
+    }
+  ],
+  "references": [
+    {
+      "key": "worldcover",
+      "text": "ESA WorldCover 10 m v200 (2021) — the independent cropland reference",
+      "url": "https://esa-worldcover.org"
+    },
+    {
+      "key": "earthsearch",
+      "text": "Element84 Earth Search — the Sentinel-2 L2A COG catalogue (anonymous)",
+      "url": "https://earth-search.aws.element84.com"
+    },
+    {
+      "key": "des",
+      "text": "Telangana Directorate of Economics and Statistics — Area Under Crops in Each District",
+      "url": "https://data.desagri.gov.in/weblus/lus-area-under-crops-report-web"
+    },
+    {
+      "key": "ipass",
+      "text": "Telangana IPASS — the district profile (2016-17 vintage)",
+      "url": "https://ipass.telangana.gov.in"
+    },
+    {
+      "key": "olofson",
+      "text": "Olofsson et al. (2014), Good practices for estimating area and assessing accuracy of land change — the area-adjusted estimator",
+      "url": "https://doi.org/10.1016/j.rse.2014.02.015"
+    },
+    {
+      "key": "whittaker",
+      "text": "Atzberger & Eilers (2011a,b) — the Whittaker smoother with a roughness penalty",
+      "url": "https://doi.org/10.1016/j.foreco.2011.05.023"
+    },
+    {
+      "key": "cicr",
+      "text": "ICAR-CICR weekly cotton advisories — the label corpus",
+      "url": "https://cicr.ankhub.in"
+    }
+  ]
+}
