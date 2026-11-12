@@ -134,6 +134,60 @@ def load_anchors() -> dict:
     return read_json(RAW / "official_area.json", {}) or {}
 
 
+#: The DES report's crop columns, and the pipeline's names for them.
+#:
+#: The label is the header path of the column, which ends with the crop and, for the
+#: rice, with the season total (the rice is reported by season, and the total is the
+#: one that means "the rice area").
+DES_CROPS = {
+    "Non Food Crop / Fiber / Cotton": "Cotton",
+    "Cereals & Millets / Rice / Total(3 To 6)": "Paddy",
+    "Cereals & Millets / Maize": "Maize",
+}
+
+
+def load_des(year: int = 2024) -> dict:
+    """The DES "Area Under Crops in Each District" report, if it has been fetched.
+
+    The IPASS district profile is **2016-17** vintage; the DES publishes the same
+    statistics annually and is the more relevant anchor for a 2026 layer. It is a
+    *second* anchor, not a replacement: both are published, with their vintages.
+    """
+    from ..paths import read_json
+
+    data = read_json(RAW / "des_area.json", {}) or {}
+    if not data.get("districts"):
+        return {}
+    return data
+
+
+def des_anchor(year: int = 2024) -> dict:
+    """The combined (rural + urban) DES figures for the AOI's district.
+
+    The AOI is the union of the Warangal (R) and Warangal (U) ADM2 units - the
+    undivided district - and the DES reports them separately, so they are summed.
+    """
+    data = load_des(year)
+    if not data:
+        return {}
+    out = {"year": data.get("year"), "source": data.get("source"), "crops": {}, "land": {}}
+    total = 0.0
+    for entry in data.get("districts", {}).values():
+        values = entry.get("values", {})
+        for label, v in values.items():
+            for suffix, our_name in DES_CROPS.items():
+                if label.endswith(suffix):
+                    out["crops"][our_name] = out["crops"].get(our_name, 0.0) + v
+                    break
+        for label, v in values.items():
+            if label == "Total Cropped Area":
+                total += v
+            elif label == "Net Area Sown":
+                out["land"]["Net Area Sown"] = out["land"].get("Net Area Sown", 0.0) + v
+    out["land"]["Total Cropped Area"] = total
+    return out
+
+
 if __name__ == "__main__":
     import json
 

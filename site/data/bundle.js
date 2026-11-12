@@ -3,10 +3,18 @@ window.DATA = {
  "area_validation": [
   {
    "data_limited": "false",
+   "des_cotton_ha": 80423.0,
+   "des_maize_ha": 71000.0,
+   "des_paddy_ha": 209618.0,
+   "des_year": "2024-2025",
    "district": "warangal",
    "mapped_ha": 80707.3,
-   "official_ha": null,
-   "pct_diff": null
+   "note": "the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have",
+   "official_cotton_ha": 74115.0,
+   "official_total_cropped_ha": 232811.0,
+   "pct_diff_vs_cotton": 8.9,
+   "pct_diff_vs_des_cotton": 0.4,
+   "pct_diff_vs_total_cropped": -65.3
   }
  ],
  "crop_class_area": [
@@ -283728,10 +283736,10 @@ window.DATA = {
   }
  ],
  "field_ranking": [],
- "generated_utc": "2026-11-11T21:15:09Z",
+ "generated_utc": "2026-11-12T00:12:58Z",
  "radiometry": {
   "district": "warangal",
-  "generated_utc": "2026-11-11T18:11:09Z",
+  "generated_utc": "2026-11-11T23:46:06Z",
   "strong_median_ndvi": 0.7382,
   "strong_median_red": 0.0522,
   "strong_ndvi_ok": true,
@@ -283827,123 +283835,129 @@ window.DATA = {
  "uav_plan": [],
  "validation": {
   "district": "warangal",
-  "generated_utc": "2026-11-11T16:08:43Z",
-  "not_executed": [
-   "worldcover",
-   "classification",
-   "temporal_consistency"
-  ],
+  "generated_utc": "2026-11-11T21:15:17Z",
+  "not_executed": [],
   "note": "every metric here comes from an executed run; a section whose artefact is missing says so instead of being omitted",
   "sections": [
    {
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/radiometry_assertion.json",
     "district": "warangal",
     "executed": true,
-    "generated_utc": "2026-11-11T07:07:07Z",
+    "generated_utc": "2026-11-11T18:11:09Z",
     "section": "radiometry",
     "status": "measured",
-    "strong_median_ndvi": 0.719,
-    "strong_median_red": 0.0543,
+    "strong_median_ndvi": 0.7382,
+    "strong_median_red": 0.0522,
     "strong_ndvi_ok": true,
     "strong_ok": true,
     "strong_reason": "pass",
     "strong_red_ok": true,
     "strong_window": 12,
     "strong_window_is_peak_season": true,
+    "vegetation_filter_fired": true,
     "windows": {
      "0": {
       "fraction_reflectance_le_1.05": 0.999998,
-      "median_ndvi": 0.1834,
-      "median_red": 0.1581,
+      "median_ndvi": 0.6128,
+      "median_red": 0.0734,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 1960427,
       "weak_ok": true
      },
      "1": {
-      "fraction_reflectance_le_1.05": 0.999997,
-      "median_ndvi": 0.1804,
-      "median_red": 0.1582,
+      "fraction_reflectance_le_1.05": 0.999996,
+      "median_ndvi": 0.6216,
+      "median_red": 0.0726,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 2151127,
       "weak_ok": true
      },
      "10": {
-      "fraction_reflectance_le_1.05": 0.999994,
-      "median_ndvi": 0.5238,
-      "median_red": 0.0969,
+      "fraction_reflectance_le_1.05": 1.0,
+      "median_ndvi": 0.6243,
+      "median_red": 0.074,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 8849965,
       "weak_ok": true
      },
      "11": {
       "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.6633,
-      "median_red": 0.064,
+      "median_ndvi": 0.7076,
+      "median_red": 0.0555,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 40508906,
       "weak_ok": true
      },
      "12": {
       "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.719,
-      "median_red": 0.0543,
+      "median_ndvi": 0.7382,
+      "median_red": 0.0522,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 48249668,
       "weak_ok": true
      },
      "13": {
       "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.7006,
-      "median_red": 0.0558,
+      "median_ndvi": 0.7242,
+      "median_red": 0.0536,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 50656857,
       "weak_ok": true
      },
      "14": {
       "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.6403,
-      "median_red": 0.0699,
+      "median_ndvi": 0.6785,
+      "median_red": 0.0647,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 26301896,
       "weak_ok": true
      },
      "15": {
-      "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.5187,
-      "median_red": 0.0814,
+      "fraction_reflectance_le_1.05": 0.999999,
+      "median_ndvi": 0.6344,
+      "median_red": 0.0622,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 6709682,
       "weak_ok": true
      },
      "16": {
       "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.6067,
-      "median_red": 0.0648,
-      "weak_ok": true
-     },
-     "2": {
-      "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.1904,
-      "median_red": 0.1575,
+      "median_ndvi": 0.6691,
+      "median_red": 0.0568,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 40679129,
       "weak_ok": true
      },
      "7": {
       "fraction_reflectance_le_1.05": 0.999996,
-      "median_ndvi": 0.5299,
-      "median_red": 0.0788,
-      "weak_ok": true
-     },
-     "8": {
-      "fraction_reflectance_le_1.05": 1.0,
-      "median_ndvi": 0.489,
-      "median_red": 0.0958,
-      "weak_ok": true
-     },
-     "9": {
-      "fraction_reflectance_le_1.05": 0.999999,
-      "median_ndvi": 0.5252,
-      "median_red": 0.0997,
+      "median_ndvi": 0.6572,
+      "median_red": 0.0642,
+      "vegetation_filter_fired": true,
+      "vegetation_pixels": 34937990,
       "weak_ok": true
      }
     }
    },
    {
-    "area_in_blocks_ha": 232072.2,
-    "area_in_fields_ha": 34826.4,
+    "aoi": {
+     "aoi_area_ha": 304729.1,
+     "aoi_share_of_grid_pct": 53.7,
+     "grid_area_ha": 567564.5,
+     "mask_area_in_aoi_ha": 112393.2,
+     "note": "the analysis grid is the AOI's bounding box, so ~46 % of the grid is outside the district; every area here is clipped to the polygon"
+    },
+    "area_in_blocks_ha": 34887.3,
+    "area_in_fields_ha": 45820.1,
     "area_reconciliation": {
      "data_limited": "false",
      "district": "warangal",
-     "mapped_ha": 266898.6,
+     "mapped_ha": 80707.3,
      "note": "the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have",
      "official_cotton_ha": 74115.0,
      "official_geographical_ha": 340414.0,
      "official_total_cropped_ha": 232811.0,
-     "pct_diff_vs_cotton": 260.1,
-     "pct_diff_vs_total_cropped": 14.6
+     "pct_diff_vs_cotton": 8.9,
+     "pct_diff_vs_total_cropped": -65.3
     },
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/delineation_report.json",
     "artefacts": [
@@ -283951,54 +283965,99 @@ window.DATA = {
      "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_table.csv",
      "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_series.csv"
     ],
-    "candidate_pixels": 53154721,
-    "contiguous_cropland_blocks": 811,
+    "candidate_pixels": 53055705,
+    "contiguous_cropland_blocks": 499,
+    "delineation": {
+     "components": 55193,
+     "largest_component_ha": 1577.0,
+     "note": "the threshold mask is a mesh, not a set of parcels: one-pixel bunds, tracks and canal edges join neighbouring fields. The morphological opening breaks those bridges; the size floor compensates for the erosion it performs. Both are configurable and both are reported.",
+     "opening_iterations": 1,
+     "report_floors": {
+      "0.5": {
+       "area_ha": 72228.4,
+       "components": 18323
+      },
+      "1.0": {
+       "area_ha": 66401.9,
+       "components": 9947
+      }
+     },
+     "retain_min_area_ha": 0.1,
+     "retain_min_pixels": 10
+    },
     "district": "warangal",
     "executed": true,
-    "fields": 40996,
-    "fields_within_the_max_field_size": 40185,
-    "generated_utc": "2026-11-10T16:40:21Z",
-    "gsl_passing": 52140934,
+    "fields": 55193,
+    "fields_within_the_max_field_size": 54694,
+    "generated_utc": "2026-11-11T18:16:23Z",
+    "gsl_passing": 38796959,
     "low_confidence_windows": [
-     2,
-     8
+     10,
+     15
     ],
     "max_field_ha_limit": 20.0,
+    "phenology": {
+     "hole_note": "the 2026 record has no observation in these windows; the onset of a crop that greened up inside them is reconstructed by interpolation, not by the first observed crossing",
+     "lambda": 0.3,
+     "method": "the Whittaker upper envelope on the per-pixel NDVI series, with the start of season taken at a fraction of the pixel's own seasonal amplitude and interpolated in time",
+     "missing_windows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      17,
+      18
+     ],
+     "sos_before_record_ha": 209035.1,
+     "sos_hidden_by_hole_ha": 0.0,
+     "sos_missing_ha": 259265.4,
+     "sos_observed_ha": 62256.6,
+     "windows": [
+      0,
+      1,
+      7,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    },
     "radiometry": {
-     "strong_median_ndvi": 0.719,
-     "strong_median_red": 0.0543,
+     "strong_median_ndvi": 0.7382,
+     "strong_median_red": 0.0522,
      "strong_ok": true,
      "strong_reason": "pass",
      "strong_window": 12,
-     "strong_window_is_peak_season": true
+     "strong_window_is_peak_season": true,
+     "vegetation_filter_fired": true
     },
     "section": "delineation",
     "size_note": "a connected component above the maximum field size is a contiguous block of cropland, not a field: 10 m imagery cannot resolve a boundary inside a homogeneous crop, so individual fields need 0.5-2 m imagery or a published field-boundary layer",
-    "sos_passing": 28874278,
+    "sos_passing": 27738213,
     "status": "measured",
-    "total_field_area_ha": 266898.61,
+    "total_field_area_ha": 80707.34,
     "windows_clear_fraction": {
-     "0": 0.9996,
-     "1": 0.993,
-     "10": 0.5323,
-     "11": 0.9201,
-     "12": 0.9885,
-     "13": 0.9993,
-     "14": 0.5581,
-     "15": 0.3478,
-     "16": 0.9997,
-     "2": 0.2152,
-     "7": 0.9829,
-     "8": 0.2635,
-     "9": 0.4484
+     "0": 0.9967,
+     "1": 0.8671,
+     "10": 0.2984,
+     "11": 0.8031,
+     "12": 0.9364,
+     "13": 0.9892,
+     "14": 0.5443,
+     "15": 0.1478,
+     "16": 0.9695,
+     "7": 0.9489
     },
     "windows_used": [
      0,
      1,
-     2,
      7,
-     8,
-     9,
      10,
      11,
      12,
@@ -284006,61 +284065,334 @@ window.DATA = {
      14,
      15,
      16
-    ]
+    ],
+    "worldcover": {
+     "area_adjusted": {
+      "area_difference_ha": -148394.0,
+      "area_difference_pct": -69.17,
+      "confidence": 0.95,
+      "confidence_interval_ha": [
+       66089.5,
+       66166.8
+      ],
+      "mapped_area_ha": 66128.1,
+      "ok": true,
+      "reference_area_ha": 214522.1,
+      "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+      "standard_error_ha": 19.7,
+      "strata": {
+       "mapped_and_cropland": 6612815,
+       "mapped_not_cropland": 4626501,
+       "not_mapped_cropland": 14839400,
+       "not_mapped_not_cropland": 30677732
+      }
+     },
+     "f1": 0.4046,
+     "generated_utc": "2026-11-11T18:16:23Z",
+     "inside_the_aoi": {
+      "both_ha": 66128.1,
+      "our_cropland_ha": 112393.2,
+      "our_only_ha": 46265.0,
+      "worldcover_cropland_ha": 214522.1,
+      "worldcover_only_ha": 148394.0
+     },
+     "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+     "precision": 0.5884,
+     "precision_denominator": 11239316,
+     "precision_denominator_ha": 112393.2,
+     "recall": 0.3083,
+     "recall_denominator": 21452215,
+     "recall_denominator_ha": 214522.1
+    }
    },
    {
+    "area_adjusted": {
+     "area_difference_ha": -148394.0,
+     "area_difference_pct": -69.17,
+     "confidence": 0.95,
+     "confidence_interval_ha": [
+      66089.5,
+      66166.8
+     ],
+     "mapped_area_ha": 66128.1,
+     "ok": true,
+     "reference_area_ha": 214522.1,
+     "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+     "standard_error_ha": 19.7,
+     "strata": {
+      "mapped_and_cropland": 6612815,
+      "mapped_not_cropland": 4626501,
+      "not_mapped_cropland": 14839400,
+      "not_mapped_not_cropland": 30677732
+     }
+    },
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/worldcover_validation.json",
-    "executed": false,
+    "cropland_domain": {
+     "area_adjusted": {
+      "area_difference_ha": -24670.0,
+      "area_difference_pct": -11.5,
+      "confidence": 0.95,
+      "confidence_interval_ha": [
+       189825.2,
+       189879.1
+      ],
+      "mapped_area_ha": 189852.1,
+      "ok": true,
+      "reference_area_ha": 214522.1,
+      "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+      "standard_error_ha": 13.8,
+      "strata": {
+       "mapped_and_cropland": 18985213,
+       "mapped_not_cropland": 4218774,
+       "not_mapped_cropland": 2467002,
+       "not_mapped_not_cropland": 31085459
+      }
+     },
+     "f1": 0.8503,
+     "generated_utc": "2026-11-11T20:19:36Z",
+     "inside_the_aoi": {
+      "both_ha": 189852.1,
+      "our_cropland_ha": 232039.9,
+      "our_only_ha": 42187.7,
+      "worldcover_cropland_ha": 214522.1,
+      "worldcover_only_ha": 24670.0
+     },
+     "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+     "precision": 0.8182,
+     "precision_denominator": 23203987,
+     "precision_denominator_ha": 232039.9,
+     "recall": 0.885,
+     "recall_denominator": 21452215,
+     "recall_denominator_ha": 214522.1
+    },
+    "executed": true,
+    "f1": 0.4046,
+    "generated_utc": "2026-11-11T20:19:36Z",
+    "inside_the_aoi": {
+     "both_ha": 66128.1,
+     "our_cropland_ha": 112393.2,
+     "our_only_ha": 46265.0,
+     "worldcover_cropland_ha": 214522.1,
+     "worldcover_only_ha": 148394.0
+    },
+    "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+    "precision": 0.5884,
+    "precision_denominator": 11239316,
+    "precision_denominator_ha": 112393.2,
+    "recall": 0.3083,
+    "recall_denominator": 21452215,
+    "recall_denominator_ha": 214522.1,
     "section": "worldcover",
-    "status": "not executed: the artefact does not exist, so no metric is reported for this section"
+    "status": "measured"
    },
    {
+    "areas": {
+     "cotton": {
+      "area_ha": 23592.2,
+      "pixels": 2359221
+     },
+     "domain": {
+      "area_ha": 232039.9,
+      "pixels": 23203987
+     },
+     "maize": {
+      "area_ha": 53764.4,
+      "pixels": 5376445
+     },
+     "other": {
+      "area_ha": 56442.4,
+      "pixels": 5644240
+     },
+     "paddy": {
+      "area_ha": 96587.1,
+      "pixels": 9658711
+     },
+     "unclassified": {
+      "area_ha": 1653.7,
+      "pixels": 165370
+     }
+    },
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/crop_classification.json",
-    "executed": false,
+    "assignment": {
+     "0": 4,
+     "1": 1,
+     "2": 2,
+     "3": 3
+    },
+    "assignment_reasons": {
+     "0": "the weakest canopy: the peak NDVI is only 0.673 and the red-edge index is 0.404, with a red reflectance of 0.071 - the canopy never closes, so it is a degraded or fallow field, not a crop",
+     "1": "the highest red-edge index (0.588, against 0.571 for the next cluster): the red edge rises with the age of the canopy, and the peak date cannot separate the crops - the district's peak-date histogram is unimodal",
+     "2": "the highest moisture index (0.605) among the remaining clusters: it is irrigated, and it is the only one of the three that is",
+     "3": "the earliest peak (day 120) and the shortest growing season (90 days): sown in June and harvested in September, while the other crops stand"
+    },
+    "cluster_statistics": {
+     "0": {
+      "gsl_days": 120.0,
+      "n": 97331,
+      "ndmi": 0.39826950430870056,
+      "ndre": 0.4039347767829895,
+      "peak_doy": 110.0,
+      "peak_ndvi": 0.672613263130188,
+      "peak_red": 0.07129999995231628
+     },
+     "1": {
+      "gsl_days": 60.0,
+      "n": 40553,
+      "ndmi": 0.6219966411590576,
+      "ndre": 0.5881959795951843,
+      "peak_doy": 130.0,
+      "peak_ndvi": 0.8331479430198669,
+      "peak_red": 0.031599998474121094
+     },
+     "2": {
+      "gsl_days": 90.0,
+      "n": 166410,
+      "ndmi": 0.6053463220596313,
+      "ndre": 0.5707951784133911,
+      "peak_doy": 120.0,
+      "peak_ndvi": 0.8230397701263428,
+      "peak_red": 0.03949999809265137
+     },
+     "3": {
+      "gsl_days": 90.0,
+      "n": 92912,
+      "ndmi": 0.5340092778205872,
+      "ndre": 0.5123124122619629,
+      "peak_doy": 120.0,
+      "peak_ndvi": 0.7859517335891724,
+      "peak_red": 0.04569999873638153
+     }
+    },
+    "district": "warangal",
+    "executed": true,
+    "features": [
+     "peak_ndvi",
+     "peak_doy",
+     "amplitude",
+     "sos_doy",
+     "gsl_days",
+     "n_above",
+     "peak_red",
+     "ndre",
+     "ndmi",
+     "sos_before_record"
+    ],
+    "generated_utc": "2026-11-11T20:54:53Z",
+    "k": 4,
+    "method": "unsupervised clustering of the per-pixel phenological and spectral features; the cluster-to-crop assignment is made by published spectral and phenological rules, never by matching the official areas",
+    "note": "the classification is unsupervised: there is no crop-level ground truth in the project, so the official crop areas are a post-hoc check and the headline metric is the WorldCover agreement of the cropland domain",
+    "official_area_check": {
+     "caveat": "a post-hoc check: the crop names were assigned from the pixels, never from these areas",
+     "crops": {
+      "cotton": {
+       "difference_ha": -50522.8,
+       "difference_pct": -68.2,
+       "mapped_ha": 23592.2,
+       "official_ha": 74115.0
+      },
+      "maize": {
+       "difference_ha": 14733.4,
+       "difference_pct": 37.7,
+       "mapped_ha": 53764.4,
+       "official_ha": 39031.0
+      },
+      "paddy": {
+       "difference_ha": 39922.1,
+       "difference_pct": 70.5,
+       "mapped_ha": 96587.1,
+       "official_ha": 56665.0
+      }
+     },
+     "source": "Telangana government district profile, IPASS (ipass.telangana.gov.in)",
+     "year": "2016-17 (the district profile's own vintage)"
+    },
+    "raster": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/crop_class.tif",
+    "sample_pixels": 397206,
     "section": "classification",
-    "status": "not executed: the artefact does not exist, so no metric is reported for this section"
+    "silhouette": 0.2373,
+    "silhouette_by_k": {
+     "3": 0.2061,
+     "4": 0.2373,
+     "5": 0.2126,
+     "6": 0.2185,
+     "7": 0.2282
+    },
+    "status": "measured"
    },
    {
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/area_validation.csv",
     "executed": true,
     "rows": [
      "district,mapped_ha,official_cotton_ha,official_total_cropped_ha,official_geographical_ha,pct_diff_vs_cotton,pct_diff_vs_total_cropped,data_limited,note",
-     "warangal,266898.6,74115.0,232811.0,340414.0,260.1,14.6,false,the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have"
+     "warangal,80707.3,74115.0,232811.0,340414.0,8.9,-65.3,false,the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have"
     ],
     "section": "area_reconciliation",
     "status": "measured"
    },
    {
-    "area_ha_total": 0,
+    "area_ha_total": 80707.3,
     "artefact": "field_geometry.geojson",
     "centroids_outside_the_aoi": 0,
     "duplicate_geometries": 0,
     "executed": true,
-    "invalid_geometries": 40996,
-    "largest_area_ha": null,
+    "invalid_geometries": 0,
+    "largest_area_ha": 1577.0,
     "note": "a polygon whose centroid is outside the AOI polygon is a defect: the layer must be clipped to the district, not to its bounding box",
-    "polygons": 40996,
+    "polygons": 55193,
     "section": "geometry_validity",
-    "smallest_area_ha": null,
+    "smallest_area_ha": 0.12,
     "status": "measured"
    },
    {
     "artefact": "delineation_report.json",
-    "components": null,
+    "components": 55193,
     "executed": true,
-    "largest_component_ha": null,
+    "largest_component_ha": 1577.0,
     "note": "the floors are reported side by side and neither is applied to the published layer: 68.65 % of the official Telangana holdings are smaller than 1 ha",
-    "opening_iterations": null,
-    "report_floors": {},
-    "retain_min_area_ha": null,
+    "opening_iterations": 1,
+    "report_floors": {
+     "0.5": {
+      "area_ha": 72228.4,
+      "components": 18323
+     },
+     "1.0": {
+      "area_ha": 66401.9,
+      "components": 9947
+     }
+    },
+    "retain_min_area_ha": 0.1,
     "section": "size_distribution",
     "status": "measured"
    },
    {
     "artefact": "the NDVI cube",
-    "executed": false,
+    "executed": true,
+    "missing_windows": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     17,
+     18
+    ],
+    "note": "the 2026 monsoon closed the optical record from 21 June to 8 September: the phenology is reconstructed through the hole by the Whittaker upper envelope, and the pixels whose onset falls inside it are reported as `hidden_by_hole`",
+    "observed_windows": [
+     0,
+     1,
+     7,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
     "section": "temporal_consistency",
-    "status": "not executed"
+    "status": "measured"
    },
    {
     "artefact": "the byte ledger",
@@ -284072,31 +284404,31 @@ window.DATA = {
       "limit_gib": 0.5
      },
      "auxiliary": {
-      "bytes": 48317735,
-      "files": 1,
-      "gib": 0.045,
+      "bytes": 185764077,
+      "files": 163,
+      "gib": 0.173,
       "limit_gib": 0.3
      },
      "satellite": {
-      "bytes": 10105821913,
-      "files": 38,
-      "gib": 9.412,
+      "bytes": 11040103129,
+      "files": 48,
+      "gib": 10.282,
       "limit_gib": 11.7
      }
     },
     "executed": true,
     "note": "the cap is enforced mechanically: a read is refused before it starts if it does not fit. The imagery is charged its **reservation** - the uncompressed size of the blocks the read touches, an upper bound on the bytes it can cost - while the transfer that actually crossed the wire is measured and published separately.",
-    "remaining_gib": 2.315,
+    "remaining_gib": 1.317,
     "section": "downloads",
     "status": "measured",
     "total_cap_gib": 12.0,
-    "used_gib": 9.685
+    "used_gib": 10.683
    },
    {
     "artefact": "the memory guard",
-    "available_gib": 2.56,
+    "available_gib": 4.24,
     "executed": true,
-    "fits": false,
+    "fits": true,
     "note": "the delineation stage never holds the whole stack: the NDVI cube is memory-mapped on disk and the windows are processed in row bands",
     "projected_peak_gib": {
      "composite": 3.4,
@@ -284203,7 +284535,7 @@ window.DATA = {
     }
    },
    "f1": 0.8503,
-   "generated_utc": "2026-11-11T20:19:36Z",
+   "generated_utc": "2026-11-11T23:56:08Z",
    "inside_the_aoi": {
     "both_ha": 189852.1,
     "our_cropland_ha": 232039.9,
@@ -284220,7 +284552,7 @@ window.DATA = {
    "recall_denominator_ha": 214522.1
   },
   "f1": 0.4046,
-  "generated_utc": "2026-11-11T20:19:36Z",
+  "generated_utc": "2026-11-11T23:56:08Z",
   "inside_the_aoi": {
    "both_ha": 66128.1,
    "our_cropland_ha": 112393.2,

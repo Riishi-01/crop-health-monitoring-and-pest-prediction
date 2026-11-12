@@ -29,12 +29,15 @@ GIB = 1024 ** 3
 #:
 #: * ``composite`` - 9 reader workers, each holding a chunk per band, plus the median
 #:   stack of one chunk. Measured: 3.15 GB at 9 workers.
-#: * ``spatial`` - one window plane (227 MB) plus the accumulators (~1.1 GB). The old
-#:   implementation was 7.49 GB; the streaming one is the number below.
+#: * ``spatial`` - one window plane (227 MB) plus the accumulators (~1.1 GB) and the
+#:   phenology band (the Whittaker fit of 256 rows of the cube, in float64). **Measured
+#:   on the repaired pipeline: 2.39 GB** (`/usr/bin/time -l` on the 2026-11-12 run), so
+#:   the declaration is raised from 2.0 GB to the measured value - a declaration that is
+#:   lower than the measurement is not a declaration.
 #: * ``publish`` - the geometry payload in memory.
 PROJECTED_PEAK = {
     "composite": int(3.4 * GIB),
-    "spatial": int(2.0 * GIB),
+    "spatial": int(2.4 * GIB),
     "publish": int(0.6 * GIB),
 }
 

@@ -148,8 +148,17 @@ def build_bundle() -> dict:
         "window_quality": quality,
         "area_validation": [
             {"district": r.get("district"), "mapped_ha": _num(r.get("mapped_ha")),
-             "official_ha": _num(r.get("official_ha")), "pct_diff": _num(r.get("pct_diff")),
-             "data_limited": r.get("data_limited")}
+             "official_cotton_ha": _num(r.get("official_cotton_ha")),
+             "official_total_cropped_ha": _num(r.get("official_total_cropped_ha")),
+             "pct_diff_vs_cotton": _num(r.get("pct_diff_vs_cotton")),
+             "pct_diff_vs_total_cropped": _num(r.get("pct_diff_vs_total_cropped")),
+             "des_year": r.get("des_year"),
+             "des_cotton_ha": _num(r.get("des_cotton_ha")),
+             "des_paddy_ha": _num(r.get("des_paddy_ha")),
+             "des_maize_ha": _num(r.get("des_maize_ha")),
+             "pct_diff_vs_des_cotton": _num(r.get("pct_diff_vs_des_cotton")),
+             "data_limited": r.get("data_limited"),
+             "note": r.get("note")}
             for r in area_validation
         ],
         "radiometry": read_json(CURATED / "radiometry_assertion.json", {}) or {},

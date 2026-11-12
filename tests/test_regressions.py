@@ -433,3 +433,34 @@ def test_the_labelling_and_the_polygon_use_the_same_connectivity() -> None:
     mask[12:19, 12:19] = True      # touches the first only at the corner (11,11)
     labelled, n = _label(mask, opening_iterations=0)
     assert n == 2
+
+
+def test_the_group_median_does_not_need_the_values_sorted() -> None:
+    """The per-group median is selected, not sorted.
+
+    The stage used to sort all forty million values of a window with one `np.lexsort`
+    and then take the middle element of each group. The sort's temporaries drove the
+    process's physical footprint to 6.7 GB on an 8 GB machine. The selection is done per
+    group instead, and it must give the same answer.
+    """
+    from cotton_ews.spatial import _group_median
+
+    rng = np.random.default_rng(3)
+    labels = np.repeat(np.arange(1, 21), rng.integers(1, 30, 20))
+    values = rng.normal(size=labels.size)
+    order = np.argsort(labels, kind="stable")
+    labs = labels[order]
+    vals = values[order]
+
+    selected = _group_median(labs, vals, 20)
+
+    srt = np.lexsort((vals, labs))
+    sorted_vals = vals[srt]
+    starts = np.searchsorted(labs, np.arange(22))
+    reference = np.full(20, np.nan)
+    for i in range(20):
+        s, e = starts[i], starts[i + 1]
+        if e > s:
+            reference[i] = sorted_vals[s:e][(e - s - 1) // 2]
+
+    assert np.allclose(selected, reference, equal_nan=True)

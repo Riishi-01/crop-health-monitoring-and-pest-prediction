@@ -129,3 +129,49 @@ truth in the project), k = 4 by the silhouette among k ≥ 3, the cluster-to-cro
 assignment by the published spectral and phenological rules. The rules, the evidence
 each rule fired on, the cluster statistics and the **post-hoc** comparison with the
 official crop areas are all in `data/curated/crop_classification.json`.
+
+**10.8 The official anchor was ten years out of date, and there is a free replacement.**
+The IPASS district profile that the reconciliation used is **2016-17** vintage - it
+predates the imagery by ten years, and Telangana's crop mix has moved. The Directorate of
+Economics and Statistics publishes the same statistics annually, with the districts
+broken out and no account required:
+
+    https://data.desagri.gov.in/weblus/lus-area-under-crops-report-web
+
+`tools/fetch_des_area.py` fetches it and parses it. The report is a wide HTML table with
+a multi-level header, and the header expansion puts the rice's *season* labels two
+columns out of place - so the tool keys on the **totals** (the rice total, the maize
+column, the cotton column, the total cropped area) and checks the table's own arithmetic
+before it writes anything: the total cropped area must be the food plus the non-food
+crop, and no crop may exceed the total.
+
+The AOI is the union of the Warangal (R) and Warangal (U) ADM2 units - the undivided
+district - and the DES reports the two separately, so they are summed:
+
+| the DES 2024-25 report | Warangal (R) | Warangal (U) | the AOI |
+|---|---|---|---|
+| cotton | 48 794 ha | 31 629 ha | **80 423 ha** |
+| paddy (rice) | 97 843 ha | 111 775 ha | **209 618 ha** |
+| maize | 42 831 ha | 28 169 ha | **71 000 ha** |
+| the net area sown | 121 375 ha | 109 567 ha | **230 942 ha** |
+
+Both anchors are published, with their vintages: a check that only one number can
+disagree with is not a check. (The IPASS profile's "total cropped area" and the DES's
+"net area sown" are the same quantity under different names - 232 811 ha against
+230 942 ha.)
+
+**10.9 The per-field series was a forty-million element sort, and it cost an hour.**
+The stage computed each field's per-window NDVI median by sorting **all** the valid
+pixels of the window with one `np.lexsort` and then taking the middle element of each
+group. The sort is O(n log n) in the whole array and its temporaries drove the process's
+physical footprint to **6.7 GB** on an 8 GB machine (the peak was 8.0 GB) - the machine
+was paging, and the stage took an hour.
+
+The median is now **selected** per group with `np.partition`, which is O(n) in the group
+and allocates nothing beyond one group. The stage now takes **604 s** with a peak
+resident set of **2.78 GiB** (measured with `/usr/bin/time -l`), and the per-group
+medians are unchanged - the regression test asserts that they agree with the sorted
+version.
+
+The memory guard's declaration was raised from 2.0 GB to the measured 2.4 GB: a
+declaration that is lower than the measurement is not a declaration.

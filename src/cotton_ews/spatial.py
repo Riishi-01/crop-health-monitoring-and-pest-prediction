@@ -260,21 +260,25 @@ def _sos_source_for(in_window, hidden, before_record, order, starts, ends, i):
 def _group_median(labels: np.ndarray, values: np.ndarray, n_fields: int):
     """The median of ``values`` within each label group.
 
-    ``labels`` and ``values`` must already be sorted by label. Returns an array of length
-    ``n_fields`` with NaN for the empty groups.
+    ``labels`` must be sorted (so the groups are contiguous); ``values`` need **not** be
+    sorted within them - the median is selected per group with ``np.partition``.
+
+    That matters: the earlier implementation sorted all forty million values with one
+    ``np.lexsort`` and then took the middle element of each group. The sort is O(n log n)
+    in the whole array and its temporaries drove the process's physical footprint to
+    6.7 GB on an 8 GB machine - the machine was paging, and the stage took an hour. A
+    per-group selection is O(n) in the group, uses no temporaries beyond one group, and
+    is about thirty times faster.
     """
     # labels run 1..n_fields; label 0 is the background, so there are n_fields groups
     starts = np.searchsorted(labels, np.arange(n_fields + 2))
-    group_start = starts[:n_fields]
-    counts = np.diff(starts)[:n_fields]
     out = np.full(n_fields, np.nan)
-    nonempty = counts > 0
-    if not nonempty.any():
-        return out
-    s = group_start[nonempty]
-    c = counts[nonempty]
-    mid = s + (c - 1) // 2
-    out[nonempty] = values[mid]
+    for i in range(n_fields):
+        s, e = int(starts[i]), int(starts[i + 1])
+        if e <= s:
+            continue
+        k = (e - s - 1) // 2
+        out[i] = np.partition(values[s:e], k)[k]
     return out
 
 
@@ -785,8 +789,7 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
         sos_per = np.full(n_fields, np.nan)
         if n_fields and sos_valid.any():
             si = np.nonzero(sos_valid)[0]
-            srt = np.lexsort((sos_flat[si], sorted_labels[si]))
-            sos_per = _group_median(sorted_labels[si][srt], sos_flat[si][srt], n_fields)
+            sos_per = _group_median(sorted_labels[si], sos_flat[si], n_fields)
         span_per = np.fmax.reduceat(span_flat, starts) if n_fields else np.array([])
         span_per = np.where(size > 0, span_per, np.nan)
         above_per = np.fmax.reduceat(above_flat.astype("float64"), starts) if n_fields else np.array([])
@@ -840,15 +843,14 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
                 continue
             v = ndvi.ravel()
             valid = np.isfinite(v)
-            idx = np.nonzero(valid)[0]
-            if idx.size == 0:
-                del ndvi, v
+            # the pixels in **label order**: the order was computed once, and reusing it
+            # avoids a forty-million element sort per window
+            keep = order[valid[order]]
+            if keep.size == 0:
+                del ndvi, v, valid
                 continue
-            lab = flat[idx]
-            val = v[idx]
-            srt = np.lexsort((val, lab))
-            lab_s = lab[srt]
-            val_s = val[srt]
+            lab_s = flat[keep]
+            val_s = v[keep]
             med = _group_median(lab_s, val_s, n_fields)
             obs = _obs_per_window(district, w)
             if obs is not None:
@@ -861,7 +863,7 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
                     continue
                 wri.writerow([f"{district}-F{i:05d}", w, round(float(med[i - 1]), 4),
                               int(obs_per[i - 1]) if i - 1 < len(obs_per) else 0])
-            del ndvi, v, valid, idx, lab, val, srt, lab_s, val_s, med
+            del ndvi, v, valid, keep, lab_s, val_s, med
 
     with open(FIELD_TABLE, "w", newline="", encoding="utf-8") as fh:
         wri = csv.DictWriter(fh, fieldnames=list(fields[0].keys()) if fields else ["field_id"])
@@ -898,6 +900,7 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
     domain = _domain_mask(district, grid, aoi)
     np.save(phenology.PHENOLOGY_DIR / f"{district}_domain.npy", domain)
 
+
     # --- 9. the independent check: ESA WorldCover
     #
     # The check is made against the **mask** the layer was built from, inside the AOI
@@ -912,6 +915,10 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
             progress=lambda tile, what: print(f"  [worldcover] {tile}: {what}", flush=True))
         wc_report = worldcover.compare(
             mask, wc_mask, aoi, float(aoi.sum()) / PIXELS_PER_HA)
+        # the cropland **domain** is the apples-to-apples comparison: WorldCover's class
+        # 40 is all cropland, while the field layer is a cotton candidate layer
+        wc_report["cropland_domain"] = worldcover.compare(
+            domain, wc_mask, aoi, float(aoi.sum()) / PIXELS_PER_HA)
         write_json(WORLDCOVER_REPORT, wc_report)
     except Exception as exc:
         wc_report = {"ok": False, "reason": f"{type(exc).__name__}: {exc}"}
@@ -926,7 +933,9 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
     with open(AREA_VALIDATION, "w", newline="", encoding="utf-8") as fh:
         cols = ["district", "mapped_ha", "official_cotton_ha", "official_total_cropped_ha",
                 "official_geographical_ha", "pct_diff_vs_cotton", "pct_diff_vs_total_cropped",
-                "data_limited", "note"]
+                "des_year", "des_cotton_ha", "des_paddy_ha", "des_maize_ha",
+                "des_net_area_sown_ha", "pct_diff_vs_des_cotton", "pct_diff_vs_des_net_sown",
+                "data_limited", "note", "des_note"]
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerow(reconciliation)
@@ -993,11 +1002,14 @@ def build_field_layer(district: str, budget: Budget, min_area_ha: float = MIN_FI
                           "onset of a crop that greened up inside them is "
                           "reconstructed by interpolation, not by the first observed "
                           "crossing"),
-            "sos_observed_ha": round(float((sos_in_window & candidate).sum()) / PIXELS_PER_HA, 1),
-            "sos_hidden_by_hole_ha": round(float((sos_hidden & candidate).sum()) / PIXELS_PER_HA, 1),
-            "sos_before_record_ha": round(float((sos_before & candidate).sum()) / PIXELS_PER_HA, 1),
+            # the classes are counted **inside the AOI**, like every other area in the
+            # report: the grid is the district's bounding box, and 46 % of it is not the
+            # district
+            "sos_observed_ha": round(float((sos_in_window & candidate & aoi).sum()) / PIXELS_PER_HA, 1),
+            "sos_hidden_by_hole_ha": round(float((sos_hidden & candidate & aoi).sum()) / PIXELS_PER_HA, 1),
+            "sos_before_record_ha": round(float((sos_before & candidate & aoi).sum()) / PIXELS_PER_HA, 1),
             "sos_missing_ha": round(float((~(sos_in_window | sos_hidden | sos_before)
-                                           & candidate).sum()) / PIXELS_PER_HA, 1),
+                                           & candidate & aoi).sum()) / PIXELS_PER_HA, 1),
         },
         "radiometry": {"strong_ok": rad.get("strong_ok"), "strong_window": rad.get("strong_window"),
                        "strong_median_red": rad.get("strong_median_red"),
@@ -1031,7 +1043,7 @@ def reconcile_area(district: str, mapped_ha: float) -> dict:
     area and against the official **total cropped area** - because the difference between them
     is the finding.
     """
-    from .sources.area import load_anchors
+    from .sources.area import des_anchor, load_anchors
 
     anchors = load_anchors() or {}
     profiles = anchors.get("profiles", {}) or {}
@@ -1065,7 +1077,15 @@ def reconcile_area(district: str, mapped_ha: float) -> dict:
                 "discriminator (red-edge phenology or SAR) that the v1 layer does not have")
         data_limited = "false"
 
-    return {
+    # The **second, more recent** anchor: the Directorate of Economics and Statistics
+    # publishes the same statistics annually, and the district profile is 2016-17
+    # vintage. Both are published, with their vintages: the comparison is a check, and a
+    # check that only one number can disagree with is not a check.
+    des = des_anchor(2024) or {}
+    des_crops = des.get("crops", {}) or {}
+    des_net = (des.get("land", {}) or {}).get("Net Area Sown")
+
+    out = {
         "district": district,
         "mapped_ha": round(mapped_ha, 1),
         "official_cotton_ha": cotton_ha,
@@ -1076,6 +1096,18 @@ def reconcile_area(district: str, mapped_ha: float) -> dict:
         "data_limited": data_limited,
         "note": note,
     }
+    if des:
+        out["des_year"] = des.get("year")
+        out["des_cotton_ha"] = des_crops.get("Cotton")
+        out["des_paddy_ha"] = des_crops.get("Paddy")
+        out["des_maize_ha"] = des_crops.get("Maize")
+        out["des_net_area_sown_ha"] = des_net
+        out["pct_diff_vs_des_cotton"] = pct(des_crops.get("Cotton"))
+        out["pct_diff_vs_des_net_sown"] = pct(des_net)
+        out["des_note"] = ("the DES 'Area Under Crops in Each District' report for "
+                           f"{des.get('year')}; the AOI is the undivided Warangal "
+                           "district, so the rural and the urban rows are summed")
+    return out
 
 
 def _obs_per_window(district: str, w: int):

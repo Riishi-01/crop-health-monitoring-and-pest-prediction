@@ -41,7 +41,7 @@
       }
     },
     "f1": 0.8503,
-    "generated_utc": "2026-11-11T20:19:36Z",
+    "generated_utc": "2026-11-11T23:56:08Z",
     "inside_the_aoi": {
       "both_ha": 189852.1,
       "our_cropland_ha": 232039.9,
@@ -58,7 +58,7 @@
     "recall_denominator_ha": 214522.1
   },
   "f1": 0.4046,
-  "generated_utc": "2026-11-11T20:19:36Z",
+  "generated_utc": "2026-11-11T23:56:08Z",
   "inside_the_aoi": {
     "both_ha": 66128.1,
     "our_cropland_ha": 112393.2,
