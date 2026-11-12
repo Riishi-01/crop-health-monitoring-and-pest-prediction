@@ -1,0 +1,341 @@
+/* The overview: where is the risk this week?
+ *
+ * The landing route of the design of record (FP-3). Three panels, one question:
+ *
+ *   1. the district choropleth — the six advisory districts, ramped by the model's
+ *      above-ETL probability for the selected pest and advisory week, each labelled
+ *      with its Kapas Kanti class;
+ *   2. the validation strip — the model's PR-AUC per pest against the best baseline,
+ *      with the cross-validation scheme printed inline;
+ *   3. the season timeline — the selected location's weekly risk, with the advisory
+ *      weeks marked and the rainfall behind it.
+ *
+ * The choropleth is drawn in the working CRS (EPSG:32644), the same as the field map,
+ * so the two are one coordinate system and the districts line up with the fields.
+ */
+(function () {
+  "use strict";
+
+  var App = window.App;
+  var DATA = window.DATA;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  function el(name, attrs) {
+    var node = document.createElementNS(SVGNS, name);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+      node.setAttribute(k, attrs[k]);
+    }
+    return node;
+  }
+
+  function num(v, digits) {
+    if (v === null || v === undefined || v === "") return "—";
+    if (typeof v === "number") {
+      return digits === undefined ? v.toLocaleString("en-IN")
+        : v.toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
+    return String(v);
+  }
+
+  function seqColor(t) {
+    var styles = getComputedStyle(document.documentElement);
+    var i = Math.max(0, Math.min(7, Math.round(t * 7)));
+    return styles.getPropertyValue("--color-seq-" + i).trim() || "#ccc";
+  }
+
+  function walk(coords, visit) {
+    if (!coords) return;
+    if (typeof coords[0] === "number") { visit(coords); return; }
+    for (var i = 0; i < coords.length; i++) walk(coords[i], visit);
+  }
+
+  /* ------------------------------------------------------------------ the choropleth */
+  function choropleth(host) {
+    var districts = App.districts;
+    if (!districts.length) {
+      host.innerHTML = '<p class="detail__empty">No district geometry in this build.</p>';
+      return;
+    }
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    districts.forEach(function (d) {
+      walk(d.geometry && d.geometry.coordinates, function (p) {
+        if (p[0] < x0) x0 = p[0];
+        if (p[0] > x1) x1 = p[0];
+        if (p[1] < y0) y0 = p[1];
+        if (p[1] > y1) y1 = p[1];
+      });
+    });
+    if (!isFinite(x0)) {
+      host.innerHTML = '<p class="detail__empty">No district geometry in this build.</p>';
+      return;
+    }
+    var pad = Math.max(x1 - x0, y1 - y0) * 0.03;
+    var width = 1000, height = 760;
+    /* one scale for both axes, so the districts keep their shape */
+    var s = Math.min(width / (x1 - x0 + 2 * pad), height / (y1 - y0 + 2 * pad));
+    var marginX = (width - (x1 - x0 + 2 * pad) * s) / 2;
+    var marginY = (height - (y1 - y0 + 2 * pad) * s) / 2;
+    /* the working CRS is metres, northing up: the screen's y is the other way */
+    var tx = function (x) { return (x - (x0 - pad)) * s + marginX; };
+    var ty = function (y) { return (y1 + pad - y) * s + marginY; };
+
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, role: "img",
+      "aria-label": "The advisory districts, shaded by the model's above-ETL probability" });
+
+    districts.forEach(function (d) {
+      var path = "";
+      walk(d.geometry && d.geometry.coordinates, function (p) {
+        path += (path ? " " : "") + tx(p[0]).toFixed(1) + "," + ty(p[1]).toFixed(1);
+      });
+      var risk = App.risk(d.slug, App.state.pest, App.state.week);
+      var t = risk && risk.risk !== null ? Math.max(0, Math.min(1, risk.risk)) : 0;
+      var shape = el("path", {
+        d: "M" + path + "Z",
+        class: "choropleth__district" + (d.slug === App.state.district ? " choropleth__district--selected" : ""),
+        fill: risk ? seqColor(t) : "var(--color-map-bg)",
+        tabindex: "0",
+        role: "button",
+        "aria-label": d.slug + ": " + (risk ? num(risk.risk, 3) + " above-ETL probability" : "no risk for this pest and week")
+      });
+      shape.addEventListener("click", function () {
+        App.set({ district: d.slug });
+      });
+      shape.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); App.set({ district: d.slug }); }
+      });
+      svg.appendChild(shape);
+      /* the label: the district's name and its risk */
+      var cx = 0, cy = 0, n = 0;
+      walk(d.geometry && d.geometry.coordinates, function (p) { cx += p[0]; cy += p[1]; n++; });
+      var label = el("text", {
+        x: tx(cx / n).toFixed(1), y: ty(cy / n).toFixed(1),
+        class: "choropleth__label", "text-anchor": "middle"
+      });
+      label.textContent = d.slug;
+      svg.appendChild(label);
+      var value = el("text", {
+        x: tx(cx / n).toFixed(1), y: (ty(cy / n) + 16).toFixed(1),
+        class: "choropleth__value", "text-anchor": "middle"
+      });
+      value.textContent = risk ? num(risk.risk, 2) : "—";
+      svg.appendChild(value);
+    });
+
+    var wrap = document.createElement("div");
+    wrap.className = "choropleth";
+    wrap.appendChild(svg);
+    host.appendChild(wrap);
+
+    /* the legend: a ramp with its ends, and the classes */
+    var legend = document.createElement("div");
+    legend.className = "legend";
+    var ramp = document.createElement("div");
+    ramp.className = "legend__ramp";
+    for (var i = 0; i < 8; i++) {
+      var step = document.createElement("span");
+      step.className = "legend__step";
+      step.style.background = seqColor(i / 7);
+      ramp.appendChild(step);
+    }
+    var scale = document.createElement("div");
+    scale.className = "legend__scale";
+    scale.innerHTML = "<span>0</span><span>the model's above-ETL probability</span><span>1</span>";
+    legend.appendChild(ramp);
+    legend.appendChild(scale);
+    host.appendChild(legend);
+  }
+
+  /* ------------------------------------------------------------------ the validation strip */
+  function validationStrip(host) {
+    var metrics = DATA.model_metrics || {};
+    var results = metrics.results || {};
+    var pests = App.pests.length ? App.pests : Object.keys(results);
+    var rows = pests.map(function (pest) {
+      var res = results[pest];
+      if (!res || res.error) {
+        return [pest.replace(/_/g, " "), "—", "—", "not modelled", res ? res.error : ""];
+      }
+      var schemes = res.results || {};
+      var model = (schemes.hist_gradient_boosting || {}).leave_one_location_out;
+      var logistic = (schemes.logistic_regression || {}).leave_one_location_out;
+      var base = (schemes.baseline_prevalence || {}).leave_one_location_out;
+      if (!model && !logistic) return [pest.replace(/_/g, " "), "—", "—", "no metrics", ""];
+      /* the better of the two models, as the metric object (not as a number) */
+      var best = model && logistic
+        ? ((model.pr_auc || 0) >= (logistic.pr_auc || 0) ? model : logistic)
+        : (model || logistic);
+      var beats = base && best ? (best.pr_auc > base.pr_auc) : null;
+      return [
+        pest.replace(/_/g, " "),
+        num(best.pr_auc, 3),
+        num(base ? base.pr_auc : null, 3),
+        beats === null ? "no baseline" : (beats ? "beats the baseline" : "does not beat the baseline"),
+        "leave-one-location-out · " + num(best.folds) + " folds · " +
+          num(best.fold_mean, 2) + " ± " + num(best.fold_std, 2)
+      ];
+    });
+    var html = "<table class=\"datatable\"><thead><tr><th>pest</th><th>the model</th>" +
+      "<th>the prevalence baseline</th><th>the verdict</th><th>the scheme and the fold spread</th>" +
+      "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      html += "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>";
+    });
+    html += "</tbody></table>";
+    host.innerHTML = html;
+  }
+
+  /* ------------------------------------------------------------------ the season timeline */
+  function timeline(host) {
+    var series = (DATA.mechanism || {})["the series"] || [];
+    var location = null;
+    for (var i = 0; i < series.length; i++) {
+      if (series[i].district === App.state.district) { location = series[i]; break; }
+    }
+    if (!location) {
+      host.innerHTML = '<p class="detail__empty">No advisory series for this district in this build.</p>';
+      return;
+    }
+    var pest = App.state.pest;
+    var weeks = location.weeks;
+    if (!weeks.length) {
+      host.innerHTML = '<p class="detail__empty">No advisory weeks for ' + location.location + '.</p>';
+      return;
+    }
+    var width = 1000, height = 250;
+    var padL = 46, padR = 20, padT = 26, padB = 44;
+    var innerW = width - padL - padR;
+    var innerH = height - padT - padB;
+    /* Two bands on one axis: the rainfall below, the model's probability above. They
+     * are different quantities on different scales, and drawing the probability on the
+     * millimetre scale would make it look like a rainfall reading. */
+    var rainH = innerH * 0.62;
+    var probH = innerH * 0.38;
+    var maxRain = 10;
+    weeks.forEach(function (w) {
+      maxRain = Math.max(maxRain, w.rain_actual_mm || 0, w.rain_forecast_mm || 0);
+    });
+    var step = innerW / Math.max(1, weeks.length);
+    var barW = Math.max(3, step * 0.5);
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + height, role: "img",
+      "aria-label": location.location + ": the weekly rainfall and the model's risk for " + pest });
+
+    /* the rainfall axis */
+    for (var g = 0; g <= 4; g++) {
+      var value = maxRain * g / 4;
+      var y = padT + rainH - (value / maxRain) * rainH;
+      svg.appendChild(el("line", { x1: padL, x2: width - padR, y1: y, y2: y, class: "chart__grid" }));
+      var tick = el("text", { x: padL - 8, y: y + 4, class: "chart__tick", "text-anchor": "end" });
+      tick.textContent = Math.round(value);
+      svg.appendChild(tick);
+    }
+    var axis = el("text", { x: padL - 8, y: padT - 10, class: "chart__axis", "text-anchor": "end" });
+    axis.textContent = "mm";
+    svg.appendChild(axis);
+
+    weeks.forEach(function (w, i) {
+      var cx = padL + step * i + step / 2;
+      var barH = ((w.rain_actual_mm || 0) / maxRain) * rainH;
+      svg.appendChild(el("rect", {
+        x: (cx - barW).toFixed(1), y: (padT + rainH - barH).toFixed(1),
+        width: barW.toFixed(1), height: Math.max(0, barH).toFixed(1), class: "chart__bar"
+      }));
+      /* the forecast: hatched, lighter - never confused with what actually fell */
+      var fcH = ((w.rain_forecast_mm || 0) / maxRain) * rainH;
+      svg.appendChild(el("rect", {
+        x: (cx - barW).toFixed(1), y: (padT + rainH - fcH).toFixed(1),
+        width: barW.toFixed(1), height: Math.max(0, fcH).toFixed(1),
+        class: "chart__bar chart__bar--forecast"
+      }));
+      /* the model's probability: its own band, 0 at the bottom and 1 at the top */
+      var probability = (w.pests[pest] || {}).probability;
+      if (probability !== null && probability !== undefined) {
+        var py = padT + probH - probability * probH;
+        svg.appendChild(el("circle", {
+          cx: cx.toFixed(1), cy: py.toFixed(1), r: 4,
+          class: "chart__dot" + (w.pests[pest].above_etl === "1" ? " chart__dot--above" : "")
+        }));
+      }
+      var label = el("text", { x: cx.toFixed(1), y: height - padB + 18, class: "chart__tick",
+        "text-anchor": "middle" });
+      label.textContent = w.week;
+      svg.appendChild(label);
+      /* the selected week is marked */
+      if (w.week === App.state.week) {
+        svg.appendChild(el("rect", {
+          x: (cx - step / 2).toFixed(1), y: padT - 14, width: step.toFixed(1),
+          height: (rainH + 22).toFixed(1), class: "chart__selected"
+        }));
+      }
+    });
+    /* the probability band's own scale */
+    svg.appendChild(el("line", { x1: padL, x2: width - padR, y1: padT, y2: padT, class: "chart__grid" }));
+    var one = el("text", { x: padL - 8, y: padT + 4, class: "chart__tick", "text-anchor": "end" });
+    one.textContent = "1";
+    svg.appendChild(one);
+    var zero = el("text", { x: padL - 8, y: padT + probH + 4, class: "chart__tick", "text-anchor": "end" });
+    zero.textContent = "0";
+    svg.appendChild(zero);
+    var probLabel = el("text", { x: width - padR, y: padT - 10, class: "chart__axis", "text-anchor": "end" });
+    probLabel.textContent = "the model's probability";
+    svg.appendChild(probLabel);
+
+    var foot = el("text", { x: padL, y: height - 8, class: "chart__axis" });
+    foot.textContent = "the advisory's weeks · the bars are the advisory's own rainfall " +
+      "(the hatched part is what it forecast) · the dots are the model's probability";
+    svg.appendChild(foot);
+
+
+    var wrap = document.createElement("div");
+    wrap.className = "chart";
+    wrap.appendChild(svg);
+    host.appendChild(wrap);
+  }
+
+  /* ------------------------------------------------------------------ the view */
+  function render() {
+    var host = document.getElementById("overview");
+    if (!host) return;
+    host.innerHTML = "";
+
+    var head = document.createElement("p");
+    head.className = "panel__note";
+    head.innerHTML = "The model's above-ETL probability for <b>" +
+      App.state.pest.replace(/_/g, " ") + "</b> in advisory week <b>" + App.state.week +
+      "</b>, by district. The probabilities are the model's; the labels it was trained " +
+      "on are the advisory's own above-ETL statements — <b>weak supervision</b>, not " +
+      "crop-level ground truth.";
+    host.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "grid overview__grid";
+    host.appendChild(grid);
+
+    var mapPanel = document.createElement("section");
+    mapPanel.className = "panel panel--map overview__map";
+    mapPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Where the risk is</h2></div>";
+    grid.appendChild(mapPanel);
+    var mapHost = document.createElement("div");
+    mapPanel.appendChild(mapHost);
+    choropleth(mapHost);
+
+    var stripPanel = document.createElement("section");
+    stripPanel.className = "panel panel--detail overview__strip";
+    stripPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Can the model be trusted?</h2></div>";
+    grid.appendChild(stripPanel);
+    var stripHost = document.createElement("div");
+    stripPanel.appendChild(stripHost);
+    validationStrip(stripHost);
+
+    var timePanel = document.createElement("section");
+    timePanel.className = "panel panel--table";
+    timePanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">The season, week by week</h2></div>";
+    host.appendChild(timePanel);
+    var timeHost = document.createElement("div");
+    timePanel.appendChild(timeHost);
+    timeline(timeHost);
+  }
+
+  window.App = window.App || {};
+  window.App.overview = { render: render };
+  if (App && App.subscribe) App.subscribe(render);
+})();

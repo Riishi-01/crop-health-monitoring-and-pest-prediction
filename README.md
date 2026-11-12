@@ -234,9 +234,11 @@ no build step, no network request at view time; open the file and it works.
 | | |
 |---|---|
 | the map | an **SVG** of the district and 6 000 field polygons, ramped by peak NDVI, area, growing season, start of season or crop class, with a scale bar, a legend, the keyboard path and an **opt-in** online basemap |
-| the selectors | district · map layer · composite window — all in the URL hash, so every view is a shareable link |
+| the selectors | pest · advisory week · district · map layer · composite window — all in the URL hash, so every view is a shareable link |
 | the table | the fields, sortable by any column, filterable by id and by facet, exportable as CSV; the table and the map are two views of one selection |
-| the priority | the model's own cross-validated performance with **the scheme printed inline**, the label corpus and what was held back from it, the fused visit list with the reason for each rank, and the flight plan against the blanket survey of the district |
+| the overview | the landing route: the six advisory districts shaded by the model's above-ETL probability for the selected pest and week, the model's own cross-validated performance against the baseline, and the season week by week |
+| the mechanism | the bespoke SVG chart: the advisory's **own** rainfall (solid) and what it **forecast** (hatched), the above-ETL verdict for each pest as a filled or hollow marker, one shared x-axis, and a direction of association computed by the pipeline from the published numbers |
+| the priority | the model's metrics with **the scheme printed inline**, the label corpus and what was held back from it, the fused visit list with the reason for each rank, and the flight plan against the blanket survey of the district |
 | the notes | the validation, the provenance and the limits — every number with the artefact it came from |
 
 The **pest** routes of the design of record are now built: the advisory parser, the

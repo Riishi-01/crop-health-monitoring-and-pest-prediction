@@ -32,14 +32,15 @@ BUNDLE_BUDGET_MB = 3.0
 
 #: The ids the scripts reach for.
 REQUIRED_IDS = [
-    "f-district", "f-layer", "f-window", "f-search",
+    "f-pest", "f-week", "f-district", "f-layer", "f-window", "f-search",
     "status", "kpis", "map", "map-desc", "legend", "detail",
-    "tablewrap", "table-note", "priority", "validation", "provenance", "limits",
-    "footer-meta",
+    "tablewrap", "table-note", "overview", "priority", "mechanism", "validation",
+    "provenance", "limits", "footer-meta",
 ]
 
 #: The routes the router knows about.
-ROUTES = ["fields", "priority", "validation", "provenance", "limits"]
+ROUTES = ["overview", "fields", "priority", "mechanism", "validation", "provenance",
+          "limits"]
 
 #: The phrases that mark the loading, empty and error states.
 STATE_PHRASES = {
@@ -198,6 +199,55 @@ def check_contract(problems: list[str]) -> None:
             fail(problems, f"site/index.html: the script {src} does not exist")
 
 
+def check_keys(problems: list[str]) -> None:
+    """Every key the scripts read must exist.
+
+    Two registries, and both are silent when they fail:
+
+    * **``App.<key>``** — the app's own public surface. A typo (``App.pets`` for
+      ``App.pests``) is invisible to a reader and to the browser: the expression is
+      ``undefined`` and the view throws on the next line. It happened once, and it cost
+      an afternoon of bisecting a three-line function.
+    * **``DATA.<key>``** — the published payload. A key that the pipeline does not
+      publish is ``undefined`` in the browser, and the panel that reads it renders
+      empty without saying so.
+
+    The registries are read from the sources themselves, so a new key is checked the
+    moment it is used.
+    """
+    scripts = sorted(SITE.glob("assets/*.js"))
+    defined: set[str] = set()
+    referenced: set[tuple[str, str]] = set()
+    for path in scripts:
+        text = path.read_text()
+        # the keys the app declares: the object literal and the assignments
+        literal = re.search(r"window\.App\s*=\s*\{(.*?)\n\s*\};", text, re.S)
+        if literal:
+            for m in re.finditer(r"^\s{4}([A-Za-z_][A-Za-z0-9_]*)\s*:", literal.group(1),
+                                 re.M):
+                defined.add(m.group(1))
+        for m in re.finditer(r"(?:window\.)?App\.([A-Za-z_][A-Za-z0-9_]*)\s*=[^=]",
+                             text):
+            defined.add(m.group(1))
+        for m in re.finditer(r"(?<![\w.])App\.([A-Za-z_][A-Za-z0-9_]*)", text):
+            referenced.add((path.name, m.group(1)))
+    for name, key in sorted(referenced):
+        if key in defined:
+            continue
+        fail(problems, f"site/assets/{name}: the app's key 'App.{key}' is never defined")
+
+    bundle = SITE / "data" / "bundle.js"
+    if bundle.exists():
+        text = bundle.read_text()
+        payload = json.loads(text[text.index("=") + 1:text.rindex(";")].strip())
+        for path in scripts:
+            for m in re.finditer(r"(?<![\w.])DATA\.([A-Za-z_][A-Za-z0-9_]*)", path.read_text()):
+                key = m.group(1)
+                if key not in payload:
+                    fail(problems,
+                         f"site/assets/{path.name}: the payload has no key 'DATA.{key}'")
+
+
 def main() -> int:
     problems: list[str] = []
     check_no_cdn(problems)
@@ -206,6 +256,7 @@ def main() -> int:
     fonts = check_fonts(problems)
     check_states(problems)
     check_contract(problems)
+    check_keys(problems)
 
     report = {
         "ok": not problems,

@@ -1,0 +1,96 @@
+# The remaining work
+
+A single list of what is left, in the order it should be done, with the reason each
+item is on the list and what "done" means for it. Every item is either a piece of the
+design of record that is not built, a defect that is known, or a decision that is still
+open. Nothing here is "nice to have": each item is either promised in the SRS, listed
+in the data contract, or needed to make the dashboard answer the question the project
+exists for.
+
+The plan (as of 2026-11-12):
+
+| | |
+|---|---|
+| **now** | the dashboard: the payload, the filters, the overview, the mechanism chart, the validation detail, the provenance |
+| **next** | the rest of Warangal: the water-variance residual, the field features, the map's layers |
+| **then** | the other five districts — which do **not** fit in the byte budget |
+| **open** | the two decisions only the author can take: the budget for the other districts, and the districts the advisory does not write about |
+
+---
+
+## A · The dashboard (the immediate work)
+
+| # | what | why it is on the list | done when |
+|---|---|---|---|
+| **A1** | The payload carries the pests, the advisory weeks, the mechanism series, the advisory issues and the artefact manifest | the design's bundle contract (`03-frontend-and-map.md` §7) names `meta.pests`, `meta.weeks`, `mechanism` and `provenance`; none of them are published | `window.DATA` carries them and the checks assert it |
+| **A2** | The **pest** selector (AM-001) | pest, week and district are the three global filters that drive every panel (FP-4); the site has district only | the filter bar carries it, the URL carries it, and every panel follows it |
+| **A3** | The **advisory week** selector (AM-002) | as above — the site has the *composite window*, which is a different thing | as above |
+| **A4** | `#/overview` — the landing route | the design's landing route: the district choropleth ramped by the above-ETL probability with the Kapas Kanti class labelled, the mechanism strip, the validation summary strip, the season timeline | the route exists, is the landing route, and answers "where is the risk this week?" |
+| **A5** | `#/mechanism` — the bespoke SVG chart | the centrepiece of the scientific argument (rain suppresses jassid, not whitefly); the design says no library renders it well | the chart renders with the rainfall bars (actual solid, forecast hatched), the above-ETL markers (shape, not only colour), one shared x-axis across the pest rows, and a Spearman-derived direction annotation per row |
+| **A6** | `#/validation` — the per-pest model detail | the design: the model beside the three baselines, the PR curve, the precision@k bars, the confusion matrix, the fold spread, and a plain-language sentence per pest | the validation page carries it, with **the CV scheme printed on the panel** |
+| **A7** | `#/provenance` — the advisory issues, the audit, the raw text, the manifest | AM-013, AM-014: the source of every number, with the extracted spans highlighted | the route carries the issue list with the SHA-256s, the audit summary, the raw crop-condition text with the spans highlighted, and the artefact manifest |
+| **A8** | The map and the table carry the risk | the design's layer set is fused score · NDVI · NDRE · NDMI₂₂ · NDI45 · candidate biotic residual; the site has NDVI, area, GSL, SOS and crop class | the map ramps by the selected pest's score, the top-N fields are outlined and labelled, and the table carries the rank, the residual, the district score and the fused score |
+| **A9** | The CI checks for the new routes | the site has element-contract, budget and state checks; the new views need their own | `make check-site` fails when a route, an element or a payload key goes missing |
+
+**A8 depends on B1**: the residual per field does not exist yet (see below).
+
+---
+
+## B · The rest of Warangal (the satellite half)
+
+| # | what | why | done when |
+|---|---|---|---|
+| **B1** | **M-6, the water-variance removal** — the random forest on the red-edge bands, per field | the candidate biotic residual is *the* field-level signal the whole ranking rests on; today the residual is the field's NDVI minus the district median, with no water variance removed | the residual is per field per window, published, and the map ramps by it |
+| **B2** | The field features per field per composite (NDRE, NDMI₂₂, NDI45, GRVI, the water residual) | the design's `field_index` payload; without it the map cannot offer NDRE / NDMI / NDI45 | `data/curated/field_features.*` exists and the bundle carries it |
+| **B3** | The composite windows the cloud hole closed | 21 Jun – 8 Sep was never observable; nothing can be done about it | **closed — nothing to do**; the record says so |
+| **B4** | The area reconciliation at the 0.5 ha and 1.0 ha floors | the retain floor is 0.1 ha; the decision was to report at all three | the reconciliation table carries the three floors |
+
+---
+
+## C · The other five districts — and the budget
+
+The five remaining tiered districts need about **2.7 GiB each**; **1.32 GiB** is left of
+the 12 GiB cap. **They do not fit.** Three ways out, and only the author can choose:
+
+| option | what it costs | what it buys |
+|---|---|---|
+| **C1** | raise the cap | the five districts, at ~13.5 GiB in total. The cap was set as a hard constraint and has never been raised |
+| **C2** | a cheaper acquisition: the COG collection, a per-window scene cap, or the phase-1 bands only | two or three districts, with a thinner layer (no phase-2 red-edge, so **no residual** — see B1) |
+| **C3** | Sentinel-1 SAR for the monsoon | a cloud-proof layer, but a different product and a new delineation; the SRS defers it (D3) |
+
+Until one of them is chosen, the five districts stay in the "no satellite layer in this
+build" state the dashboard already shows, and the model and the plan stay Warangal-only.
+
+---
+
+## D · The science that is not finished
+
+| # | what | why | done when |
+|---|---|---|---|
+| **D1** | **whitefly and pink bollworm do not beat the prevalence baseline** (0.237 vs 0.312; 0.245 vs 0.387) | published, not tuned away; the corpus is small and weakly supervised | more labels would fix it — which means the other districts (C) or the other-language editions (D2) |
+| **D2** | The four tiered districts the English advisory does not write about — Khammam, Karimnagar, Mahabubnagar, Wardha | they have rainfall but **no prose**, so no labels; the English advisory simply does not cover them | the Telugu / Hindi editions are parsed and translated, or the gap is stated as permanent |
+| **D3** | The **American bollworm** is never reported by the advisory | it is in the ETL table and in the five in-scope pests, but the corpus never mentions it | it stays "not modelled" until an advisory reports it; the row must stay in the metrics |
+| **D4** | The fitted model artefact (AD-011), the advisory flags (AD-012) and the feature dictionary (AD-009) | the data contract lists them; they are not produced | the artefacts exist, or the contract says they are not produced in this build |
+
+---
+
+## E · The housekeeping
+
+| # | what | why |
+|---|---|---|
+| **E1** | The goal state's task table is **stale** | `make goal` marks S2.1–S3.2 as unfinished because it looks for `.parquet` artefacts while the pipeline writes `.csv`; the state must reflect what was executed |
+| **E2** | The data contract's remaining mismatches | AD-009, AD-012, AD-013, AD-016 and AD-018 have drifted from the implementation; each is either fixed or marked as not produced |
+| **E3** | The SRS schedule | Fri 13 Nov: the dashboard v1, the offline export, the tier gate at 12:00 |
+| **E4** | The remaining districts' advisories | the corpus has 374 files across 10 languages; only the English editions are parsed |
+
+---
+
+## What is *not* on the list
+
+- **The UAV plan's interactive parameter panel** (AM-011) and the flight-line overlay —
+  deferred at the author's instruction. The plan itself is computed and published; the
+  dashboard shows the numbers.
+- **A soil module, a pheromone-trap layout and a variable-rate prescription** — the SRS
+  marks them *Could*, and the soil one is barred from being a pest-model input in v1.
+- **A plotly dependency** — the site is dependency-free by ADR-0006 as built; the charts
+  are hand-written SVG, which is also what the mechanism chart wants.

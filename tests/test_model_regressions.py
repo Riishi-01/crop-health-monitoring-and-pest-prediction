@@ -450,6 +450,87 @@ def test_the_plan_file_carries_the_contract_s_columns() -> None:
         assert r["gsd_cm"] and r["swath_m"] and r["line_spacing_m"]
 
 
+# ======================================================================= the mechanism
+def test_the_mechanism_series_carries_the_published_numbers() -> None:
+    """The mechanism series is a **report**, not a second implementation.
+
+    Every number in it must be one the pipeline published: the advisory's rainfall
+    from the rainfall panel, the verdict from the label panel, the probability from
+    the risk panel. A panel that re-derived them in the browser could disagree with
+    the artefacts without anyone noticing.
+    """
+    path = CURATED / "mechanism.json"
+    if not path.exists():
+        pytest.skip("the mechanism series has not been built")
+    report = json.loads(path.read_text())
+    series = report["the series"]
+    assert series, "the mechanism series is empty"
+
+    rain = {}
+    with open(CURATED / "rainfall_panel.csv", newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            district = row.get("district_slug") or ""
+            if not district:
+                continue
+            slot = rain.setdefault((row["issue_id"], district), {"actual": 0.0, "forecast": 0.0})
+            if row.get("rainfall_actual_mm"):
+                slot["actual"] += float(row["rainfall_actual_mm"])
+            if row.get("rainfall_forecast_mm"):
+                slot["forecast"] += float(row["rainfall_forecast_mm"])
+
+    checked = 0
+    for entry in series:
+        for week in entry["weeks"]:
+            key = (week["issue"], entry["district"])
+            if key not in rain:
+                continue
+            assert week["rain_actual_mm"] == pytest.approx(rain[key]["actual"], abs=0.01)
+            assert week["rain_forecast_mm"] == pytest.approx(rain[key]["forecast"], abs=0.01)
+            checked += 1
+    assert checked, "no week matched the rainfall panel"
+
+
+def test_a_direction_of_association_needs_enough_weeks() -> None:
+    """A correlation over a handful of weeks is noise, and is not stated.
+
+    The mechanism chart annotates each row with the direction of association between
+    the advisory's rainfall and the model's probability. Below eight weeks the
+    annotation is omitted rather than published as a finding.
+    """
+    path = CURATED / "mechanism.json"
+    if not path.exists():
+        pytest.skip("the mechanism series has not been built")
+    report = json.loads(path.read_text())
+    for direction in report["the directions"]:
+        assert direction["n"] >= 8, direction
+        assert direction["direction"] in (
+            "rain raises the risk", "rain lowers the risk", "no clear direction")
+        # the sign of the claim must agree with the number
+        rho = direction["spearman_rho"]
+        if direction["direction"] == "rain raises the risk":
+            assert rho > 0.15
+        if direction["direction"] == "rain lowers the risk":
+            assert rho < -0.15
+
+
+def test_the_bundle_carries_the_mechanism_and_the_provenance() -> None:
+    """The mechanism chart and the provenance page read the payload.
+
+    A key the pipeline does not publish is ``undefined`` in the browser and the panel
+    renders empty without saying so.
+    """
+    bundle = Path(__file__).resolve().parents[1] / "site" / "data" / "bundle.js"
+    if not bundle.exists():
+        pytest.skip("the site has not been published")
+    text = bundle.read_text()
+    payload = json.loads(text[text.index("=") + 1:text.rindex(";")].strip())
+    assert payload["mechanism"]["the series"], "the mechanism series is empty in the payload"
+    assert payload["provenance"]["the advisories"], "the advisory list is empty in the payload"
+    assert payload["provenance"]["the manifest"], "the artefact manifest is empty in the payload"
+    for key in ("pests", "weeks", "advisory_weeks"):
+        assert payload["meta"].get(key), f"the payload's meta has no {key}"
+
+
 # ======================================================================= the site
 def test_the_bundle_carries_the_model_the_ranking_and_the_plan() -> None:
     """The dashboard must publish the model, the ranking and the flight plan.

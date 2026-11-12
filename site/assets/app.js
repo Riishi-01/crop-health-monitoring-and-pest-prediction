@@ -32,10 +32,13 @@
 
   /* ------------------------------------------------------------------ the state */
   var state = {
-    view: "fields",
+    view: "overview",
     district: "warangal",
     layer: "ndvi",
     window: 12,
+    /* the three global filters of the design: pest, advisory week, district */
+    pest: "jassid",
+    week: 19,
     q: "",
     facets: { minarea: false, blocks: false, crops: false },
     sort: "area_ha",
@@ -57,10 +60,29 @@
     series: {},
     windows: [],
     districts: [],
+    pests: [],
+    weeks: [],
     onChange: [],
     layer: function () {
       for (var i = 0; i < LAYERS.length; i++) if (LAYERS[i].id === state.layer) return LAYERS[i];
       return LAYERS[0];
+    },
+    /* The advisory week: its dates, its issue and the label the filter bar shows. */
+    week: function (n) {
+      n = n === undefined ? state.week : n;
+      for (var i = 0; i < App.weeks.length; i++) {
+        if (App.weeks[i].week === n) return App.weeks[i];
+      }
+      return null;
+    },
+    /* The model's probability for a district, a pest and a week. */
+    risk: function (district, pest, week) {
+      var rows = DATA.district_risk || [];
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r.district === district && r.pest === pest && r.week === week) return r;
+      }
+      return null;
     },
     subscribe: function (fn) { App.onChange.push(fn); },
     notify: function () { for (var i = 0; i < App.onChange.length; i++) App.onChange[i](); },
@@ -83,12 +105,15 @@
       var kv = pair.split("=");
       params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
     });
-    var view = path || "fields";
-    if (["fields", "priority", "validation", "provenance", "limits"].indexOf(view) < 0) view = "fields";
+    var view = path || "overview";
+    if (["overview", "fields", "priority", "mechanism", "validation", "provenance",
+         "limits"].indexOf(view) < 0) view = "overview";
     state.view = view;
     if (params.district) state.district = params.district;
     if (params.layer) state.layer = params.layer;
     if (params.window !== undefined && params.window !== "") state.window = parseInt(params.window, 10);
+    if (params.pest) state.pest = params.pest;
+    if (params.week !== undefined && params.week !== "") state.week = parseInt(params.week, 10);
     if (params.q !== undefined) state.q = params.q;
     if (params.sort) state.sort = params.sort;
     if (params.dir) state.dir = params.dir;
@@ -103,6 +128,8 @@
     var facets = Object.keys(state.facets).filter(function (f) { return state.facets[f]; });
     var parts = [
       "district=" + encodeURIComponent(state.district),
+      "pest=" + encodeURIComponent(state.pest),
+      "week=" + encodeURIComponent(state.week),
       "layer=" + encodeURIComponent(state.layer),
       "window=" + encodeURIComponent(state.window),
       "q=" + encodeURIComponent(state.q),
@@ -129,6 +156,25 @@
     App.windows = (DATA.window_quality || []).slice().sort(function (a, b) {
       return a.window - b.window;
     });
+    /* the pests and the advisory weeks: the two filters the model panel drives */
+    App.pests = (DATA.meta && DATA.meta.pests) || [];
+    var weeks = (DATA.meta && DATA.meta.advisory_weeks) || [];
+    App.weeks = weeks.map(function (w) {
+      return { week: w.issue ? issueNumber(w.issue) : 0, issue: w.issue,
+               start: w.week_start, end: w.week_end };
+    }).filter(function (w) { return w.week > 0; })
+      .sort(function (a, b) { return a.week - b.week; });
+    if (App.pests.indexOf(state.pest) < 0 && App.pests.length) state.pest = App.pests[0];
+    if (!App.week(state.week) && App.weeks.length) state.week = App.weeks[App.weeks.length - 1].week;
+  }
+
+  /* The issue's number: the corpus writes the advisories in roman numerals. */
+  var ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9,
+                X: 10, XI: 11, XII: 12, XIII: 13, XIV: 14, XV: 15, XVI: 16,
+                XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21, XXII: 22 };
+
+  function issueNumber(issue) {
+    return ROMAN[String(issue || "").toUpperCase()] || 0;
   }
 
   function fieldsFor(district) {
@@ -171,6 +217,14 @@
       return { value: d.slug, label: d.slug + " · " + d.area_km2 + " km²" };
     }), state.district);
 
+    fillSelect("f-pest", App.pests.map(function (p) {
+      return { value: p, label: p.replace(/_/g, " ") };
+    }), state.pest);
+
+    fillSelect("f-week", App.weeks.map(function (w) {
+      return { value: w.week, label: "week " + w.week + " · " + weekDates(w) };
+    }), state.week);
+
     fillSelect("f-layer", LAYERS.map(function (l) {
       return { value: l.id, label: l.label };
     }), state.layer);
@@ -187,6 +241,16 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-facet]"), function (btn) {
       btn.setAttribute("aria-pressed", state.facets[btn.dataset.facet] ? "true" : "false");
     });
+  }
+
+  /* The advisory week's dates, as the filter bar shows them. */
+  function weekDates(w) {
+    if (!w || !w.start || !w.end) return "—";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var a = new Date(w.start + "T00:00:00Z");
+    var b = new Date(w.end + "T00:00:00Z");
+    var fmt = function (d) { return d.getUTCDate() + " " + months[d.getUTCMonth()]; };
+    return fmt(a) + "–" + fmt(b);
   }
 
   /* The window's date span: the season starts on 1 June 2026, ten days per window. */
@@ -266,8 +330,10 @@
     var w = null;
     App.windows.forEach(function (x) { if (x.window === state.window) w = x; });
     var parts = [];
+    parts.push("<b>" + state.pest.replace(/_/g, " ") + "</b>");
+    var week = App.week();
+    parts.push("week <b>" + state.week + "</b> (" + weekDates(week) + ")");
     parts.push("<b>" + district + "</b>");
-    parts.push("<b>" + layer.label + "</b>");
     if (w) {
       parts.push("window <b>" + w.window + "</b> (" + windowLabel(w.window) + ")");
       parts.push((w.clear_fraction * 100).toFixed(1) + " % clear");
@@ -281,20 +347,48 @@
   }
 
   /* ------------------------------------------------------------------ the router */
+  function renderView() {
+    try {
+      if (state.view === "fields") {
+        renderKpis();
+        if (App.map) App.map.render();
+        if (App.table) App.table.render();
+        if (App.detail) App.detail.render();
+      } else if (state.view === "overview") {
+        renderKpis();
+        if (App.overview) App.overview.render();
+      } else if (state.view === "priority") {
+        if (App.priority) App.priority.render();
+      } else if (state.view === "mechanism") {
+        if (App.mechanism) App.mechanism.render();
+      } else if (App.notes) {
+        App.notes.render(state.view);
+      }
+    } catch (err) {
+      /* A view that throws must not take the page with it (AM-016): the error is
+       * shown in place, and the chrome keeps working. */
+      var host = document.querySelector('[data-view="' + state.view + '"]');
+      if (host) {
+        var box = host.querySelector(".view__error");
+        if (!box) {
+          box = document.createElement("p");
+          box.className = "view__error";
+          host.appendChild(box);
+        }
+        box.innerHTML = "<b>This view could not be drawn.</b> " +
+          String(err && err.message ? err.message : err) +
+          " STACK:" + String(err && err.stack ? err.stack : "") +
+          " — the rest of the dashboard still works.";
+      }
+      if (window.console && console.error) console.error(err);
+    }
+  }
+
   function render() {
     renderFilters();
     renderBasemapControl();
     renderStatus();
-    if (state.view === "fields") {
-      renderKpis();
-      if (App.map) App.map.render();
-      if (App.table) App.table.render();
-      if (App.detail) App.detail.render();
-    } else if (state.view === "priority") {
-      if (App.priority) App.priority.render();
-    } else if (App.notes) {
-      App.notes.render(state.view);
-    }
+    renderView();
     document.querySelectorAll("[data-view]").forEach(function (section) {
       section.hidden = section.dataset.view !== state.view;
     });
@@ -310,6 +404,12 @@
 
     document.getElementById("f-district").addEventListener("change", function (e) {
       App.set({ district: e.target.value, selected: null });
+    });
+    document.getElementById("f-pest").addEventListener("change", function (e) {
+      App.set({ pest: e.target.value });
+    });
+    document.getElementById("f-week").addEventListener("change", function (e) {
+      App.set({ week: parseInt(e.target.value, 10) });
     });
     document.getElementById("f-layer").addEventListener("change", function (e) {
       App.set({ layer: e.target.value });
@@ -339,6 +439,8 @@
           state.sort = "area_ha";
           state.dir = "desc";
           state.selected = null;
+          if (App.pests.length) state.pest = App.pests[0];
+          if (App.weeks.length) state.week = App.weeks[App.weeks.length - 1].week;
           writeHash(); render();
         } else if (action === "theme") {
           var dark = document.documentElement.getAttribute("data-theme") === "dark";

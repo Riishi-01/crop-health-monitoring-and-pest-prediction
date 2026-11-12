@@ -15,7 +15,10 @@ from .paths import STATE, ensure_dirs, read_json, utcnow, write_json
 
 RUN_STATE = STATE / "run_state.json"
 
-#: The task table from the goal document. `done` is set by the stage that produces the artefact.
+#: The task table from the goal document. `done` is set by the stage that produces the
+#: artefact. The artefact paths are the ones the pipeline **actually writes** — the
+#: table looked for `.parquet` files while the pipeline writes `.csv`, so every stage
+#: after the delineation reported itself as unfinished.
 TASKS = [
     ("S1.1", "Repo scaffold: package, Makefile, pyproject, config/aoi.yaml", "pyproject.toml"),
     ("S1.2", "The byte ledger refuses a read that would exceed the cap", "src/cotton_ews/budget.py"),
@@ -25,15 +28,16 @@ TASKS = [
     ("S1.6", "Composites written by resumable (window x tile) batches", "data/raw/composite"),
     ("S1.7", "Indices, delineation and field polygons", "data/curated/field_geometry.geojson"),
     ("S1.8", "The goal's state file is written", "data/state/run_state.json"),
-    ("S2.1", "The rainfall parser reproduces advisory XIX cell-for-cell", "data/curated/rainfall_panel.parquet"),
-    ("S2.2", "Crop-condition prose -> structured records with source spans", "data/curated/label_panel.parquet"),
-    ("S2.3", "The label audit passes >= 95 %", "data/curated/label_audit.csv"),
-    ("S2.4", "The feature table", "data/curated/feature_table.parquet"),
-    ("S2.5", "The per-pest model with grouped CV", "models/model_metrics.json"),
+    ("S2.1", "The rainfall parser reproduces advisory XIX cell-for-cell", "data/curated/rainfall_panel.csv"),
+    ("S2.2", "Crop-condition prose -> structured records with source spans", "data/curated/label_panel.csv"),
+    ("S2.3", "The label audit passes >= 95 %", "data/curated/label_audit.json"),
+    ("S2.4", "The feature table", "data/curated/feature_table.csv"),
+    ("S2.5", "The per-pest model with grouped CV", "data/curated/model_metrics.json"),
     ("S3.1", "Fusion and the weight sweep", "data/curated/field_ranking.parquet"),
     ("S3.2", "The UAV plan and the blanket comparison", "data/curated/uav_plan.csv"),
     ("S3.3", "The published bundle", "site/data/bundle.js"),
     ("S3.4", "The dashboard", "site/index.html"),
+    ("S3.5", "The mechanism series: the advisory's rainfall and the model's verdict", "data/curated/mechanism.json"),
     ("S4.1", "A cotton/rice discriminator (red-edge phenology or SAR)", None),
     ("S4.2", "Field-boundary resolution (0.5-2 m imagery, or a published layer)", None),
     ("S4.3", "The remaining five districts composited", None),

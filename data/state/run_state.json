@@ -49,7 +49,67 @@
       "note": "run_state.json + `make goal`",
       "status": "done",
       "updated_utc": "2026-11-10T13:51:45Z"
+    },
+    "S2.1": {
+      "artefact": null,
+      "note": "the rainfall parser reproduces advisory XIX cell for cell; 15 144 rows, 22 issues, 66 districts, 0 unresolved names",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S2.2": {
+      "artefact": null,
+      "note": "the crop-condition prose: 816 label rows from 22 advisories, 19 locations, every row carrying its source span",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S2.3": {
+      "artefact": null,
+      "note": "the label audit: 816/816 rows passed; 549 held back, each with its reason",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S2.4": {
+      "artefact": null,
+      "note": "the feature table: 267 rows, 17 locations, 22 weeks, 19 features plus the target",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S2.5": {
+      "artefact": null,
+      "note": "the per-pest model: LOCO and WOWO, three baselines, the threshold chosen in-fold; jassid 0.758 and thrips 0.808 PR-AUC, whitefly and pink bollworm below the prevalence baseline and published as such",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S3.1": {
+      "artefact": null,
+      "note": "the fusion: 858 500 ranking rows for Warangal, the window chosen as the last complete one before the advisory's week; the weight's sensitivity is degenerate by construction and is reported",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S3.2": {
+      "artefact": null,
+      "note": "the UAV plan: 10 fields, 8.98 ha, 91 minutes, against the blanket survey at all three retain floors",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S3.3": {
+      "artefact": null,
+      "note": "the published bundle: geo.js 4.16 MB, bundle.js 1.13 MB, both inside their budgets",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S3.4": {
+      "artefact": null,
+      "note": "the dashboard: seven routes, three global filters, the bespoke mechanism chart; the checks are in CI",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
+    },
+    "S3.5": {
+      "artefact": null,
+      "note": "the mechanism series: 19 locations, the advisory's rainfall and its forecast, the verdict per pest, and the Spearman direction computed from the published numbers",
+      "status": "done",
+      "updated_utc": "2026-11-12T16:13:13Z"
     }
   },
-  "updated_utc": "2026-11-10T13:51:45Z"
+  "updated_utc": "2026-11-12T16:13:13Z"
 }

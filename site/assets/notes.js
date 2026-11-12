@@ -31,6 +31,24 @@
     return "<table>" + h + b + "</table>";
   }
 
+  var SCHEME = {
+    leave_one_location_out: "leave-one-location-out",
+    leave_one_week_out: "leave-one-week-out"
+  };
+
+  var MODEL = {
+    hist_gradient_boosting: "gradient boosting",
+    logistic_regression: "logistic regression",
+    baseline_prevalence: "baseline: prevalence",
+    baseline_rainfall: "baseline: rainfall only",
+    baseline_stage_calendar: "baseline: stage and calendar"
+  };
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   /* ------------------------------------------------------------------ validation */
   function validation() {
     var wc = DATA.worldcover || {};
@@ -129,11 +147,96 @@
     if (!(report.not_executed || []).length) {
       html += "<li>Nothing: every section of the validation report was measured.</li>";
     }
-    html += "</ul></div>";
+    html += "</ul>";
+
+    html += modelDetail();
+    html += "</div>";
     return html;
   }
 
   /* ------------------------------------------------------------------ provenance */
+  /* ------------------------------------------------------------------ the model */
+  function modelDetail() {
+    var metrics = DATA.model_metrics || {};
+    var results = metrics.results || {};
+    if (!Object.keys(results).length) return "";
+    var html = "<h3>The pest model</h3>";
+    html += "<p>One classifier per pest, on the location-week-pest rows of the feature " +
+      "table. Every number below carries <b>the cross-validation scheme it was " +
+      "measured under</b>: <b>leave-one-location-out</b> asks how the model does on a " +
+      "district it has never seen, <b>leave-one-week-out</b> on a week it has never " +
+      "seen. The two are never pooled — the second leaks the season into the test, " +
+      "so its numbers are higher and are reported separately.</p>";
+    html += "<p><b>The labels are weak supervision</b> — the advisory's own above-ETL " +
+      "statements, with the ETL unit trap applied. There is no crop-level ground truth " +
+      "in this build, so a metric measured against them is a measure of the advisory's " +
+      "consistency as much as of the weather.</p>";
+
+    Object.keys(results).forEach(function (pest) {
+      var res = results[pest];
+      if (res.error) {
+        html += "<h4>" + pest.replace(/_/g, " ") + "</h4><p><b>Not modelled.</b> " +
+          res.error + ". It is recorded rather than dropped.</p>";
+        return;
+      }
+      html += "<h4>" + pest.replace(/_/g, " ") + " <span class=\"muted\">· " +
+        num(res.n_rows) + " rows · " + num(res.n_locations) + " locations · " +
+        pct(res.prevalence, 1) + " above ETL</span></h4>";
+      var rows = [];
+      var byModel = res.results || {};
+      Object.keys(byModel).forEach(function (model) {
+        var schemes = byModel[model] || {};
+        Object.keys(schemes).forEach(function (scheme) {
+          var m = schemes[scheme];
+          if (!m || m.error) return;
+          var cm = m.confusion_matrix || {};
+          rows.push([
+            esc(MODEL[model] || model),
+            "<b>" + esc(SCHEME[scheme] || scheme) + "</b>",
+            num(m.pr_auc, 3),
+            num(m.precision_at_3, 2) + " / " + num(m.precision_at_5, 2) + " / " + num(m.precision_at_10, 2),
+            num(m.recall_at_threshold, 3),
+            num(m.folds) + " · " + num(m.fold_mean, 3) + " ± " + num(m.fold_std, 3),
+            cm.tp !== undefined ? (num(cm.tp) + " / " + num(cm.fp) + " / " +
+              num(cm.fn) + " / " + num(cm.tn)) : "—"
+          ]);
+        });
+      });
+      html += table(["model", "cross-validation", "PR-AUC", "precision@3 / @5 / @10",
+                     "recall at the threshold", "the folds and the spread",
+                     "the confusion matrix (tp / fp / fn / tn)"], rows);
+
+      var base = (byModel.baseline_prevalence || {}).leave_one_location_out;
+      var hgb = (byModel.hist_gradient_boosting || {}).leave_one_location_out;
+      var logit = (byModel.logistic_regression || {}).leave_one_location_out;
+      var calendar = (byModel.baseline_stage_calendar || {}).leave_one_location_out;
+      if (base && (hgb || logit)) {
+        var best = hgb && logit
+          ? ((hgb.pr_auc || 0) >= (logit.pr_auc || 0) ? hgb : logit)
+          : (hgb || logit);
+        var better = best.pr_auc > base.pr_auc;
+        html += "<p>" + (better
+          ? "Under leave-one-location-out the model reaches a PR-AUC of " +
+            num(best.pr_auc, 3) + " against " + num(base.pr_auc, 3) + " for the " +
+            "prevalence baseline"
+          : "<b>Under leave-one-location-out the model does not beat the prevalence " +
+            "baseline</b>: " + num(best.pr_auc, 3) + " against " + num(base.pr_auc, 3) +
+            ". That is a finding about this corpus, not a defect to be tuned away — the " +
+            "label panel is small and weakly supervised, and for this pest the weather " +
+            "and the calendar do not separate the above-ETL weeks from the others") +
+          (calendar
+            ? (calendar.pr_auc >= (best.pr_auc || 0)
+              ? ", and the <b>stage-and-calendar baseline matches the full model</b> " +
+                "(" + num(calendar.pr_auc, 3) + ") — the season carries the signal, not " +
+                "the weather"
+              : ", while the stage-and-calendar baseline reaches " +
+                num(calendar.pr_auc, 3))
+            : "") + ".</p>";
+      }
+    });
+    return html;
+  }
+
   function provenance() {
     var meta = DATA.meta || {};
     var report = DATA.validation || {};
@@ -174,7 +277,58 @@
 
     html += "<h3>What is not built</h3><ul>";
     (meta.not_built || []).forEach(function (s) { html += "<li>" + s + "</li>"; });
-    html += "</ul></div>";
+    html += "</ul>";
+
+    /* --- the advisory corpus: every issue, its languages and its hashes */
+    var prov = DATA.provenance || {};
+    var issues = prov["the advisories"] || [];
+    if (issues.length) {
+      html += "<h3>The advisory corpus</h3>";
+      html += "<p>" + issues.length + " issues of the ICAR-CICR weekly advisory, in " +
+        "the languages the corpus carries. The hash is of the file itself, so a " +
+        "reader can identify the exact source of a number whatever happens to the " +
+        "link.</p>";
+      html += table(["issue", "the week it covers", "the languages", "the files", "the bytes",
+                     "the SHA-256 (the first four)"], issues.map(function (i) {
+        var languages = Object.keys(i.languages || {}).sort().map(function (l) {
+          return l + " × " + i.languages[l];
+        }).join(", ");
+        var hashes = (i.sha256 || []).map(function (h) {
+          return "<code>" + h.slice(0, 16) + "…</code>";
+        }).join("<br>");
+        return [i.issue, (i.week_start || "—") + " → " + (i.week_end || "—"), languages,
+                num(i.files), num(i.bytes), hashes || "—"];
+      }));
+    }
+
+    /* --- the extraction audit */
+    var audit = DATA.label_audit || {};
+    if (audit.rows) {
+      html += "<h3>The extraction audit</h3>";
+      html += "<p>" + num(audit.rows) + " label rows were read from the advisory's " +
+        "prose; <b>" + num(audit["the rows eligible for training"]) + "</b> are usable " +
+        "for training and <b>" + num(audit["the rows quarantined"]) + "</b> were held " +
+        "back. Nothing was dropped silently: every held-back row carries its reason.</p>";
+      var reasons = audit["the quarantine reasons"] || {};
+      var reasonRows = Object.keys(reasons).map(function (k) { return [k, num(reasons[k])]; });
+      if (reasonRows.length) html += table(["why a row was held back", "rows"], reasonRows);
+    }
+
+    /* --- the artefact manifest */
+    var manifest = prov["the manifest"] || [];
+    if (manifest.length) {
+      html += "<h3>The artefact manifest</h3>";
+      html += "<p>Every curated artefact, its row count and its SHA-256. A row that " +
+        "could not be read is reported as such rather than omitted, so the gap is " +
+        "visible.</p>";
+      html += table(["artefact", "the format", "the rows", "the bytes", "the SHA-256"],
+        manifest.map(function (a) {
+          return [a.name, a.format, num(a.rows), num(a.bytes),
+            "<code>" + a.sha256.slice(0, 16) + "…</code>"];
+        }));
+    }
+
+    html += "</div>";
     return html;
   }
 

@@ -299,6 +299,17 @@ def cmd_uav(args):
     return result
 
 
+def cmd_mechanism(args):
+    """The mechanism series: the advisory's rainfall and the model's verdict, week by week."""
+    from .mechanism import build_mechanism
+
+    ensure_dirs()
+    result = build_mechanism()
+    print(json.dumps({k: v for k, v in result.items() if k != "the series"},
+                     indent=2, default=str))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -379,6 +390,10 @@ def main(argv=None):
 
     q = sub.add_parser("uav", help="build the UAV survey plan")
     q.set_defaults(func=cmd_uav)
+
+    q = sub.add_parser("mechanism", help="build the mechanism series (the advisory's rainfall "
+                                         "and the model's verdict, week by week)")
+    q.set_defaults(func=cmd_mechanism)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")

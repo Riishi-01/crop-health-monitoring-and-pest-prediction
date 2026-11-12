@@ -4,7 +4,7 @@ DISTRICT ?= warangal
 WINDOW ?= 0
 
 .DEFAULT_GOAL := help
-.PHONY: help install acquire advisories geo index plan composite spatial classify labels features model fusion uav goal budget test verify validate check-site publish all serve clean-dist
+.PHONY: help install acquire advisories geo index plan composite spatial classify labels features model fusion uav mechanism goal budget test verify validate check-site publish all serve clean-dist
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -46,6 +46,9 @@ fusion: ## Build the fused field ranking (the district risk and the field residu
 
 uav: ## Build the UAV survey plan against the blanket survey
 	$(PY) -m cotton_ews uav
+
+mechanism: ## Build the mechanism series (the advisory's rainfall and the model's verdict)
+	$(PY) -m cotton_ews mechanism
 
 classify: ## The per-pixel crop classification (offline)
 	$(PY) -m cotton_ews classify --district $(DISTRICT)

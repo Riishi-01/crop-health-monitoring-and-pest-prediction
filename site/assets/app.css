@@ -475,6 +475,63 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
   margin-right: var(--space-2); vertical-align: middle;
 }
 
+/* ------------------------------------------------------------------ the views */
+.view__error {
+  border-left: 3px solid var(--color-danger); padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); font-size: var(--type-sm); color: var(--color-ink-muted);
+}
+.view__error b { color: var(--color-danger); }
+
+/* ------------------------------------------------------------------ the overview */
+.overview__grid { align-items: start; }
+.overview__map { grid-column: span 7; }
+.overview__strip { grid-column: span 5; }
+.choropleth { margin-top: var(--space-2); }
+.choropleth svg { display: block; width: 100%; height: auto; }
+.choropleth__district {
+  stroke: var(--color-map-bg); stroke-width: 1; vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.choropleth__district:hover { stroke: var(--color-ink); stroke-width: 1.6; }
+.choropleth__district--selected { stroke: var(--color-ink); stroke-width: 2.4; }
+.choropleth__district:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.choropleth__label {
+  font-family: var(--font-ui); font-size: 13px; fill: var(--color-ink);
+  paint-order: stroke; stroke: var(--color-map-bg); stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.choropleth__value {
+  font-family: var(--font-mono); font-size: 12px; fill: var(--color-ink-muted);
+  paint-order: stroke; stroke: var(--color-map-bg); stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.datatable { margin-top: var(--space-2); }
+.datatable td, .datatable th { font-size: var(--type-sm); }
+.datatable td:first-child { font-family: var(--font-ui); }
+
+/* ------------------------------------------------------------------ the charts */
+.chart { margin-top: var(--space-3); overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.chart__grid { stroke: var(--color-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart__rowrule { stroke: var(--color-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart__tick { font-family: var(--font-mono); font-size: 11px; fill: var(--color-ink-muted); }
+.chart__axis { font-family: var(--font-mono); font-size: 11px; fill: var(--color-ink-faint); }
+.chart__rowname { font-family: var(--font-ui); font-size: 13px; fill: var(--color-ink); }
+.chart__note { font-family: var(--font-mono); font-size: 11px; fill: var(--color-ink-muted); }
+.chart__bar { fill: var(--color-seq-5); }
+.chart__bar--forecast {
+  fill: none; stroke: var(--color-seq-3); stroke-width: 1;
+  stroke-dasharray: 3 2; vector-effect: non-scaling-stroke;
+}
+.chart__dot { fill: var(--color-ink-muted); }
+.chart__dot--above { fill: var(--color-accent); }
+.chart__selected { fill: var(--color-accent); opacity: 0.08; }
+.chart__prob { fill: var(--color-ink-faint); }
+.chart__problines { fill: none; stroke: var(--color-ink-faint); stroke-width: 1; opacity: 0.6; }
+/* the above-ETL marker: filled above the threshold, hollow below — shape, not only colour */
+.chart__marker { fill: var(--color-surface); stroke: var(--color-ink-muted); stroke-width: 1.4; }
+.chart__marker--above { fill: var(--color-accent); stroke: var(--color-accent); }
+
 /* ------------------------------------------------------------------ the notes */
 .notes { max-width: 74ch; }
 .notes h3 { font-family: var(--font-display); font-size: var(--type-lg); margin: var(--space-6) 0 var(--space-2); }

@@ -4,12 +4,14 @@ The interactive report for the Warangal AOI. Static, offline-capable, no framewo
 no build step ([ADR-0006](../plan/docs/adr/0006-no-frontend-framework-or-build-step.md)).
 
 ```
-site/index.html        the shell and the five routes
+site/index.html        the shell and the seven routes
 site/assets/app.css    the token layer: colour, space, type, the grid
 site/assets/app.js     the state, the router, the filters, the chrome
 site/assets/map.js     the SVG map: the outline, the polygons, the legend, the scale bar
 site/assets/table.js   the sortable, filterable, exportable table
 site/assets/detail.js  the side panel: the selected field, its season, its provenance
+site/assets/overview.js  the landing page: the choropleth, the validation strip, the timeline
+site/assets/mechanism.js the bespoke SVG mechanism chart
 site/assets/risk.js    the priority page: the model, the labels, the visit list, the plan
 site/assets/notes.js   the validation, the provenance and the limits pages
 site/data/geo.js       the geometry payload   (window.GEO)
@@ -23,11 +25,18 @@ Open `site/index.html` from the file system — there is no server and no networ
 
 | route | what it answers | the data behind it |
 |---|---|---|
+| `#/overview` | where is the risk this week? | the district choropleth ramped by the model's probability, the validation strip, the season timeline |
 | `#/fields` | which fields, and what state are they in? | the field layer, the per-window NDVI series |
 | `#/priority` | which fields first, and why? | the model's cross-validated metrics with the scheme inline, the label audit, the fused visit list, the flight plan against the blanket survey |
+| `#/mechanism` | why does the weather move one pest and not another? | the advisory's own rainfall and its forecast, the above-ETL verdict per pest, the model's probability, and the Spearman direction of association |
 | `#/validation` | can I trust these numbers? | the WorldCover check, the area reconciliation, the radiometry assertion, the classification, and every stage of the pest pipeline |
-| `#/provenance` | where did every number come from? | the validation report's sections, the artefact list, what is not built |
+| `#/provenance` | where did every number come from? | the advisory corpus with its hashes, the extraction audit, the artefact manifest, the validation report, what is not built |
 | `#/limits` | what can this not do? | the stated limits, the prohibited claims, the references |
+
+The **three global filters** — pest, advisory week and district — are in the sticky bar,
+they are in the URL hash, and they drive every panel at once. The *composite window* is a
+fourth control and a different thing: it is the satellite's 10-day window, not the
+advisory's week.
 
 The **pest** routes of the design of record are now built: the advisory parser, the
 label audit, the feature table, the per-pest model, the fusion and the UAV plan are in
@@ -38,10 +47,11 @@ therefore no labels. `#/provenance` lists what is missing.
 
 ## The filters
 
-Three, and they drive every panel at once: **district** (six), **map layer** (the ramp:
-peak NDVI, area, growing season, start of season, crop class) and **composite window**
-(the ten observed windows of the season, each with its clear fraction). The state lives
-in the URL hash, so every view is a shareable link.
+**Three, and they drive every panel at once**: **pest** (the four with metrics),
+**advisory week** (the 22 issues, with their dates) and **district** (six). A fourth
+control, the **composite window**, selects the satellite's 10-day window — a different
+thing from the advisory's week, and labelled as such. The map layer picks the ramp. The
+state lives in the URL hash, so every view is a shareable link.
 
 ## The map
 

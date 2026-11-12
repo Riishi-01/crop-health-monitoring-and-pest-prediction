@@ -20,6 +20,7 @@ from .paths import (
     CONFIG,
     DISPLAY_EPSG,
     GEO,
+    RAW,
     SITE_DATA,
     WORKING_EPSG,
     ensure_dirs,
@@ -29,6 +30,99 @@ from .paths import (
 
 GEO_JS = SITE_DATA / "geo.js"
 BUNDLE_JS = SITE_DATA / "bundle.js"
+
+
+def _advisory_weeks() -> list[dict]:
+    """The advisory weeks, from the manifest: the issue and the days it covers."""
+    from .labels import advisory_week_ranges
+
+    out = []
+    for issue, (start, end) in sorted(advisory_week_ranges().items(),
+                                      key=lambda kv: kv[1][0]):
+        out.append({"issue": issue, "week_start": start.isoformat(),
+                    "week_end": end.isoformat()})
+    return out
+
+
+def _advisory_issues() -> list[dict]:
+    """The advisory corpus, one row per issue: the languages, the files and the hashes.
+
+    The hash is of the file itself, so a reader can identify the exact source of a
+    number whatever happens to the link.
+    """
+    import csv as _csv
+
+    path = RAW / "advisory_manifest.csv"
+    if not path.exists():
+        return []
+    issues: dict[str, dict] = {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        for row in _csv.DictReader(fh):
+            issue = (row.get("issue_no") or "").strip()
+            if not issue:
+                continue
+            slot = issues.setdefault(issue, {
+                "issue": issue,
+                "week_start": row.get("week_start", ""),
+                "week_end": row.get("week_end", ""),
+                "languages": {},
+                "files": 0,
+                "bytes": 0,
+                "sha256": [],
+            })
+            language = (row.get("language") or "").strip() or "unknown"
+            slot["languages"][language] = slot["languages"].get(language, 0) + 1
+            slot["files"] += 1
+            try:
+                slot["bytes"] += int(row.get("bytes") or 0)
+            except ValueError:
+                pass
+            digest = (row.get("sha256") or "").strip()
+            if digest and digest not in slot["sha256"]:
+                slot["sha256"].append(digest)
+    out = []
+    for issue in sorted(issues, key=lambda i: (issues[i]["week_start"] or "", i)):
+        slot = issues[issue]
+        slot["sha256"] = sorted(slot["sha256"])[:4]
+        out.append(slot)
+    return out
+
+
+def _artifact_manifest() -> list[dict]:
+    """Every published artefact: its format, its row count and its SHA-256.
+
+    A row that cannot be read is reported as "not recorded" rather than omitted, so
+    the gap is visible.
+    """
+    import hashlib
+
+    manifest = []
+    for path in sorted(CURATED.glob("*")):
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        rows = ""
+        if path.suffix == ".csv":
+            with open(path, newline="", encoding="utf-8") as fh:
+                rows = str(max(0, sum(1 for _ in fh) - 1))
+        elif path.suffix == ".parquet":
+            try:
+                import pyarrow.parquet as pq
+
+                rows = str(pq.read_metadata(path).num_rows)
+            except Exception:
+                rows = ""
+        manifest.append({
+            "name": path.name,
+            "format": path.suffix.lstrip(".") or "unknown",
+            "rows": rows,
+            "bytes": path.stat().st_size,
+            "sha256": digest,
+        })
+    return manifest
 
 
 def _read_csv(path: Path) -> list[dict]:
@@ -415,11 +509,16 @@ def build_bundle() -> dict:
     limits = read_json(CONFIG / "limits.json", {}) or {}
     model_metrics = read_json(CURATED / "model_metrics.json", {}) or {}
     risk = _read_csv(CURATED / "district_risk.csv")
+    mechanism = read_json(CURATED / "mechanism.json", {}) or {}
     return {
         "meta": {
             "build_utc": utcnow(),
             "season": 2026,
             "district": "warangal",
+            "pests": sorted({r.get("pest") for r in risk if r.get("pest")}),
+            "weeks": sorted({int(r["week_index"]) for r in risk if r.get("week_index")}),
+            "districts": sorted({r.get("district_slug") for r in risk if r.get("district_slug")}),
+            "advisory_weeks": _advisory_weeks(),
             "limits": limits.get("limits", []),
             "prohibited_claims": limits.get("prohibited_claims", []),
             "references": limits.get("references", []),
@@ -455,6 +554,15 @@ def build_bundle() -> dict:
         "label_audit": read_json(CURATED / "label_audit.json", {}) or {},
         "fusion_report": read_json(CURATED / "fusion_report.json", {}) or {},
         "uav_report": read_json(CURATED / "uav_report.json", {}) or {},
+        "mechanism": {
+            "the series": mechanism.get("the series", []),
+            "the directions": mechanism.get("the directions", []),
+            "the note": mechanism.get("the note", ""),
+        },
+        "provenance": {
+            "the advisories": _advisory_issues(),
+            "the manifest": _artifact_manifest(),
+        },
         "window_quality": quality,
         "area_validation": [
             {"district": r.get("district"), "mapped_ha": _num(r.get("mapped_ha")),

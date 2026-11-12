@@ -70,6 +70,12 @@ jobs:
       - name: The table logic: the filter, the sort and the CSV
         run: node tools/check_table.js
 
+      - name: The overview and the mechanism chart
+        run: node tools/check_views.js
+
+      - name: The priority view: the model, the labels, the visit list and the plan
+        run: node tools/check_priority.js
+
   budget:
     # The download cap is a property of the code, not of the run: the ledger must refuse
     # a read that would exceed it.
