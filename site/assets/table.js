@@ -14,7 +14,9 @@
     { key: "area_ha", label: "Area (ha)", align: "right", get: function (f) { return f.area_ha; } },
     { key: "area_class", label: "Class", align: "left", get: function (f) { return f.area_class; } },
     { key: "crop_class", label: "Crop", align: "left", get: function (f) {
-        return f.crop_class ? (App.CROP_NAMES[f.crop_class] || "—") : "not cropland"; } },
+        return f.crop_class ? (App.CROP_NAMES[f.crop_class] || "—") : "not cropland"; },
+      /* the CSV carries the name, not the class code */
+      csv: function (f) { return f.crop_class ? (App.CROP_NAMES[f.crop_class] || "") : "not cropland"; } },
     { key: "peak_ndvi", label: "Peak NDVI", align: "right", get: function (f) { return f.peak_ndvi; } },
     { key: "sos_doy", label: "SOS (day)", align: "right", get: function (f) { return f.sos_doy; } },
     { key: "gsl_days", label: "GSL (d)", align: "right", get: function (f) { return f.gsl_days; } },
@@ -136,7 +138,7 @@
     var head = COLUMNS.map(function (c) { return c.label; }).join(",");
     var body = rows.map(function (f) {
       return COLUMNS.map(function (c) {
-        var v = c.get(f);
+        var v = c.csv ? c.csv(f) : c.get(f);
         if (v === null || v === undefined) return "";
         var s = String(v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;

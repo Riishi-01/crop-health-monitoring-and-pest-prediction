@@ -67,6 +67,9 @@ jobs:
       - name: The site contracts
         run: python tools/check_site.py
 
+      - name: The table logic: the filter, the sort and the CSV
+        run: node tools/check_table.js
+
   budget:
     # The download cap is a property of the code, not of the run: the ledger must refuse
     # a read that would exceed it.
