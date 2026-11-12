@@ -235,10 +235,10 @@ def cmd_worldcover(args):
 
 def cmd_labels(args):
     """Parse the advisory corpus: the rainfall tables and the pest labels."""
-    from .labels import build_rainfall_panel
+    from .labels import build_all
 
     ensure_dirs()
-    result = build_rainfall_panel()
+    result = build_all()
     print(json.dumps(result, indent=2))
     return result
 

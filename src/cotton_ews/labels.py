@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
 
+from .etl import IN_SCOPE
 from .paths import CURATED, GEO, RAW, ensure_dirs, utcnow
 
 #: The advisory's own words for the two kinds of rainfall.
@@ -293,6 +294,97 @@ def extract_rainfall(pdf_path: Path, year: int) -> list[dict]:
     return out
 
 
+# ====================================================================== the prose
+def page_text(page) -> str:
+    """The page's text, rebuilt from the positions.
+
+    This is the text the **audit** re-reads: the spans the parser records point into
+    it, so the audit asserts that an extracted number literally occurs inside its own
+    span of this text.
+    """
+    rows = group_rows(page_words(page))
+    out = []
+    for _y, cells in rows:
+        out.append(" ".join(s for _x, s in cells))
+    return "\n".join(out)
+
+
+#: A location's paragraph starts with "At <Location>,".
+_LOCATION_START = re.compile(r"^At\s+([A-Za-z][A-Za-z .()\-]{1,30}?),\s")
+
+
+def extract_crop_condition(pdf_path: Path) -> list[dict]:
+    """The crop-condition paragraphs: one per location, with their spans.
+
+    The advisory prints the crop condition under its own heading, then the advisory
+    itself under another. Everything between the two is the observation.
+    """
+    import pypdf
+
+    from .prose import parse_paragraph
+
+    reader = pypdf.PdfReader(str(pdf_path))
+    out: list[dict] = []
+    for page_no, page in enumerate(reader.pages, start=1):
+        rows = group_rows(page_words(page))
+        # the page's reconstructed text, and where each row starts in it
+        lines = []
+        offsets = []
+        pos = 0
+        for _y, cells in rows:
+            line = " ".join(s for _x, s in cells)
+            offsets.append(pos)
+            lines.append(line)
+            pos += len(line) + 1
+        text = "\n".join(lines)
+
+        # the section: from "Crop condition" to "Advisory:"
+        start = None
+        end = len(rows)
+        for i, (_y, cells) in enumerate(rows):
+            line = " ".join(s for _x, s in cells)
+            if start is None and "crop condition" in line.lower():
+                start = i + 1
+                continue
+            if start is not None and line.strip().lower().startswith("advisory"):
+                end = i
+                break
+        if start is None:
+            continue
+        # the paragraphs: a run of rows, starting with "At <Location>,"
+        current = None
+        for i in range(start, end):
+            _y, cells = rows[i]
+            line = " ".join(s for _x, s in cells).strip()
+            if not line:
+                continue
+            m = _LOCATION_START.match(line)
+            if m:
+                if current:
+                    out.append(current)
+                current = {"location_raw": m.group(1).strip(), "first": i, "last": i,
+                           "page": page_no}
+            elif current is not None:
+                current["last"] = i
+        if current:
+            out.append(current)
+
+    # the spans are into the page's reconstructed text
+    result = []
+    for para in out:
+        rows = group_rows(page_words(reader.pages[para["page"] - 1]))
+        lines = [" ".join(s for _x, s in cells) for _y, cells in rows]
+        body = "\n".join(lines[para["first"]: para["last"] + 1])
+        offset = sum(len(l) + 1 for l in lines[: para["first"]])
+        parsed = parse_paragraph(body, offset, para["page"])
+        parsed["location_raw"] = para["location_raw"]
+        parsed["source_page"] = para["page"]
+        parsed["page_text"] = "\n".join(lines)
+        parsed["text"] = body
+        result.append(parsed)
+    return result
+
+
 # ====================================================================== the panels
 def _crosswalk() -> dict[str, str]:
     """The source name -> district slug map. Never string equality."""
@@ -386,7 +478,235 @@ def build_rainfall_panel(manifest_path: Path = None, out_path: Path = None) -> d
     }
 
 
+def build_all() -> dict:
+    """Both label panels: the rainfall tables and the pest labels."""
+    rainfall = build_rainfall_panel()
+    labels = build_label_panel()
+    return {
+        "ok": bool(rainfall.get("ok") and labels.get("ok")),
+        "rainfall": {k: v for k, v in rainfall.items() if k != "skipped"},
+        "labels": {k: v for k, v in labels.items() if k != "artefact"},
+        "rainfall_artefact": rainfall.get("artefact"),
+        "label_artefact": labels.get("artefact"),
+    }
+
+
 if __name__ == "__main__":
     import json
 
-    print(json.dumps(build_rainfall_panel(), indent=2))
+    print(json.dumps(build_all(), indent=2))
+
+
+# ====================================================================== the label panel
+LABEL_PANEL = CURATED / "label_panel.csv"
+
+
+def _etl_table() -> dict[str, list[dict]]:
+    """The ETL rows, by pest, with their alternatives."""
+    from .etl import parse_etl
+
+    out: dict[str, list[dict]] = {}
+    for row in parse_etl():
+        out.setdefault(row["pest"], []).append(row)
+    return out
+
+
+def _etl_for(etl: dict, pest: str, das_min, das_max):
+    """The ETL row for a pest whose age window covers the observation.
+
+    The ETL table's windows are the crop's age in days; a row that does not cover the
+    observation's age is **not** comparable, and the observation is quarantined with
+    ``no_etl_window`` rather than compared against a threshold that does not apply.
+    """
+    best = None
+    for row in etl.get(pest, []):
+        if das_min is None:
+            continue
+        if row["das_min"] <= das_min <= row["das_max"]:
+            return row
+        if row["das_min"] <= (das_max or das_min) <= row["das_max"]:
+            best = best or row
+    return best
+
+
+def _compare(observation, etl_row) -> tuple:
+    """The ETL verdict for one observation.
+
+    Returns ``(above_etl, etl_status, etl_value, note)``.
+
+    The advisory's own verdict ("above ETL", "below ETL") is the agronomist's comparison
+    against the published threshold, so it is used directly and the row is *direct*.
+    When the advisory prints a count instead, the comparison is made here - and the
+    denominators must match, or the row is ambiguous and is quarantined.
+    """
+    if observation.verdict is not None:
+        return observation.verdict, "direct", (etl_row or {}).get("etl_value"), ""
+    if observation.verdict_state == "around":
+        # "around ETL" is neither above nor below, and it is not forced to be
+        return None, "direct", (etl_row or {}).get("etl_value"), "around ETL: not forced"
+
+    if observation.count_min is None:
+        return None, "unit_ambiguous", None, "no count and no verdict"
+    if etl_row is None:
+        return None, "no_etl_window", None, "no ETL row covers this crop age"
+
+    mid = (observation.count_min + observation.count_max) / 2
+    unit = observation.count_unit
+    alts = [a for a in (etl_row.get("etl_alternatives") or "").split("; ") if a]
+
+    if unit == "per_three_leaves":
+        # the advisory counts per three leaves; the ETL is per leaf
+        leaf_alts = [a for a in alts if a.startswith("count_per_leaf")]
+        if len(leaf_alts) != 1:
+            return None, "unit_ambiguous", None, (
+                "the ETL offers %d per-leaf alternatives for this pest" % len(leaf_alts))
+        value = float(leaf_alts[0].split("=")[1])
+        return (1 if (mid / 3) >= value else 0), "converted_per3_to_per1", value, (
+            "the count was divided by three")
+    if unit == "per_leaf":
+        leaf_alts = [a for a in alts if a.startswith("count_per_leaf")]
+        if len(leaf_alts) != 1:
+            return None, "unit_ambiguous", None, (
+                "the ETL offers %d per-leaf alternatives for this pest" % len(leaf_alts))
+        value = float(leaf_alts[0].split("=")[1])
+        return (1 if mid >= value else 0), "direct", value, ""
+    if unit == "percent":
+        pct_alts = [a for a in alts if a.startswith("percent")]
+        if len(pct_alts) != 1:
+            return None, "unit_ambiguous", None, (
+                "the ETL offers %d percentage alternatives for this pest" % len(pct_alts))
+        etl_unit, value = pct_alts[0].split("=")
+        value = float(value)
+        return (1 if mid >= value else 0), "direct", value, ""
+    return None, "unit_ambiguous", None, f"the count is in an unusable unit: {unit}"
+
+
+def build_label_panel(manifest_path: Path = None, out_path: Path = None) -> dict:
+    """Parse the crop-condition prose into the label panel.
+
+    Every row carries its provenance and its audit verdict; the rows that cannot be
+    compared against the ETL are **quarantined with their reason**, never dropped.
+    """
+    ensure_dirs()
+    manifest_path = manifest_path or (RAW / "advisory_manifest.csv")
+    out_path = out_path or LABEL_PANEL
+    if not manifest_path.exists():
+        return {"ok": False, "reason": "the advisory manifest is missing"}
+
+    etl = _etl_table()
+    crosswalk = _crosswalk()
+    rows: list[dict] = []
+    issues = 0
+
+    with open(manifest_path, newline="", encoding="utf-8") as fh:
+        manifest = list(csv.DictReader(fh))
+
+    for entry in manifest:
+        language = (entry.get("language") or "").strip() or "en"
+        if language not in ("en", ""):
+            continue
+        name = (entry.get("name") or "").strip()
+        path = RAW / "advisories" / name
+        if not path.exists():
+            continue
+        issue = entry.get("issue_no") or name
+        week_start = (entry.get("week_start") or "").strip()
+        try:
+            week_index = _week_index(week_start)
+        except Exception:
+            week_index = None
+        try:
+            paragraphs = extract_crop_condition(path)
+        except Exception:
+            continue
+        if not paragraphs:
+            continue
+        issues += 1
+        for para in paragraphs:
+            loc = para["location_raw"]
+            norm = _normalise_location(loc)
+            for obs in para["observations"]:
+                etl_row = _etl_for(etl, obs.pest, para["das_min"], para["das_max"])
+                above, status, value, note = _compare(obs, etl_row)
+                audit, audit_reason = _audit(obs, para)
+                rows.append({
+                    "record_id": f"{issue}|{norm}|{obs.pest}|{para['source_page']}|{obs.char_start}",
+                    "issue_id": issue,
+                    "language": "en",
+                    "district_slug": crosswalk.get(norm),
+                    "location_slug": norm,
+                    "week_index": week_index,
+                    "das": para["das_min"],
+                    "das_raw": (f"{para['das_min']}-{para['das_max']}"
+                                if para["das_max"] else None),
+                    "stage": para["stage"],
+                    "pest": obs.pest,
+                    "count_min": obs.count_min,
+                    "count_max": obs.count_max,
+                    "count_unit": obs.count_unit,
+                    "etl_value": value,
+                    "above_etl": above,
+                    "etl_status": status,
+                    "moisture_stress": para["moisture_stress"],
+                    "source_page": para["source_page"],
+                    "char_start": obs.char_start,
+                    "char_end": obs.char_end,
+                    "audit_status": audit,
+                    "audit_reason": audit_reason or note,
+                    "in_scope": obs.pest in IN_SCOPE,
+                })
+
+    cols = ["record_id", "issue_id", "language", "district_slug", "location_slug",
+            "week_index", "das", "das_raw", "stage", "pest", "count_min", "count_max",
+            "count_unit", "etl_value", "above_etl", "etl_status", "moisture_stress",
+            "source_page", "char_start", "char_end", "audit_status", "audit_reason",
+            "in_scope"]
+    with open(out_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c) for c in cols})
+
+    eligible = [r for r in rows if r["etl_status"] in ("direct", "converted_per3_to_per1")
+                and r["above_etl"] in (0, 1) and r["audit_status"] == "passed"]
+    return {
+        "ok": True,
+        "rows": len(rows),
+        "issues_parsed": issues,
+        "pests": sorted({r["pest"] for r in rows}),
+        "eligible_for_training": len(eligible),
+        "quarantined": len(rows) - len(eligible),
+        "artefact": str(out_path),
+        "generated_utc": utcnow(),
+    }
+
+
+def _week_index(week_start: str):
+    """The advisory's week index, counted from the season's first week."""
+    from datetime import date
+
+    if not week_start:
+        return None
+    d = date.fromisoformat(week_start)
+    first = date(2026, 6, 11)
+    return (d - first).days // 7 + 1
+
+
+def _audit(obs, para) -> tuple[str, str]:
+    """The audit: the extracted number must occur inside its own span.
+
+    The audit re-reads the exact span of the page's reconstructed text and asserts that
+    the number literally occurs there. A row that fails is quarantined, not dropped.
+    """
+    page_text = para.get("page_text", "")
+    span = page_text[obs.char_start:obs.char_end]
+    if obs.count_min is None:
+        return "passed", ""
+    candidates = {str(int(obs.count_min)) if float(obs.count_min).is_integer()
+                  else str(obs.count_min)}
+    if obs.count_max is not None:
+        candidates.add(str(int(obs.count_max)) if float(obs.count_max).is_integer()
+                       else str(obs.count_max))
+    if any(c in span for c in candidates):
+        return "passed", ""
+    return "failed", "the extracted number does not occur inside its own span"

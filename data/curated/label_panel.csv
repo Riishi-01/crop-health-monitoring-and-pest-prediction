@@ -1,0 +1,735 @@
+record_id,issue_id,language,district_slug,location_slug,week_index,das,das_raw,stage,pest,count_min,count_max,count_unit,etl_value,above_etl,etl_status,moisture_stress,source_page,char_start,char_end,audit_status,audit_reason,in_scope
+I|bathinda|jassid|1|667,I,en,,bathinda,1,15,15-35,vegetative stage,jassid,0.0,1.0,per_three_leaves,1.5,0,converted_per3_to_per1,0,1,667,802,passed,the count was divided by three,True
+I|bathinda|thrips|1|667,I,en,,bathinda,1,15,15-35,vegetative stage,thrips,0.0,5.0,per_three_leaves,10.0,0,converted_per3_to_per1,0,1,667,802,passed,the count was divided by three,True
+I|hisar|thrips|2|660,I,en,,hisar,1,,,vegetative,thrips,,,,,,unit_ambiguous,0,2,660,763,passed,no count and no verdict,True
+I|hisar|whitefly|2|660,I,en,,hisar,1,,,vegetative,whitefly,,,,,,unit_ambiguous,0,2,660,763,passed,no count and no verdict,True
+I|hisar|jassid|2|660,I,en,,hisar,1,,,vegetative,jassid,,,,,,unit_ambiguous,0,2,660,763,passed,no count and no verdict,True
+II|bathinda|whitefly|1|856,II,en,,bathinda,2,22,22-42,the vegetative stage,whitefly,0.0,4.0,per_three_leaves,,,unit_ambiguous,0,1,856,997,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+II|bathinda|jassid|1|856,II,en,,bathinda,2,22,22-42,the vegetative stage,jassid,,,,,,unit_ambiguous,0,1,856,997,passed,no count and no verdict,True
+II|bathinda|thrips|1|856,II,en,,bathinda,2,22,22-42,the vegetative stage,thrips,0.0,5.0,per_three_leaves,10.0,0,converted_per3_to_per1,0,1,856,997,passed,the count was divided by three,True
+II|faridkot|thrips|1|1446,II,en,,faridkot,2,30,30-40,the vegetative stage,thrips,,,,,,unit_ambiguous,0,1,1446,1502,passed,no count and no verdict,True
+II|hisar|thrips|2|677,II,en,,hisar,2,,,vegetative,thrips,,,,,,unit_ambiguous,0,2,677,782,passed,no count and no verdict,True
+II|hisar|whitefly|2|677,II,en,,hisar,2,,,vegetative,whitefly,,,,,,unit_ambiguous,0,2,677,782,passed,no count and no verdict,True
+II|hisar|jassid|2|677,II,en,,hisar,2,,,vegetative,jassid,,,,,,unit_ambiguous,0,2,677,782,passed,no count and no verdict,True
+III|bathinda|whitefly|2|870,III,en,,bathinda,3,9,9-49,vegetative,whitefly,,,,,,unit_ambiguous,0,2,870,1012,passed,no count and no verdict,True
+III|bathinda|jassid|2|870,III,en,,bathinda,3,9,9-49,vegetative,jassid,,,,,,unit_ambiguous,0,2,870,1012,passed,no count and no verdict,True
+III|bathinda|thrips|2|870,III,en,,bathinda,3,9,9-49,vegetative,thrips,,,,,,unit_ambiguous,0,2,870,1012,passed,no count and no verdict,True
+III|faridkot|thrips|2|1463,III,en,,faridkot,3,37,37-47,the vegetative stage,thrips,,,,,1,direct,0,2,1463,1542,passed,,True
+III|faridkot|whitefly|2|1542,III,en,,faridkot,3,37,37-47,the vegetative stage,whitefly,,,,,,unit_ambiguous,0,2,1542,1608,passed,no count and no verdict,True
+III|faridkot|pink_bollworm|2|1542,III,en,,faridkot,3,37,37-47,the vegetative stage,pink_bollworm,,,,,0,direct,0,2,1542,1608,passed,,True
+III|hisar|thrips|3|691,III,en,,hisar,3,,,vegetative,thrips,,,,,,unit_ambiguous,0,3,691,796,passed,no count and no verdict,True
+III|hisar|whitefly|3|691,III,en,,hisar,3,,,vegetative,whitefly,,,,,,unit_ambiguous,0,3,691,796,passed,no count and no verdict,True
+III|hisar|jassid|3|691,III,en,,hisar,3,,,vegetative,jassid,,,,,,unit_ambiguous,0,3,691,796,passed,no count and no verdict,True
+IV|bathinda|whitefly|2|804,IV,en,,bathinda,4,36,36-56,vegetative,whitefly,,,,,,unit_ambiguous,0,2,804,949,passed,no count and no verdict,True
+IV|bathinda|jassid|2|804,IV,en,,bathinda,4,36,36-56,vegetative,jassid,,,,,,unit_ambiguous,0,2,804,949,passed,no count and no verdict,True
+IV|bathinda|thrips|2|804,IV,en,,bathinda,4,36,36-56,vegetative,thrips,,,,,,unit_ambiguous,0,2,804,949,passed,no count and no verdict,True
+IV|faridkot|whitefly|2|1275,IV,en,,faridkot,4,44,44-54,the square initiation stage,whitefly,,,,,,unit_ambiguous,0,2,1275,1464,passed,no count and no verdict,True
+IV|faridkot|thrips|2|1275,IV,en,,faridkot,4,44,44-54,the square initiation stage,thrips,,,,,1,direct,0,2,1275,1464,passed,,True
+IV|faridkot|pink_bollworm|2|1464,IV,en,,faridkot,4,44,44-54,the square initiation stage,pink_bollworm,,,,,0,direct,0,2,1464,1505,passed,,True
+IV|hisar|thrips|3|649,IV,en,,hisar,4,,,vegetative,thrips,,,,,,unit_ambiguous,0,3,649,753,passed,no count and no verdict,True
+IV|hisar|whitefly|3|649,IV,en,,hisar,4,,,vegetative,whitefly,,,,,,unit_ambiguous,0,3,649,753,passed,no count and no verdict,True
+IV|hisar|jassid|3|649,IV,en,,hisar,4,,,vegetative,jassid,,,,,,unit_ambiguous,0,3,649,753,passed,no count and no verdict,True
+IV|sirsa|jassid|3|1112,IV,en,,sirsa,4,,,vegetative,jassid,,,,,0,direct,0,3,1112,1204,passed,,True
+IV|sirsa|whitefly|3|1112,IV,en,,sirsa,4,,,vegetative,whitefly,,,,,0,direct,0,3,1112,1204,passed,,True
+IV|sirsa|thrips|3|1112,IV,en,,sirsa,4,,,vegetative,thrips,,,,,0,direct,0,3,1112,1204,passed,,True
+IV|sirsa|aphid|3|1112,IV,en,,sirsa,4,,,vegetative,aphid,,,,,0,direct,0,3,1112,1204,passed,,False
+IV|sirsa|whitefly|3|1204,IV,en,,sirsa,4,,,vegetative,whitefly,,,,,0,direct,0,3,1204,1397,passed,,True
+IV|sirsa|jassid|3|1204,IV,en,,sirsa,4,,,vegetative,jassid,,,,,0,direct,0,3,1204,1397,passed,,True
+IV|sirsa|thrips|3|1204,IV,en,,sirsa,4,,,vegetative,thrips,,,,,1,direct,0,3,1204,1397,passed,,True
+IV|sirsa|spotted_bollworm|3|1397,IV,en,,sirsa,4,,,vegetative,spotted_bollworm,,,,,0,direct,0,3,1397,1453,passed,,False
+IX|bathinda|whitefly|2|1064,IX,en,,bathinda,9,71,71-91,flowering,whitefly,2.0,9.0,per_three_leaves,,,unit_ambiguous,0,2,1064,1193,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+IX|bathinda|jassid|2|1064,IX,en,,bathinda,9,71,71-91,flowering,jassid,2.0,9.0,per_three_leaves,,,no_etl_window,0,2,1064,1193,passed,no ETL row covers this crop age,True
+IX|bathinda|thrips|2|1064,IX,en,,bathinda,9,71,71-91,flowering,thrips,3.0,8.0,per_three_leaves,,,no_etl_window,0,2,1064,1193,passed,no ETL row covers this crop age,True
+IX|bathinda|pink_bollworm|2|1193,IX,en,,bathinda,9,71,71-91,flowering,pink_bollworm,0.0,2.0,percent,10.0,0,direct,0,2,1193,1271,passed,,True
+IX|faridkot|whitefly|2|1664,IX,en,,faridkot,9,79,79-89,,whitefly,,,,9.0,0,direct,0,2,1664,1725,passed,,True
+IX|faridkot|thrips|2|1725,IX,en,,faridkot,9,79,79-89,,thrips,,,,,0,direct,0,2,1725,1870,passed,,True
+IX|faridkot|jassid|2|1870,IX,en,,faridkot,9,79,79-89,,jassid,,,,,,unit_ambiguous,0,2,1870,1964,passed,no count and no verdict,True
+IX|faridkot|pink_bollworm|2|2040,IX,en,,faridkot,9,79,79-89,,pink_bollworm,,,,10.0,0,direct,0,2,2040,2117,passed,,True
+IX|hisar|jassid|3|1683,IX,en,,hisar,9,,,flowering,jassid,,,,,,unit_ambiguous,0,3,1683,1868,passed,no count and no verdict,True
+IX|hisar|whitefly|3|1683,IX,en,,hisar,9,,,flowering,whitefly,,,,,,unit_ambiguous,0,3,1683,1868,passed,no count and no verdict,True
+IX|hisar|jassid|3|1868,IX,en,,hisar,9,,,flowering,jassid,,,,,,unit_ambiguous,0,3,1868,1941,passed,no count and no verdict,True
+IX|hisar|whitefly|3|1868,IX,en,,hisar,9,,,flowering,whitefly,,,,,,unit_ambiguous,0,3,1868,1941,passed,no count and no verdict,True
+IX|hisar|pink_bollworm|3|1941,IX,en,,hisar,9,,,flowering,pink_bollworm,,,,,,unit_ambiguous,0,3,1941,2008,passed,no count and no verdict,True
+IX|sirsa|jassid|3|2569,IX,en,,sirsa,9,79,79-99,squaring and flowering stage,jassid,2.0,12.0,per_three_leaves,,1,direct,0,3,2569,2845,passed,,True
+IX|sirsa|whitefly|3|2569,IX,en,,sirsa,9,79,79-99,squaring and flowering stage,whitefly,4.0,38.0,per_three_leaves,9.0,1,direct,0,3,2569,2845,passed,,True
+IX|sirsa|thrips|3|2569,IX,en,,sirsa,9,79,79-99,squaring and flowering stage,thrips,,,,,1,direct,0,3,2569,2845,passed,,True
+IX|sirsa|pink_bollworm|3|2845,IX,en,,sirsa,9,79,79-99,squaring and flowering stage,pink_bollworm,,,,10.0,1,direct,0,3,2845,2949,passed,,True
+IX|banswara|jassid|4|3371,IX,en,,banswara,9,36,36-42,vegetative and squaring stage,jassid,,,,,,unit_ambiguous,0,4,3371,3432,passed,no count and no verdict,True
+IX|banswara|whitefly|4|3371,IX,en,,banswara,9,36,36-42,vegetative and squaring stage,whitefly,,,,,,unit_ambiguous,0,4,3371,3432,passed,no count and no verdict,True
+IX|banswara|thrips|4|3371,IX,en,,banswara,9,36,36-42,vegetative and squaring stage,thrips,,,,,,unit_ambiguous,0,4,3371,3432,passed,no count and no verdict,True
+IX|banswara|aphid|4|3371,IX,en,,banswara,9,36,36-42,vegetative and squaring stage,aphid,,,,,,unit_ambiguous,0,4,3371,3432,passed,no count and no verdict,False
+IX|banswara|jassid|4|3371,IX,en,,banswara,9,36,36-42,vegetative and squaring stage,jassid,,,,1.5,1,direct,0,4,3371,3432,passed,,True
+IX|junagadh|thrips|6|704,IX,en,,junagadh,9,,,the early vegetative stage,thrips,,,,,1,direct,0,6,704,795,passed,,True
+IX|junagadh|jassid|6|704,IX,en,,junagadh,9,,,the early vegetative stage,jassid,,,,,1,direct,0,6,704,795,passed,,True
+IX|akola|jassid|7|1638,IX,en,,akola,9,29,29-34,the vegetative stage,jassid,,,,1.5,0,direct,0,7,1638,1763,passed,,True
+IX|akola|whitefly|7|1638,IX,en,,akola,9,29,29-34,the vegetative stage,whitefly,,,,,0,direct,0,7,1638,1763,passed,,True
+IX|akola|thrips|7|1638,IX,en,,akola,9,29,29-34,the vegetative stage,thrips,,,,17.5,0,direct,0,7,1638,1763,passed,,True
+IX|akola|aphid|7|1638,IX,en,,akola,9,29,29-34,the vegetative stage,aphid,,,,17.5,0,direct,0,7,1638,1763,passed,,False
+IX|akola|jassid|7|1638,IX,en,,akola,9,29,29-34,the vegetative stage,jassid,,,,,,unit_ambiguous,0,7,1638,1763,passed,no count and no verdict,True
+IX|rahuri|jassid|7|2089,IX,en,,rahuri,9,29,29-64,vegetative,jassid,,,,,,unit_ambiguous,0,7,2089,2136,passed,no count and no verdict,True
+IX|rahuri|whitefly|7|2089,IX,en,,rahuri,9,29,29-64,vegetative,whitefly,,,,,,unit_ambiguous,0,7,2089,2136,passed,no count and no verdict,True
+IX|rahuri|thrips|7|2089,IX,en,,rahuri,9,29,29-64,vegetative,thrips,,,,,,unit_ambiguous,0,7,2089,2136,passed,no count and no verdict,True
+IX|rahuri|aphid|7|2089,IX,en,,rahuri,9,29,29-64,vegetative,aphid,,,,,,unit_ambiguous,0,7,2089,2136,passed,no count and no verdict,False
+IX|nanded|jassid|7|2673,IX,en,,nanded,9,32,32-57,vegetative stage,jassid,,,,1.5,0,direct,0,7,2673,2736,passed,,True
+IX|nanded|thrips|7|2673,IX,en,,nanded,9,32,32-57,vegetative stage,thrips,,,,,0,direct,0,7,2673,2736,passed,,True
+IX|nanded|aphid|7|2673,IX,en,,nanded,9,32,32-57,vegetative stage,aphid,,,,17.5,0,direct,0,7,2673,2736,passed,,False
+IX|adilabad|aphid|8|5014,IX,en,adilabad,adilabad,9,39,39-44,vegetative stage,aphid,,,,,,unit_ambiguous,0,8,5014,5104,passed,no count and no verdict,False
+IX|adilabad|jassid|8|5014,IX,en,adilabad,adilabad,9,39,39-44,vegetative stage,jassid,,,,,,unit_ambiguous,0,8,5014,5104,passed,no count and no verdict,True
+IX|adilabad|thrips|8|5014,IX,en,adilabad,adilabad,9,39,39-44,vegetative stage,thrips,,,,,,unit_ambiguous,0,8,5014,5104,passed,no count and no verdict,True
+V|bathinda|whitefly|2|814,V,en,,bathinda,5,43,43-63,sowing,whitefly,,,,,,unit_ambiguous,0,2,814,856,passed,no count and no verdict,True
+V|bathinda|jassid|2|864,V,en,,bathinda,5,43,43-63,sowing,jassid,,,,,,unit_ambiguous,0,2,864,905,passed,no count and no verdict,True
+V|bathinda|thrips|2|905,V,en,,bathinda,5,43,43-63,sowing,thrips,,,,,,unit_ambiguous,0,2,905,942,passed,no count and no verdict,True
+V|faridkot|whitefly|2|1306,V,en,,faridkot,5,51,51-61,flowering stage,whitefly,,,,,,unit_ambiguous,0,2,1306,1416,passed,no count and no verdict,True
+V|faridkot|jassid|2|1306,V,en,,faridkot,5,51,51-61,flowering stage,jassid,,,,,1,direct,0,2,1306,1416,passed,,True
+V|faridkot|pink_bollworm|2|1416,V,en,,faridkot,5,51,51-61,flowering stage,pink_bollworm,,,,,0,direct,0,2,1416,1565,passed,,True
+V|hisar|thrips|3|797,V,en,,hisar,5,,,squaring stage,thrips,,,,,,unit_ambiguous,0,3,797,901,passed,no count and no verdict,True
+V|hisar|whitefly|3|797,V,en,,hisar,5,,,squaring stage,whitefly,,,,,,unit_ambiguous,0,3,797,901,passed,no count and no verdict,True
+V|hisar|jassid|3|797,V,en,,hisar,5,,,squaring stage,jassid,,,,,,unit_ambiguous,0,3,797,901,passed,no count and no verdict,True
+V|sirsa|jassid|3|1223,V,en,,sirsa,5,,,vegetative,jassid,,,,,0,direct,0,3,1223,1315,passed,,True
+V|sirsa|whitefly|3|1223,V,en,,sirsa,5,,,vegetative,whitefly,,,,,0,direct,0,3,1223,1315,passed,,True
+V|sirsa|thrips|3|1223,V,en,,sirsa,5,,,vegetative,thrips,,,,,0,direct,0,3,1223,1315,passed,,True
+V|sirsa|aphid|3|1223,V,en,,sirsa,5,,,vegetative,aphid,,,,,0,direct,0,3,1223,1315,passed,,False
+V|sirsa|whitefly|3|1315,V,en,,sirsa,5,,,vegetative,whitefly,,,,,0,direct,0,3,1315,1515,passed,,True
+V|sirsa|jassid|3|1315,V,en,,sirsa,5,,,vegetative,jassid,,,,,0,direct,0,3,1315,1515,passed,,True
+V|sirsa|thrips|3|1315,V,en,,sirsa,5,,,vegetative,thrips,,,,,1,direct,0,3,1315,1515,passed,,True
+V|sirsa|spotted_bollworm|3|1515,V,en,,sirsa,5,,,vegetative,spotted_bollworm,,,,,0,direct,0,3,1515,1571,passed,,False
+V|khandwa|jassid|6|282,V,en,,khandwa,5,,,,jassid,,,,,0,direct,0,6,282,376,passed,,True
+V|khandwa|whitefly|6|282,V,en,,khandwa,5,,,,whitefly,,,,,0,direct,0,6,282,376,passed,,True
+V|khandwa|thrips|6|282,V,en,,khandwa,5,,,,thrips,,,,,0,direct,0,6,282,376,passed,,True
+V|khandwa|aphid|6|282,V,en,,khandwa,5,,,,aphid,,,,,0,direct,0,6,282,376,passed,,False
+V|nandyal|jassid|8|2027,V,en,,nandyal,5,10,10-40,seedling to vegetative stage,jassid,,,,1.5,1,direct,1,8,2027,2078,passed,,True
+V|nandyal|whitefly|8|2027,V,en,,nandyal,5,10,10-40,seedling to vegetative stage,whitefly,,,,9.0,1,direct,1,8,2027,2078,passed,,True
+V|nandyal|thrips|8|2027,V,en,,nandyal,5,10,10-40,seedling to vegetative stage,thrips,,,,17.5,1,direct,1,8,2027,2078,passed,,True
+V|nandyal|aphid|8|2027,V,en,,nandyal,5,10,10-40,seedling to vegetative stage,aphid,,,,17.5,1,direct,1,8,2027,2078,passed,,False
+VI|faridkot|whitefly|2|1660,VI,en,,faridkot,6,58,58-68,flowering,whitefly,,,,,,unit_ambiguous,0,2,1660,1756,passed,no count and no verdict,True
+VI|faridkot|thrips|2|1756,VI,en,,faridkot,6,58,58-68,flowering,thrips,,,,,1,direct,0,2,1756,1892,passed,,True
+VI|faridkot|pink_bollworm|2|1968,VI,en,,faridkot,6,58,58-68,flowering,pink_bollworm,,,,,,unit_ambiguous,0,2,1968,2122,passed,no count and no verdict,True
+VI|faridkot|pink_bollworm|2|2331,VI,en,,faridkot,6,58,58-68,flowering,pink_bollworm,,,,,,unit_ambiguous,0,2,2331,2405,passed,no count and no verdict,True
+VI|hisar|thrips|3|2291,VI,en,,hisar,6,,,the squaring stage,thrips,,,,,,unit_ambiguous,0,3,2291,2396,passed,no count and no verdict,True
+VI|hisar|whitefly|3|2291,VI,en,,hisar,6,,,the squaring stage,whitefly,,,,,,unit_ambiguous,0,3,2291,2396,passed,no count and no verdict,True
+VI|hisar|jassid|3|2291,VI,en,,hisar,6,,,the squaring stage,jassid,,,,,,unit_ambiguous,0,3,2291,2396,passed,no count and no verdict,True
+VI|sirsa|jassid|3|2722,VI,en,,sirsa,6,48,48-78,vegetative,jassid,,,,1.5,0,direct,0,3,2722,2814,passed,,True
+VI|sirsa|whitefly|3|2722,VI,en,,sirsa,6,48,48-78,vegetative,whitefly,,,,9.0,0,direct,0,3,2722,2814,passed,,True
+VI|sirsa|thrips|3|2722,VI,en,,sirsa,6,48,48-78,vegetative,thrips,,,,,0,direct,0,3,2722,2814,passed,,True
+VI|sirsa|aphid|3|2722,VI,en,,sirsa,6,48,48-78,vegetative,aphid,,,,17.5,0,direct,0,3,2722,2814,passed,,False
+VI|sirsa|whitefly|3|2814,VI,en,,sirsa,6,48,48-78,vegetative,whitefly,,,,9.0,0,direct,0,3,2814,3023,passed,,True
+VI|sirsa|jassid|3|2814,VI,en,,sirsa,6,48,48-78,vegetative,jassid,,,,1.5,0,direct,0,3,2814,3023,passed,,True
+VI|sirsa|thrips|3|2814,VI,en,,sirsa,6,48,48-78,vegetative,thrips,,,,,1,direct,0,3,2814,3023,passed,,True
+VI|sirsa|spotted_bollworm|3|3023,VI,en,,sirsa,6,48,48-78,vegetative,spotted_bollworm,,,,10.0,0,direct,0,3,3023,3079,passed,,False
+VI|khandwa|jassid|6|2394,VI,en,,khandwa,6,7,7-52,the initial stage,jassid,,,,,,unit_ambiguous,0,6,2394,2473,passed,no count and no verdict,True
+VI|khandwa|aphid|6|2394,VI,en,,khandwa,6,7,7-52,the initial stage,aphid,,,,,,unit_ambiguous,0,6,2394,2473,passed,no count and no verdict,False
+VI|khandwa|whitefly|6|2394,VI,en,,khandwa,6,7,7-52,the initial stage,whitefly,,,,,,unit_ambiguous,0,6,2394,2473,passed,no count and no verdict,True
+VI|nandyal|jassid|9|794,VI,en,,nandyal,6,10,10-40,seedling to vegetative stage,jassid,,,,1.5,1,direct,1,9,794,845,passed,,True
+VI|nandyal|whitefly|9|794,VI,en,,nandyal,6,10,10-40,seedling to vegetative stage,whitefly,,,,9.0,1,direct,1,9,794,845,passed,,True
+VI|nandyal|thrips|9|794,VI,en,,nandyal,6,10,10-40,seedling to vegetative stage,thrips,,,,17.5,1,direct,1,9,794,845,passed,,True
+VI|nandyal|aphid|9|794,VI,en,,nandyal,6,10,10-40,seedling to vegetative stage,aphid,,,,17.5,1,direct,1,9,794,845,passed,,False
+VII|bathinda|whitefly|2|1060,VII,en,,bathinda,7,57,57-77,the flowering stage,whitefly,2.0,9.0,per_three_leaves,,,unit_ambiguous,0,2,1060,1185,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+VII|bathinda|jassid|2|1060,VII,en,,bathinda,7,57,57-77,the flowering stage,jassid,1.0,9.0,per_three_leaves,,,no_etl_window,0,2,1060,1185,passed,no ETL row covers this crop age,True
+VII|bathinda|thrips|2|1060,VII,en,,bathinda,7,57,57-77,the flowering stage,thrips,1.0,11.0,per_three_leaves,,,no_etl_window,0,2,1060,1185,passed,no ETL row covers this crop age,True
+VII|bathinda|pink_bollworm|2|1185,VII,en,,bathinda,7,57,57-77,the flowering stage,pink_bollworm,,,,,,unit_ambiguous,0,2,1185,1231,passed,no count and no verdict,True
+VII|faridkot|whitefly|2|1946,VII,en,,faridkot,7,65,65-75,flowering,whitefly,,,,,,unit_ambiguous,0,2,1946,2016,passed,no count and no verdict,True
+VII|faridkot|thrips|2|2016,VII,en,,faridkot,7,65,65-75,flowering,thrips,,,,,1,direct,0,2,2016,2232,passed,,True
+VII|faridkot|pink_bollworm|2|2308,VII,en,,faridkot,7,65,65-75,flowering,pink_bollworm,,,,,,unit_ambiguous,0,2,2308,2404,passed,no count and no verdict,True
+VII|faridkot|spotted_bollworm|2|2523,VII,en,,faridkot,7,65,65-75,flowering,spotted_bollworm,,,,,,unit_ambiguous,0,2,2523,2655,passed,no count and no verdict,False
+VII|hisar|thrips|3|2134,VII,en,,hisar,7,56,56-91,flowering,thrips,,,,,,unit_ambiguous,0,3,2134,2238,passed,no count and no verdict,True
+VII|hisar|jassid|3|2134,VII,en,,hisar,7,56,56-91,flowering,jassid,,,,,,unit_ambiguous,0,3,2134,2238,passed,no count and no verdict,True
+VII|hisar|jassid|3|2238,VII,en,,hisar,7,56,56-91,flowering,jassid,,,,,,unit_ambiguous,0,3,2238,2297,passed,no count and no verdict,True
+VII|hisar|pink_bollworm|3|2297,VII,en,,hisar,7,56,56-91,flowering,pink_bollworm,,,,,,unit_ambiguous,0,3,2297,2364,passed,no count and no verdict,True
+VII|sirsa|jassid|3|2773,VII,en,,sirsa,7,55,55-85,vegetative and squaring stage,jassid,,,,,0,direct,0,3,2773,2991,passed,,True
+VII|sirsa|whitefly|3|2773,VII,en,,sirsa,7,55,55-85,vegetative and squaring stage,whitefly,,,,,,unit_ambiguous,0,3,2773,2991,passed,no count and no verdict,True
+VII|sirsa|thrips|3|2773,VII,en,,sirsa,7,55,55-85,vegetative and squaring stage,thrips,,,,,1,direct,0,3,2773,2991,passed,,True
+VII|sirsa|pink_bollworm|3|2991,VII,en,,sirsa,7,55,55-85,vegetative and squaring stage,pink_bollworm,,,,,,unit_ambiguous,0,3,2991,3101,passed,no count and no verdict,True
+VII|banswara|jassid|4|3314,VII,en,,banswara,7,22,22-28,vegetative stage,jassid,,,,,,unit_ambiguous,0,4,3314,3377,passed,no count and no verdict,True
+VII|banswara|whitefly|4|3314,VII,en,,banswara,7,22,22-28,vegetative stage,whitefly,,,,,,unit_ambiguous,0,4,3314,3377,passed,no count and no verdict,True
+VII|banswara|thrips|4|3314,VII,en,,banswara,7,22,22-28,vegetative stage,thrips,,,,,,unit_ambiguous,0,4,3314,3377,passed,no count and no verdict,True
+VII|banswara|aphid|4|3314,VII,en,,banswara,7,22,22-28,vegetative stage,aphid,,,,,,unit_ambiguous,0,4,3314,3377,passed,no count and no verdict,False
+VII|banswara|jassid|4|3314,VII,en,,banswara,7,22,22-28,vegetative stage,jassid,,,,1.5,0,direct,0,4,3314,3377,passed,,True
+VII|khandwa|jassid|6|2534,VII,en,,khandwa,7,14,14-59,the initial stage,jassid,,,,,,unit_ambiguous,0,6,2534,2612,passed,no count and no verdict,True
+VII|khandwa|aphid|6|2534,VII,en,,khandwa,7,14,14-59,the initial stage,aphid,,,,,,unit_ambiguous,0,6,2534,2612,passed,no count and no verdict,False
+VII|khandwa|whitefly|6|2534,VII,en,,khandwa,7,14,14-59,the initial stage,whitefly,,,,,,unit_ambiguous,0,6,2534,2612,passed,no count and no verdict,True
+VII|akola|jassid|7|934,VII,en,,akola,7,15,15-20,vegetative,jassid,,,,1.5,0,direct,0,7,934,987,passed,,True
+VII|akola|whitefly|7|934,VII,en,,akola,7,15,15-20,vegetative,whitefly,,,,,0,direct,0,7,934,987,passed,,True
+VII|akola|thrips|7|934,VII,en,,akola,7,15,15-20,vegetative,thrips,,,,17.5,0,direct,0,7,934,987,passed,,True
+VII|akola|aphid|7|934,VII,en,,akola,7,15,15-20,vegetative,aphid,,,,17.5,0,direct,0,7,934,987,passed,,False
+VII|rahuri|jassid|7|1334,VII,en,,rahuri,7,15,15-50,vegetative,jassid,,,,1.5,1,direct,0,7,1334,1384,passed,,True
+VII|rahuri|whitefly|7|1334,VII,en,,rahuri,7,15,15-50,vegetative,whitefly,,,,9.0,1,direct,0,7,1334,1384,passed,,True
+VII|rahuri|thrips|7|1334,VII,en,,rahuri,7,15,15-50,vegetative,thrips,,,,17.5,1,direct,0,7,1334,1384,passed,,True
+VII|rahuri|aphid|7|1334,VII,en,,rahuri,7,15,15-50,vegetative,aphid,,,,17.5,1,direct,0,7,1334,1384,passed,,False
+VII|dharwad|thrips|9|2559,VII,en,,dharwad,7,22,22-27,initial growth stage,thrips,,,,,,unit_ambiguous,0,9,2559,2609,passed,no count and no verdict,True
+VII|chamarajanagar|aphid|9|3260,VII,en,,chamarajanagar,7,58,58-73,flowering,aphid,,,,,,unit_ambiguous,0,9,3260,3313,passed,no count and no verdict,False
+VIII|bathinda|whitefly|2|1091,VIII,en,,bathinda,8,64,64-84,flowering,whitefly,3.0,21.0,per_three_leaves,,,unit_ambiguous,0,2,1091,1221,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+VIII|bathinda|jassid|2|1091,VIII,en,,bathinda,8,64,64-84,flowering,jassid,1.0,9.0,per_three_leaves,,,no_etl_window,0,2,1091,1221,passed,no ETL row covers this crop age,True
+VIII|bathinda|thrips|2|1091,VIII,en,,bathinda,8,64,64-84,flowering,thrips,3.0,13.0,per_three_leaves,,,no_etl_window,0,2,1091,1221,passed,no ETL row covers this crop age,True
+VIII|bathinda|pink_bollworm|2|1221,VIII,en,,bathinda,8,64,64-84,flowering,pink_bollworm,0.0,4.0,percent,10.0,0,direct,0,2,1221,1310,passed,,True
+VIII|faridkot|whitefly|2|1725,VIII,en,,faridkot,8,72,72-82,flowering,whitefly,,,,9.0,1,direct,0,2,1725,1788,passed,,True
+VIII|faridkot|thrips|2|1788,VIII,en,,faridkot,8,72,72-82,flowering,thrips,,,,,1,direct,0,2,1788,2005,passed,,True
+VIII|faridkot|pink_bollworm|2|2081,VIII,en,,faridkot,8,72,72-82,flowering,pink_bollworm,,,,,,unit_ambiguous,0,2,2081,2177,passed,no count and no verdict,True
+VIII|faridkot|spotted_bollworm|2|2297,VIII,en,,faridkot,8,72,72-82,flowering,spotted_bollworm,,,,,,unit_ambiguous,0,2,2297,2427,passed,no count and no verdict,False
+VIII|hisar|thrips|3|1759,VIII,en,,hisar,8,63,63-98,flowering,thrips,,,,,,unit_ambiguous,0,3,1759,1954,passed,no count and no verdict,True
+VIII|hisar|jassid|3|1759,VIII,en,,hisar,8,63,63-98,flowering,jassid,,,,,,unit_ambiguous,0,3,1759,1954,passed,no count and no verdict,True
+VIII|hisar|whitefly|3|1759,VIII,en,,hisar,8,63,63-98,flowering,whitefly,,,,,,unit_ambiguous,0,3,1759,1954,passed,no count and no verdict,True
+VIII|hisar|jassid|3|1954,VIII,en,,hisar,8,63,63-98,flowering,jassid,,,,,,unit_ambiguous,0,3,1954,2023,passed,no count and no verdict,True
+VIII|hisar|whitefly|3|1954,VIII,en,,hisar,8,63,63-98,flowering,whitefly,,,,,,unit_ambiguous,0,3,1954,2023,passed,no count and no verdict,True
+VIII|hisar|thrips|3|1954,VIII,en,,hisar,8,63,63-98,flowering,thrips,,,,,,unit_ambiguous,0,3,1954,2023,passed,no count and no verdict,True
+VIII|hisar|aphid|3|1954,VIII,en,,hisar,8,63,63-98,flowering,aphid,,,,,,unit_ambiguous,0,3,1954,2023,passed,no count and no verdict,False
+VIII|hisar|pink_bollworm|3|2023,VIII,en,,hisar,8,63,63-98,flowering,pink_bollworm,,,,,,unit_ambiguous,0,3,2023,2090,passed,no count and no verdict,True
+VIII|sirsa|jassid|3|2564,VIII,en,,sirsa,8,72,72-92,vegetative and squaring stage,jassid,2.0,12.0,per_three_leaves,,0,direct,0,3,2564,2855,passed,,True
+VIII|sirsa|whitefly|3|2564,VIII,en,,sirsa,8,72,72-92,vegetative and squaring stage,whitefly,5.0,66.0,per_three_leaves,,,unit_ambiguous,0,3,2564,2855,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+VIII|sirsa|thrips|3|2564,VIII,en,,sirsa,8,72,72-92,vegetative and squaring stage,thrips,,,,,1,direct,0,3,2564,2855,passed,,True
+VIII|sirsa|pink_bollworm|3|2855,VIII,en,,sirsa,8,72,72-92,vegetative and squaring stage,pink_bollworm,,,,,,unit_ambiguous,0,3,2855,2965,passed,no count and no verdict,True
+VIII|banswara|jassid|4|3311,VIII,en,,banswara,8,29,29-35,vegetative stage,jassid,,,,,,unit_ambiguous,0,4,3311,3382,passed,no count and no verdict,True
+VIII|banswara|whitefly|4|3311,VIII,en,,banswara,8,29,29-35,vegetative stage,whitefly,,,,,,unit_ambiguous,0,4,3311,3382,passed,no count and no verdict,True
+VIII|banswara|thrips|4|3311,VIII,en,,banswara,8,29,29-35,vegetative stage,thrips,,,,,,unit_ambiguous,0,4,3311,3382,passed,no count and no verdict,True
+VIII|banswara|aphid|4|3311,VIII,en,,banswara,8,29,29-35,vegetative stage,aphid,,,,,,unit_ambiguous,0,4,3311,3382,passed,no count and no verdict,False
+VIII|banswara|jassid|4|3311,VIII,en,,banswara,8,29,29-35,vegetative stage,jassid,,,,1.5,0,direct,0,4,3311,3382,passed,,True
+VIII|khandwa|jassid|6|2628,VIII,en,,khandwa,8,21,21-66,initial growth stage,jassid,,,,,,unit_ambiguous,0,6,2628,2706,passed,no count and no verdict,True
+VIII|khandwa|aphid|6|2628,VIII,en,,khandwa,8,21,21-66,initial growth stage,aphid,,,,,,unit_ambiguous,0,6,2628,2706,passed,no count and no verdict,False
+VIII|khandwa|whitefly|6|2628,VIII,en,,khandwa,8,21,21-66,initial growth stage,whitefly,,,,,,unit_ambiguous,0,6,2628,2706,passed,no count and no verdict,True
+VIII|akola|jassid|7|1028,VIII,en,,akola,8,22,22-27,vegetative stage,jassid,,,,1.5,0,direct,0,7,1028,1080,passed,,True
+VIII|akola|whitefly|7|1028,VIII,en,,akola,8,22,22-27,vegetative stage,whitefly,,,,,0,direct,0,7,1028,1080,passed,,True
+VIII|akola|thrips|7|1028,VIII,en,,akola,8,22,22-27,vegetative stage,thrips,,,,17.5,0,direct,0,7,1028,1080,passed,,True
+VIII|akola|aphid|7|1028,VIII,en,,akola,8,22,22-27,vegetative stage,aphid,,,,17.5,0,direct,0,7,1028,1080,passed,,False
+VIII|rahuri|jassid|7|1406,VIII,en,,rahuri,8,22,22-57,vegetative,jassid,,,,,,unit_ambiguous,0,7,1406,1463,passed,no count and no verdict,True
+VIII|rahuri|whitefly|7|1406,VIII,en,,rahuri,8,22,22-57,vegetative,whitefly,,,,,,unit_ambiguous,0,7,1406,1463,passed,no count and no verdict,True
+VIII|rahuri|thrips|7|1406,VIII,en,,rahuri,8,22,22-57,vegetative,thrips,,,,,,unit_ambiguous,0,7,1406,1463,passed,no count and no verdict,True
+VIII|rahuri|aphid|7|1406,VIII,en,,rahuri,8,22,22-57,vegetative,aphid,,,,,,unit_ambiguous,0,7,1406,1463,passed,no count and no verdict,False
+VIII|nanded|jassid|7|1999,VIII,en,,nanded,8,25,25-50,vegetative stage,jassid,,,,1.5,0,direct,0,7,1999,2059,passed,,True
+VIII|nanded|thrips|7|1999,VIII,en,,nanded,8,25,25-50,vegetative stage,thrips,,,,17.5,0,direct,0,7,1999,2059,passed,,True
+VIII|nanded|aphid|7|1999,VIII,en,,nanded,8,25,25-50,vegetative stage,aphid,,,,17.5,0,direct,0,7,1999,2059,passed,,False
+VIII|adilabad|aphid|8|2049,VIII,en,adilabad,adilabad,8,32,32-37,vegetative stage,aphid,,,,,,unit_ambiguous,0,8,2049,2135,passed,no count and no verdict,False
+VIII|adilabad|jassid|8|2049,VIII,en,adilabad,adilabad,8,32,32-37,vegetative stage,jassid,,,,,,unit_ambiguous,0,8,2049,2135,passed,no count and no verdict,True
+VIII|adilabad|thrips|8|2049,VIII,en,adilabad,adilabad,8,32,32-37,vegetative stage,thrips,,,,,,unit_ambiguous,0,8,2049,2135,passed,no count and no verdict,True
+VIII|dharwad|thrips|9|3011,VIII,en,,dharwad,8,29,29-34,the initial growth stage,thrips,,,,,,unit_ambiguous,0,9,3011,3061,passed,no count and no verdict,True
+VIII|raichur|thrips|9|3430,VIII,en,,raichur,8,,,vegetative stage,thrips,,,,,,unit_ambiguous,0,9,3430,3487,passed,no count and no verdict,True
+X|bathinda|whitefly|2|1070,X,en,,bathinda,10,78,78-98,flowering,whitefly,2.0,12.0,per_three_leaves,,,unit_ambiguous,0,2,1070,1166,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+X|bathinda|jassid|2|1070,X,en,,bathinda,10,78,78-98,flowering,jassid,2.0,11.0,per_three_leaves,,,no_etl_window,0,2,1070,1166,passed,no ETL row covers this crop age,True
+X|bathinda|pink_bollworm|2|1166,X,en,,bathinda,10,78,78-98,flowering,pink_bollworm,0.0,3.0,percent,10.0,0,direct,0,2,1166,1242,passed,,True
+X|faridkot|whitefly|2|1679,X,en,,faridkot,10,86,86-96,,whitefly,,,,9.0,0,direct,0,2,1679,1739,passed,,True
+X|faridkot|thrips|2|1739,X,en,,faridkot,10,86,86-96,,thrips,,,,,,unit_ambiguous,0,2,1739,1839,passed,no count and no verdict,True
+X|faridkot|jassid|2|1839,X,en,,faridkot,10,86,86-96,,jassid,,,,,,unit_ambiguous,0,2,1839,1914,passed,no count and no verdict,True
+X|faridkot|pink_bollworm|2|1990,X,en,,faridkot,10,86,86-96,,pink_bollworm,,,,10.0,0,direct,0,2,1990,2066,passed,,True
+X|hisar|jassid|3|1053,X,en,,hisar,10,,,flowering,jassid,,,,,,unit_ambiguous,0,3,1053,1240,passed,no count and no verdict,True
+X|hisar|whitefly|3|1053,X,en,,hisar,10,,,flowering,whitefly,,,,,,unit_ambiguous,0,3,1053,1240,passed,no count and no verdict,True
+X|sirsa|jassid|3|1990,X,en,,sirsa,10,86,86-106,different stage,jassid,3.0,15.0,per_three_leaves,,,no_etl_window,0,3,1990,2161,passed,no ETL row covers this crop age,True
+X|sirsa|whitefly|3|1990,X,en,,sirsa,10,86,86-106,different stage,whitefly,8.0,33.0,per_three_leaves,9.0,1,direct,0,3,1990,2161,passed,,True
+X|sirsa|thrips|3|1990,X,en,,sirsa,10,86,86-106,different stage,thrips,,,,,,unit_ambiguous,0,3,1990,2161,passed,no count and no verdict,True
+X|sirsa|pink_bollworm|3|2161,X,en,,sirsa,10,86,86-106,different stage,pink_bollworm,,,,10.0,1,direct,0,3,2161,2262,passed,,True
+X|ba nswara|jassid|4|1662,X,en,,ba nswara,10,43,43-49,vegetative and squaring stage,jassid,,,,,,unit_ambiguous,0,4,1662,1723,passed,no count and no verdict,True
+X|ba nswara|whitefly|4|1662,X,en,,ba nswara,10,43,43-49,vegetative and squaring stage,whitefly,,,,,,unit_ambiguous,0,4,1662,1723,passed,no count and no verdict,True
+X|ba nswara|thrips|4|1662,X,en,,ba nswara,10,43,43-49,vegetative and squaring stage,thrips,,,,,,unit_ambiguous,0,4,1662,1723,passed,no count and no verdict,True
+X|ba nswara|aphid|4|1662,X,en,,ba nswara,10,43,43-49,vegetative and squaring stage,aphid,,,,,,unit_ambiguous,0,4,1662,1723,passed,no count and no verdict,False
+X|ba nswara|jassid|4|1662,X,en,,ba nswara,10,43,43-49,vegetative and squaring stage,jassid,,,,1.5,1,direct,0,4,1662,1723,passed,,True
+X|junagadh|thrips|5|3235,X,en,,junagadh,10,,,vegetative,thrips,,,,,1,direct,0,5,3235,3326,passed,,True
+X|junagadh|jassid|5|3235,X,en,,junagadh,10,,,vegetative,jassid,,,,,1,direct,0,5,3235,3326,passed,,True
+X|khandwa|jassid|6|831,X,en,,khandwa,10,35,35-83,vegetative,jassid,,,,,,unit_ambiguous,0,6,831,910,passed,no count and no verdict,True
+X|khandwa|aphid|6|831,X,en,,khandwa,10,35,35-83,vegetative,aphid,,,,,,unit_ambiguous,0,6,831,910,passed,no count and no verdict,False
+X|khandwa|whitefly|6|831,X,en,,khandwa,10,35,35-83,vegetative,whitefly,,,,,,unit_ambiguous,0,6,831,910,passed,no count and no verdict,True
+X|akola|jassid|7|724,X,en,,akola,10,36,36-41,vegetative stage,jassid,,,,1.5,0,direct,0,7,724,807,passed,,True
+X|akola|whitefly|7|724,X,en,,akola,10,36,36-41,vegetative stage,whitefly,,,,9.0,0,direct,0,7,724,807,passed,,True
+X|akola|thrips|7|724,X,en,,akola,10,36,36-41,vegetative stage,thrips,,,,,0,direct,0,7,724,807,passed,,True
+X|akola|aphid|7|724,X,en,,akola,10,36,36-41,vegetative stage,aphid,,,,17.5,0,direct,0,7,724,807,passed,,False
+X|akola|jassid|7|724,X,en,,akola,10,36,36-41,vegetative stage,jassid,,,,,,unit_ambiguous,0,7,724,807,passed,no count and no verdict,True
+X|rahuri|jassid|7|1158,X,en,,rahuri,10,36,36-71,flowering,jassid,,,,,,unit_ambiguous,0,7,1158,1205,passed,no count and no verdict,True
+X|rahuri|whitefly|7|1158,X,en,,rahuri,10,36,36-71,flowering,whitefly,,,,,,unit_ambiguous,0,7,1158,1205,passed,no count and no verdict,True
+X|rahuri|thrips|7|1158,X,en,,rahuri,10,36,36-71,flowering,thrips,,,,,,unit_ambiguous,0,7,1158,1205,passed,no count and no verdict,True
+X|rahuri|aphid|7|1158,X,en,,rahuri,10,36,36-71,flowering,aphid,,,,,,unit_ambiguous,0,7,1158,1205,passed,no count and no verdict,False
+X|nanded|jassid|7|1764,X,en,,nanded,10,39,39-64,,jassid,,,,1.5,0,direct,0,7,1764,1821,passed,,True
+X|nanded|aphid|7|1764,X,en,,nanded,10,39,39-64,,aphid,,,,17.5,0,direct,0,7,1764,1821,passed,,False
+X|adilabad|jassid|8|1668,X,en,adilabad,adilabad,10,46,46-51,vegetative,jassid,,,,,,unit_ambiguous,0,8,1668,1705,passed,no count and no verdict,True
+X|adilabad|whitefly|8|1668,X,en,adilabad,adilabad,10,46,46-51,vegetative,whitefly,,,,,,unit_ambiguous,0,8,1668,1705,passed,no count and no verdict,True
+X|adilabad|thrips|8|1668,X,en,adilabad,adilabad,10,46,46-51,vegetative,thrips,,,,,,unit_ambiguous,0,8,1668,1705,passed,no count and no verdict,True
+X|adilabad|aphid|8|1668,X,en,adilabad,adilabad,10,46,46-51,vegetative,aphid,,,,,,unit_ambiguous,0,8,1668,1705,passed,no count and no verdict,False
+X|warangal|jassid|8|1808,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,jassid,,,,,,unit_ambiguous,0,8,1808,1950,passed,no count and no verdict,True
+X|warangal|whitefly|8|1808,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,whitefly,,,,,,unit_ambiguous,0,8,1808,1950,passed,no count and no verdict,True
+X|warangal|thrips|8|1808,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,thrips,,,,,,unit_ambiguous,0,8,1808,1950,passed,no count and no verdict,True
+X|warangal|aphid|8|1808,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,aphid,,,,,,unit_ambiguous,0,8,1808,1950,passed,no count and no verdict,False
+X|warangal|thrips|8|2008,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,thrips,,,,,,direct,0,8,2008,2060,passed,around ETL: not forced,True
+X|warangal|aphid|8|2008,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,aphid,,,,17.5,,direct,0,8,2008,2060,passed,around ETL: not forced,False
+X|warangal|jassid|8|2008,X,en,warangal,warangal,10,50,50-60,vegetative to flowering stage,jassid,,,,1.5,,direct,0,8,2008,2060,passed,around ETL: not forced,True
+X|dharwad|thrips|9|2032,X,en,,dharwad,10,50,50-55,flowering stage,thrips,,,,,,unit_ambiguous,0,9,2032,2083,passed,no count and no verdict,True
+X|raichur|jassid|9|2373,X,en,,raichur,10,,,the squaring stage,jassid,,,,,,unit_ambiguous,0,9,2373,2463,passed,no count and no verdict,True
+X|raichur|whitefly|9|2373,X,en,,raichur,10,,,the squaring stage,whitefly,,,,,,unit_ambiguous,0,9,2373,2463,passed,no count and no verdict,True
+X|raichur|thrips|9|2373,X,en,,raichur,10,,,the squaring stage,thrips,,,,,,unit_ambiguous,0,9,2373,2463,passed,no count and no verdict,True
+X|raichur|aphid|9|2373,X,en,,raichur,10,,,the squaring stage,aphid,,,,,,unit_ambiguous,0,9,2373,2463,passed,no count and no verdict,False
+X|raichur|thrips|9|2463,X,en,,raichur,10,,,the squaring stage,thrips,,,,,,unit_ambiguous,0,9,2463,2520,passed,no count and no verdict,True
+XI|bathinda|whitefly|2|1067,XI,en,,bathinda,11,85,85-105,flowering,whitefly,1.0,7.0,per_three_leaves,,,unit_ambiguous,0,2,1067,1195,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+XI|bathinda|jassid|2|1067,XI,en,,bathinda,11,85,85-105,flowering,jassid,1.0,6.0,per_three_leaves,,,no_etl_window,0,2,1067,1195,passed,no ETL row covers this crop age,True
+XI|bathinda|thrips|2|1067,XI,en,,bathinda,11,85,85-105,flowering,thrips,1.0,10.0,per_three_leaves,,,no_etl_window,0,2,1067,1195,passed,no ETL row covers this crop age,True
+XI|faridkot|whitefly|2|1622,XI,en,,faridkot,11,93,93-103,,whitefly,,,,9.0,0,direct,0,2,1622,1682,passed,,True
+XI|faridkot|thrips|2|1682,XI,en,,faridkot,11,93,93-103,,thrips,,,,,,unit_ambiguous,0,2,1682,1736,passed,no count and no verdict,True
+XI|faridkot|jassid|2|1736,XI,en,,faridkot,11,93,93-103,,jassid,,,,,0,direct,0,2,1736,1802,passed,,True
+XI|faridkot|pink_bollworm|2|1878,XI,en,,faridkot,11,93,93-103,,pink_bollworm,,,,10.0,0,direct,0,2,1878,1954,passed,,True
+XI|hisar|whitefly|3|1049,XI,en,,hisar,11,,,flowering,whitefly,,,,,,unit_ambiguous,0,3,1049,1227,passed,no count and no verdict,True
+XI|hisar|jassid|3|1049,XI,en,,hisar,11,,,flowering,jassid,,,,,,unit_ambiguous,0,3,1049,1227,passed,no count and no verdict,True
+XI|hisar|pink_bollworm|3|1227,XI,en,,hisar,11,,,flowering,pink_bollworm,,,,,,unit_ambiguous,0,3,1227,1311,passed,no count and no verdict,True
+XI|sirsa|jassid|3|2030,XI,en,,sirsa,11,93,93-113,flowering,jassid,5.0,16.0,per_three_leaves,,,no_etl_window,0,3,2030,2201,passed,no ETL row covers this crop age,True
+XI|sirsa|whitefly|3|2030,XI,en,,sirsa,11,93,93-113,flowering,whitefly,6.0,38.0,per_three_leaves,9.0,1,direct,0,3,2030,2201,passed,,True
+XI|sirsa|thrips|3|2030,XI,en,,sirsa,11,93,93-113,flowering,thrips,,,,,,unit_ambiguous,0,3,2030,2201,passed,no count and no verdict,True
+XI|sirsa|pink_bollworm|3|2201,XI,en,,sirsa,11,93,93-113,flowering,pink_bollworm,,,,10.0,1,direct,0,3,2201,2303,passed,,True
+XI|banswara|jassid|4|2204,XI,en,,banswara,11,43,43-49,vegetative and squaring stage,jassid,,,,,,unit_ambiguous,0,4,2204,2265,passed,no count and no verdict,True
+XI|banswara|whitefly|4|2204,XI,en,,banswara,11,43,43-49,vegetative and squaring stage,whitefly,,,,,,unit_ambiguous,0,4,2204,2265,passed,no count and no verdict,True
+XI|banswara|thrips|4|2204,XI,en,,banswara,11,43,43-49,vegetative and squaring stage,thrips,,,,,,unit_ambiguous,0,4,2204,2265,passed,no count and no verdict,True
+XI|banswara|aphid|4|2204,XI,en,,banswara,11,43,43-49,vegetative and squaring stage,aphid,,,,,,unit_ambiguous,0,4,2204,2265,passed,no count and no verdict,False
+XI|banswara|jassid|4|2204,XI,en,,banswara,11,43,43-49,vegetative and squaring stage,jassid,,,,1.5,1,direct,0,4,2204,2265,passed,,True
+XI|khandwa|jassid|6|3138,XI,en,,khandwa,11,35,35-83,vegetative,jassid,,,,,,unit_ambiguous,0,6,3138,3217,passed,no count and no verdict,True
+XI|khandwa|aphid|6|3138,XI,en,,khandwa,11,35,35-83,vegetative,aphid,,,,,,unit_ambiguous,0,6,3138,3217,passed,no count and no verdict,False
+XI|khandwa|whitefly|6|3138,XI,en,,khandwa,11,35,35-83,vegetative,whitefly,,,,,,unit_ambiguous,0,6,3138,3217,passed,no count and no verdict,True
+XI|akola|jassid|7|1003,XI,en,,akola,11,43,43-48,vegetative stage,jassid,,,,1.5,0,direct,0,7,1003,1085,passed,,True
+XI|akola|whitefly|7|1003,XI,en,,akola,11,43,43-48,vegetative stage,whitefly,,,,9.0,0,direct,0,7,1003,1085,passed,,True
+XI|akola|thrips|7|1003,XI,en,,akola,11,43,43-48,vegetative stage,thrips,,,,,0,direct,0,7,1003,1085,passed,,True
+XI|akola|aphid|7|1003,XI,en,,akola,11,43,43-48,vegetative stage,aphid,,,,17.5,0,direct,0,7,1003,1085,passed,,False
+XI|akola|jassid|7|1003,XI,en,,akola,11,43,43-48,vegetative stage,jassid,,,,1.5,1,direct,0,7,1003,1085,passed,,True
+XI|rahuri|jassid|7|1435,XI,en,,rahuri,11,43,43-78,flowering,jassid,,,,,,unit_ambiguous,0,7,1435,1482,passed,no count and no verdict,True
+XI|rahuri|whitefly|7|1435,XI,en,,rahuri,11,43,43-78,flowering,whitefly,,,,,,unit_ambiguous,0,7,1435,1482,passed,no count and no verdict,True
+XI|rahuri|thrips|7|1435,XI,en,,rahuri,11,43,43-78,flowering,thrips,,,,,,unit_ambiguous,0,7,1435,1482,passed,no count and no verdict,True
+XI|rahuri|aphid|7|1435,XI,en,,rahuri,11,43,43-78,flowering,aphid,,,,,,unit_ambiguous,0,7,1435,1482,passed,no count and no verdict,False
+XI|nanded|jassid|7|2047,XI,en,,nanded,11,39,39-64,,jassid,,,,1.5,0,direct,0,7,2047,2103,passed,,True
+XI|nanded|aphid|7|2047,XI,en,,nanded,11,39,39-64,,aphid,,,,17.5,0,direct,0,7,2047,2103,passed,,False
+XI|adilabad|jassid|8|2648,XI,en,adilabad,adilabad,11,46,46-51,vegetative,jassid,,,,,,unit_ambiguous,0,8,2648,2686,passed,no count and no verdict,True
+XI|adilabad|whitefly|8|2648,XI,en,adilabad,adilabad,11,46,46-51,vegetative,whitefly,,,,,,unit_ambiguous,0,8,2648,2686,passed,no count and no verdict,True
+XI|adilabad|thrips|8|2648,XI,en,adilabad,adilabad,11,46,46-51,vegetative,thrips,,,,,,unit_ambiguous,0,8,2648,2686,passed,no count and no verdict,True
+XI|adilabad|aphid|8|2648,XI,en,adilabad,adilabad,11,46,46-51,vegetative,aphid,,,,,,unit_ambiguous,0,8,2648,2686,passed,no count and no verdict,False
+XI|warangal|jassid|8|2789,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,jassid,,,,,,unit_ambiguous,0,8,2789,2931,passed,no count and no verdict,True
+XI|warangal|whitefly|8|2789,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,whitefly,,,,,,unit_ambiguous,0,8,2789,2931,passed,no count and no verdict,True
+XI|warangal|thrips|8|2789,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,thrips,,,,,,unit_ambiguous,0,8,2789,2931,passed,no count and no verdict,True
+XI|warangal|aphid|8|2789,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,aphid,,,,,,unit_ambiguous,0,8,2789,2931,passed,no count and no verdict,False
+XI|warangal|thrips|8|2990,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,thrips,,,,,,direct,0,8,2990,3042,passed,around ETL: not forced,True
+XI|warangal|aphid|8|2990,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,aphid,,,,,,direct,0,8,2990,3042,passed,around ETL: not forced,False
+XI|warangal|jassid|8|2990,XI,en,warangal,warangal,11,57,57-67,vegetative to flowering stage,jassid,,,,,,direct,0,8,2990,3042,passed,around ETL: not forced,True
+XII|bathinda|whitefly|2|1064,XII,en,,bathinda,12,,,flowering,whitefly,1.0,27.0,per_three_leaves,,,no_etl_window,0,2,1064,1159,passed,no ETL row covers this crop age,True
+XII|bathinda|jassid|2|1064,XII,en,,bathinda,12,,,flowering,jassid,1.0,6.0,per_three_leaves,,,no_etl_window,0,2,1064,1159,passed,no ETL row covers this crop age,True
+XII|faridkot|whitefly|2|1610,XII,en,,faridkot,12,100,100-110,,whitefly,,,,9.0,0,direct,0,2,1610,1683,passed,,True
+XII|faridkot|jassid|2|1610,XII,en,,faridkot,12,100,100-110,,jassid,,,,,0,direct,0,2,1610,1683,passed,,True
+XII|faridkot|thrips|2|1683,XII,en,,faridkot,12,100,100-110,,thrips,,,,,,unit_ambiguous,0,2,1683,1737,passed,no count and no verdict,True
+XII|faridkot|pink_bollworm|2|1814,XII,en,,faridkot,12,100,100-110,,pink_bollworm,,,,10.0,0,direct,0,2,1814,1892,passed,,True
+XII|hisar|whitefly|3|2033,XII,en,,hisar,12,,,flowering,whitefly,,,,,,unit_ambiguous,0,3,2033,2200,passed,no count and no verdict,True
+XII|hisar|jassid|3|2033,XII,en,,hisar,12,,,flowering,jassid,,,,,,unit_ambiguous,0,3,2033,2200,passed,no count and no verdict,True
+XII|hisar|pink_bollworm|3|2200,XII,en,,hisar,12,,,flowering,pink_bollworm,,,,,,unit_ambiguous,0,3,2200,2265,passed,no count and no verdict,True
+XII|sirsa|jassid|3|2820,XII,en,,sirsa,12,100,100-120,,jassid,3.0,15.0,per_three_leaves,,,no_etl_window,0,3,2820,3016,passed,no ETL row covers this crop age,True
+XII|sirsa|whitefly|3|2820,XII,en,,sirsa,12,100,100-120,,whitefly,10.0,58.0,per_three_leaves,9.0,1,direct,0,3,2820,3016,passed,,True
+XII|sirsa|thrips|3|2820,XII,en,,sirsa,12,100,100-120,,thrips,,,,,1,direct,0,3,2820,3016,passed,,True
+XII|sirsa|pink_bollworm|3|3016,XII,en,,sirsa,12,100,100-120,,pink_bollworm,,,,10.0,1,direct,0,3,3016,3104,passed,,True
+XII|banswara|jassid|4|3140,XII,en,,banswara,12,50,50-56,squaring,jassid,,,,,,unit_ambiguous,0,4,3140,3201,passed,no count and no verdict,True
+XII|banswara|whitefly|4|3140,XII,en,,banswara,12,50,50-56,squaring,whitefly,,,,,,unit_ambiguous,0,4,3140,3201,passed,no count and no verdict,True
+XII|banswara|thrips|4|3140,XII,en,,banswara,12,50,50-56,squaring,thrips,,,,,,unit_ambiguous,0,4,3140,3201,passed,no count and no verdict,True
+XII|banswara|aphid|4|3140,XII,en,,banswara,12,50,50-56,squaring,aphid,,,,,,unit_ambiguous,0,4,3140,3201,passed,no count and no verdict,False
+XII|banswara|jassid|4|3140,XII,en,,banswara,12,50,50-56,squaring,jassid,,,,1.5,1,direct,0,4,3140,3201,passed,,True
+XII|surat|thrips|6|320,XII,en,,surat,12,,,vegetative,thrips,,,,,1,direct,0,6,320,370,passed,,True
+XII|junagadh|thrips|6|675,XII,en,,junagadh,12,,,vegetative growth stage,thrips,,,,,1,direct,0,6,675,771,passed,,True
+XII|junagadh|jassid|6|675,XII,en,,junagadh,12,,,vegetative growth stage,jassid,,,,,1,direct,0,6,675,771,passed,,True
+XII|akola|jassid|7|1645,XII,en,,akola,12,50,50-55,vegetative stage,jassid,,,,1.5,0,direct,1,7,1645,1702,passed,,True
+XII|akola|whitefly|7|1645,XII,en,,akola,12,50,50-55,vegetative stage,whitefly,,,,9.0,0,direct,1,7,1645,1702,passed,,True
+XII|akola|thrips|7|1645,XII,en,,akola,12,50,50-55,vegetative stage,thrips,,,,,0,direct,1,7,1645,1702,passed,,True
+XII|akola|aphid|7|1645,XII,en,,akola,12,50,50-55,vegetative stage,aphid,,,,17.5,0,direct,1,7,1645,1702,passed,,False
+XII|rahuri|jassid|7|2291,XII,en,,rahuri,12,50,50-85,flowering,jassid,,,,,,unit_ambiguous,0,7,2291,2338,passed,no count and no verdict,True
+XII|rahuri|whitefly|7|2291,XII,en,,rahuri,12,50,50-85,flowering,whitefly,,,,,,unit_ambiguous,0,7,2291,2338,passed,no count and no verdict,True
+XII|rahuri|thrips|7|2291,XII,en,,rahuri,12,50,50-85,flowering,thrips,,,,,,unit_ambiguous,0,7,2291,2338,passed,no count and no verdict,True
+XII|rahuri|aphid|7|2291,XII,en,,rahuri,12,50,50-85,flowering,aphid,,,,,,unit_ambiguous,0,7,2291,2338,passed,no count and no verdict,False
+XII|nanded|jassid|7|2898,XII,en,,nanded,12,46,46-71,,jassid,,,,1.5,0,direct,0,7,2898,2955,passed,,True
+XII|nanded|aphid|7|2898,XII,en,,nanded,12,46,46-71,,aphid,,,,17.5,0,direct,0,7,2898,2955,passed,,False
+XII|adilabad|jassid|9|276,XII,en,adilabad,adilabad,12,53,53-58,squaring to flowering stage,jassid,,,,,,unit_ambiguous,0,9,276,335,passed,no count and no verdict,True
+XII|adilabad|whitefly|9|276,XII,en,adilabad,adilabad,12,53,53-58,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,0,9,276,335,passed,no count and no verdict,True
+XII|adilabad|thrips|9|276,XII,en,adilabad,adilabad,12,53,53-58,squaring to flowering stage,thrips,,,,,,unit_ambiguous,0,9,276,335,passed,no count and no verdict,True
+XII|adilabad|aphid|9|276,XII,en,adilabad,adilabad,12,53,53-58,squaring to flowering stage,aphid,,,,,,unit_ambiguous,0,9,276,335,passed,no count and no verdict,False
+XII|warangal|jassid|9|437,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,jassid,,,,,,unit_ambiguous,0,9,437,579,passed,no count and no verdict,True
+XII|warangal|whitefly|9|437,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,whitefly,,,,,,unit_ambiguous,0,9,437,579,passed,no count and no verdict,True
+XII|warangal|thrips|9|437,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,thrips,,,,,,unit_ambiguous,0,9,437,579,passed,no count and no verdict,True
+XII|warangal|aphid|9|437,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,aphid,,,,,,unit_ambiguous,0,9,437,579,passed,no count and no verdict,False
+XII|warangal|thrips|9|611,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,thrips,,,,,1,direct,0,9,611,662,passed,,True
+XII|warangal|aphid|9|611,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,aphid,,,,,1,direct,0,9,611,662,passed,,False
+XII|warangal|jassid|9|611,XII,en,warangal,warangal,12,63,63-74,vegetative to flowering stage,jassid,,,,,1,direct,0,9,611,662,passed,,True
+XII|dharwad|aphid|10|1020,XII,en,,dharwad,12,57,57-62,flowering,aphid,,,,,,unit_ambiguous,0,10,1020,1129,passed,no count and no verdict,False
+XII|raichur|jassid|10|1449,XII,en,,raichur,12,,,the squaring stage,jassid,,,,,,unit_ambiguous,0,10,1449,1539,passed,no count and no verdict,True
+XII|raichur|whitefly|10|1449,XII,en,,raichur,12,,,the squaring stage,whitefly,,,,,,unit_ambiguous,0,10,1449,1539,passed,no count and no verdict,True
+XII|raichur|thrips|10|1449,XII,en,,raichur,12,,,the squaring stage,thrips,,,,,,unit_ambiguous,0,10,1449,1539,passed,no count and no verdict,True
+XII|raichur|aphid|10|1449,XII,en,,raichur,12,,,the squaring stage,aphid,,,,,,unit_ambiguous,0,10,1449,1539,passed,no count and no verdict,False
+XII|raichur|thrips|10|1539,XII,en,,raichur,12,,,the squaring stage,thrips,,,,,1,direct,0,10,1539,1595,passed,,True
+XII|chamarajanagar|aphid|10|1797,XII,en,,chamarajanagar,12,,,boll development,aphid,25.0,40.0,per_three_leaves,,,no_etl_window,0,10,1797,1913,passed,no ETL row covers this crop age,False
+XII|chamarajanagar|pink_bollworm|10|1797,XII,en,,chamarajanagar,12,,,boll development,pink_bollworm,5.0,5.0,percent,,,no_etl_window,0,10,1797,1913,passed,no ETL row covers this crop age,True
+XIII|bathinda|whitefly|2|918,XIII,en,,bathinda,13,,,boll development stage,whitefly,1.0,9.0,per_three_leaves,,,no_etl_window,0,2,918,1013,passed,no ETL row covers this crop age,True
+XIII|bathinda|jassid|2|918,XIII,en,,bathinda,13,,,boll development stage,jassid,0.0,6.0,per_three_leaves,,,no_etl_window,0,2,918,1013,passed,no ETL row covers this crop age,True
+XIII|bathinda|pink_bollworm|2|1013,XIII,en,,bathinda,13,,,boll development stage,pink_bollworm,,,,,0,direct,0,2,1013,1055,passed,,True
+XIII|faridkot|whitefly|2|1391,XIII,en,,faridkot,13,107,107-117,boll development stage,whitefly,,,,9.0,1,direct,0,2,1391,1470,passed,,True
+XIII|faridkot|thrips|2|1470,XIII,en,,faridkot,13,107,107-117,boll development stage,thrips,,,,,,unit_ambiguous,0,2,1470,1577,passed,no count and no verdict,True
+XIII|faridkot|jassid|2|1577,XIII,en,,faridkot,13,107,107-117,boll development stage,jassid,,,,,,unit_ambiguous,0,2,1577,1652,passed,no count and no verdict,True
+XIII|faridkot|pink_bollworm|2|1726,XIII,en,,faridkot,13,107,107-117,boll development stage,pink_bollworm,,,,10.0,0,direct,0,2,1726,1802,passed,,True
+XIII|hisar|whitefly|3|3575,XIII,en,,hisar,13,,,boll opening,whitefly,,,,,,unit_ambiguous,0,3,3575,3686,passed,no count and no verdict,True
+XIII|hisar|pink_bollworm|3|3686,XIII,en,,hisar,13,,,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,3,3686,3793,passed,no count and no verdict,True
+XIII|banswara|jassid|5|876,XIII,en,,banswara,13,57,57-63,squaring,jassid,,,,,,unit_ambiguous,0,5,876,919,passed,no count and no verdict,True
+XIII|banswara|whitefly|5|876,XIII,en,,banswara,13,57,57-63,squaring,whitefly,,,,,,unit_ambiguous,0,5,876,919,passed,no count and no verdict,True
+XIII|banswara|thrips|5|876,XIII,en,,banswara,13,57,57-63,squaring,thrips,,,,,,unit_ambiguous,0,5,876,919,passed,no count and no verdict,True
+XIII|banswara|aphid|5|876,XIII,en,,banswara,13,57,57-63,squaring,aphid,,,,,,unit_ambiguous,0,5,876,919,passed,no count and no verdict,False
+XIII|banswara|jassid|5|946,XIII,en,,banswara,13,57,57-63,squaring,jassid,,,,,,unit_ambiguous,0,5,946,1047,passed,no count and no verdict,True
+XIII|banswara|whitefly|5|946,XIII,en,,banswara,13,57,57-63,squaring,whitefly,,,,,,unit_ambiguous,0,5,946,1047,passed,no count and no verdict,True
+XIII|banswara|thrips|5|946,XIII,en,,banswara,13,57,57-63,squaring,thrips,,,,,,unit_ambiguous,0,5,946,1047,passed,no count and no verdict,True
+XIII|banswara|aphid|5|946,XIII,en,,banswara,13,57,57-63,squaring,aphid,,,,,,unit_ambiguous,0,5,946,1047,passed,no count and no verdict,False
+XIII|banswara|whitefly|5|946,XIII,en,,banswara,13,57,57-63,squaring,whitefly,,,,9.0,0,direct,0,5,946,1047,passed,,True
+XIII|surat|thrips|7|969,XIII,en,,surat,13,45,45-50,vegetative growth stage,thrips,,,,,1,direct,0,7,969,1009,passed,,True
+XIII|junagadh|thrips|7|1572,XIII,en,,junagadh,13,,,vegetative,thrips,,,,,1,direct,1,7,1572,1645,passed,,True
+XIII|junagadh|jassid|7|1572,XIII,en,,junagadh,13,,,vegetative,jassid,,,,,1,direct,1,7,1572,1645,passed,,True
+XIII|khandwa|jassid|8|2025,XIII,en,,khandwa,13,49,49-97,vegetative,jassid,,,,,,unit_ambiguous,0,8,2025,2104,passed,no count and no verdict,True
+XIII|khandwa|aphid|8|2025,XIII,en,,khandwa,13,49,49-97,vegetative,aphid,,,,,,unit_ambiguous,0,8,2025,2104,passed,no count and no verdict,False
+XIII|khandwa|whitefly|8|2025,XIII,en,,khandwa,13,49,49-97,vegetative,whitefly,,,,,,unit_ambiguous,0,8,2025,2104,passed,no count and no verdict,True
+XIII|akola|jassid|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,jassid,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,True
+XIII|akola|whitefly|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,whitefly,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,True
+XIII|akola|thrips|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,thrips,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,True
+XIII|akola|aphid|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,aphid,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,False
+XIII|akola|jassid|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,jassid,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,True
+XIII|akola|thrips|9|1005,XIII,en,,akola,13,57,57-62,squaring and flowering stage,thrips,,,,,,unit_ambiguous,1,9,1005,1130,passed,no count and no verdict,True
+XIII|rahuri|thrips|9|1646,XIII,en,,rahuri,13,57,57-92,flowering,thrips,,,,,,unit_ambiguous,0,9,1646,1695,passed,no count and no verdict,True
+XIII|rahuri|pink_bollworm|9|1695,XIII,en,,rahuri,13,57,57-92,flowering,pink_bollworm,,,,,,unit_ambiguous,0,9,1695,1743,passed,no count and no verdict,True
+XIII|adilabad|jassid|11|2414,XIII,en,adilabad,adilabad,13,60,60-65,flowering,jassid,,,,,,unit_ambiguous,0,11,2414,2474,passed,no count and no verdict,True
+XIII|adilabad|whitefly|11|2414,XIII,en,adilabad,adilabad,13,60,60-65,flowering,whitefly,,,,,,unit_ambiguous,0,11,2414,2474,passed,no count and no verdict,True
+XIII|adilabad|thrips|11|2414,XIII,en,adilabad,adilabad,13,60,60-65,flowering,thrips,,,,,,unit_ambiguous,0,11,2414,2474,passed,no count and no verdict,True
+XIII|adilabad|aphid|11|2414,XIII,en,adilabad,adilabad,13,60,60-65,flowering,aphid,,,,,,unit_ambiguous,0,11,2414,2474,passed,no count and no verdict,False
+XIII|warangal|jassid|11|2576,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,jassid,,,,,,unit_ambiguous,0,11,2576,2782,passed,no count and no verdict,True
+XIII|warangal|whitefly|11|2576,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,whitefly,,,,,,unit_ambiguous,0,11,2576,2782,passed,no count and no verdict,True
+XIII|warangal|thrips|11|2576,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,thrips,,,,,,unit_ambiguous,0,11,2576,2782,passed,no count and no verdict,True
+XIII|warangal|aphid|11|2576,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,aphid,,,,,,unit_ambiguous,0,11,2576,2782,passed,no count and no verdict,False
+XIII|warangal|thrips|11|2814,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,thrips,,,,,1,direct,0,11,2814,2865,passed,,True
+XIII|warangal|aphid|11|2814,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,aphid,,,,,1,direct,0,11,2814,2865,passed,,False
+XIII|warangal|jassid|11|2814,XIII,en,warangal,warangal,13,70,70-81,vegetative to flowering stage,jassid,,,,,1,direct,0,11,2814,2865,passed,,True
+XIII|nandyal|jassid|12|3426,XIII,en,,nandyal,13,52,52-82,squaring and flowering stage,jassid,,,,,,direct,0,12,3426,3506,passed,around ETL: not forced,True
+XIII|nandyal|whitefly|12|3426,XIII,en,,nandyal,13,52,52-82,squaring and flowering stage,whitefly,,,,9.0,,direct,0,12,3426,3506,passed,around ETL: not forced,True
+XIII|nandyal|thrips|12|3426,XIII,en,,nandyal,13,52,52-82,squaring and flowering stage,thrips,,,,,,direct,0,12,3426,3506,passed,around ETL: not forced,True
+XIII|nandyal|aphid|12|3426,XIII,en,,nandyal,13,52,52-82,squaring and flowering stage,aphid,,,,,,direct,0,12,3426,3506,passed,around ETL: not forced,False
+XIII|nandyal|pink_bollworm|12|3506,XIII,en,,nandyal,13,52,52-82,squaring and flowering stage,pink_bollworm,,,,,,unit_ambiguous,0,12,3506,3564,passed,no count and no verdict,True
+XIII|dharwad|aphid|13|2054,XIII,en,,dharwad,13,64,64-69,flowering,aphid,,,,,,unit_ambiguous,0,13,2054,2162,passed,no count and no verdict,False
+XIII|dharwad|thrips|13|2054,XIII,en,,dharwad,13,64,64-69,flowering,thrips,,,,,,unit_ambiguous,0,13,2054,2162,passed,no count and no verdict,True
+XIII|raichur|jassid|13|2496,XIII,en,,raichur,13,,,squaring to flowering stage,jassid,,,,,,unit_ambiguous,0,13,2496,2586,passed,no count and no verdict,True
+XIII|raichur|whitefly|13|2496,XIII,en,,raichur,13,,,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,0,13,2496,2586,passed,no count and no verdict,True
+XIII|raichur|thrips|13|2496,XIII,en,,raichur,13,,,squaring to flowering stage,thrips,,,,,,unit_ambiguous,0,13,2496,2586,passed,no count and no verdict,True
+XIII|raichur|aphid|13|2496,XIII,en,,raichur,13,,,squaring to flowering stage,aphid,,,,,,unit_ambiguous,0,13,2496,2586,passed,no count and no verdict,False
+XIII|raichur|thrips|13|2586,XIII,en,,raichur,13,,,squaring to flowering stage,thrips,,,,,1,direct,0,13,2586,2642,passed,,True
+XIII|chamarajanagar|aphid|13|2788,XIII,en,,chamarajanagar,13,,,boll development,aphid,30.0,40.0,per_three_leaves,,,no_etl_window,0,13,2788,2905,passed,no ETL row covers this crop age,False
+XIII|chamarajanagar|pink_bollworm|13|2788,XIII,en,,chamarajanagar,13,,,boll development,pink_bollworm,5.0,5.0,percent,,,no_etl_window,0,13,2788,2905,passed,no ETL row covers this crop age,True
+XIV|bathinda|whitefly|2|875,XIV,en,,bathinda,14,106,106-126,boll development stage,whitefly,2.0,15.0,per_three_leaves,,,unit_ambiguous,0,2,875,970,passed,the ETL offers 2 per-leaf alternatives for this pest,True
+XIV|bathinda|jassid|2|875,XIV,en,,bathinda,14,106,106-126,boll development stage,jassid,1.0,6.0,per_three_leaves,,,no_etl_window,0,2,875,970,passed,no ETL row covers this crop age,True
+XIV|faridkot|whitefly|2|1409,XIV,en,,faridkot,14,114,114-124,boll development,whitefly,,,,,1,direct,0,2,1409,1488,passed,,True
+XIV|faridkot|jassid|2|1488,XIV,en,,faridkot,14,114,114-124,boll development,jassid,,,,,,unit_ambiguous,0,2,1488,1573,passed,no count and no verdict,True
+XIV|faridkot|pink_bollworm|2|1573,XIV,en,,faridkot,14,114,114-124,boll development,pink_bollworm,,,,,0,direct,0,2,1573,1640,passed,,True
+XIV|hisar|whitefly|3|2988,XIV,en,,hisar,14,,,boll opening,whitefly,,,,,,unit_ambiguous,0,3,2988,3153,passed,no count and no verdict,True
+XIV|hisar|pink_bollworm|3|3153,XIV,en,,hisar,14,,,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,3,3153,3259,passed,no count and no verdict,True
+XIV|sirsa|jassid|3|3901,XIV,en,,sirsa,14,114,114-134,boll development,jassid,3.0,14.0,per_three_leaves,,,no_etl_window,0,3,3901,4096,passed,no ETL row covers this crop age,True
+XIV|sirsa|whitefly|3|3901,XIV,en,,sirsa,14,114,114-134,boll development,whitefly,19.0,59.0,per_three_leaves,,1,direct,0,3,3901,4096,passed,,True
+XIV|sirsa|thrips|3|3901,XIV,en,,sirsa,14,114,114-134,boll development,thrips,,,,,1,direct,0,3,3901,4096,passed,,True
+XIV|sirsa|pink_bollworm|3|4096,XIV,en,,sirsa,14,114,114-134,boll development,pink_bollworm,,,,,1,direct,0,3,4096,4184,passed,,True
+XIV|banswara|jassid|5|784,XIV,en,,banswara,14,64,64-70,squaring,jassid,,,,,,unit_ambiguous,0,5,784,827,passed,no count and no verdict,True
+XIV|banswara|whitefly|5|784,XIV,en,,banswara,14,64,64-70,squaring,whitefly,,,,,,unit_ambiguous,0,5,784,827,passed,no count and no verdict,True
+XIV|banswara|thrips|5|784,XIV,en,,banswara,14,64,64-70,squaring,thrips,,,,,,unit_ambiguous,0,5,784,827,passed,no count and no verdict,True
+XIV|banswara|aphid|5|784,XIV,en,,banswara,14,64,64-70,squaring,aphid,,,,,,unit_ambiguous,0,5,784,827,passed,no count and no verdict,False
+XIV|banswara|jassid|5|853,XIV,en,,banswara,14,64,64-70,squaring,jassid,,,,,,unit_ambiguous,0,5,853,954,passed,no count and no verdict,True
+XIV|banswara|whitefly|5|853,XIV,en,,banswara,14,64,64-70,squaring,whitefly,,,,,,unit_ambiguous,0,5,853,954,passed,no count and no verdict,True
+XIV|banswara|thrips|5|853,XIV,en,,banswara,14,64,64-70,squaring,thrips,,,,,,unit_ambiguous,0,5,853,954,passed,no count and no verdict,True
+XIV|banswara|aphid|5|853,XIV,en,,banswara,14,64,64-70,squaring,aphid,,,,,,unit_ambiguous,0,5,853,954,passed,no count and no verdict,False
+XIV|banswara|whitefly|5|853,XIV,en,,banswara,14,64,64-70,squaring,whitefly,,,,9.0,0,direct,0,5,853,954,passed,,True
+XIV|banswara|jassid|5|954,XIV,en,,banswara,14,64,64-70,squaring,jassid,,,,,1,direct,0,5,954,991,passed,,True
+XIV|surat|thrips|7|706,XIV,en,,surat,14,52,52-57,vegetative growth stage,thrips,,,,,1,direct,0,7,706,746,passed,,True
+XIV|junagadh|thrips|7|1261,XIV,en,,junagadh,14,,,flowering,thrips,,,,,1,direct,1,7,1261,1325,passed,,True
+XIV|khandwa|jassid|8|685,XIV,en,,khandwa,14,56,56-104,flowering,jassid,,,,,,unit_ambiguous,0,8,685,764,passed,no count and no verdict,True
+XIV|khandwa|aphid|8|685,XIV,en,,khandwa,14,56,56-104,flowering,aphid,,,,,,unit_ambiguous,0,8,685,764,passed,no count and no verdict,False
+XIV|khandwa|whitefly|8|685,XIV,en,,khandwa,14,56,56-104,flowering,whitefly,,,,,,unit_ambiguous,0,8,685,764,passed,no count and no verdict,True
+XIV|akola|jassid|9|1123,XIV,en,,akola,14,71,71-76,flowering,jassid,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,True
+XIV|akola|whitefly|9|1123,XIV,en,,akola,14,71,71-76,flowering,whitefly,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,True
+XIV|akola|thrips|9|1123,XIV,en,,akola,14,71,71-76,flowering,thrips,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,True
+XIV|akola|aphid|9|1123,XIV,en,,akola,14,71,71-76,flowering,aphid,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,False
+XIV|akola|whitefly|9|1123,XIV,en,,akola,14,71,71-76,flowering,whitefly,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,True
+XIV|akola|thrips|9|1123,XIV,en,,akola,14,71,71-76,flowering,thrips,,,,,,unit_ambiguous,1,9,1123,1191,passed,no count and no verdict,True
+XIV|rahuri|thrips|9|1440,XIV,en,,rahuri,14,64,64-99,flowering,thrips,,,,,,unit_ambiguous,0,9,1440,1532,passed,no count and no verdict,True
+XIV|rahuri|jassid|9|1440,XIV,en,,rahuri,14,64,64-99,flowering,jassid,,,,,,unit_ambiguous,0,9,1440,1532,passed,no count and no verdict,True
+XIV|rahuri|aphid|9|1440,XIV,en,,rahuri,14,64,64-99,flowering,aphid,,,,,0,direct,0,9,1440,1532,passed,,False
+XIV|rahuri|pink_bollworm|9|1532,XIV,en,,rahuri,14,64,64-99,flowering,pink_bollworm,,,,,,unit_ambiguous,0,9,1532,1579,passed,no count and no verdict,True
+XIV|nanded|jassid|9|1964,XIV,en,,nanded,14,60,60-85,,jassid,,,,,0,direct,0,9,1964,2021,passed,,True
+XIV|nanded|aphid|9|1964,XIV,en,,nanded,14,60,60-85,,aphid,,,,,0,direct,0,9,1964,2021,passed,,False
+XIV|adilabad|thrips|11|1076,XIV,en,adilabad,adilabad,14,67,67-72,flowering,thrips,,,,,,unit_ambiguous,0,11,1076,1152,passed,no count and no verdict,True
+XIV|adilabad|jassid|11|1076,XIV,en,adilabad,adilabad,14,67,67-72,flowering,jassid,,,,,,unit_ambiguous,0,11,1076,1152,passed,no count and no verdict,True
+XIV|warangal|jassid|11|1258,XIV,en,warangal,warangal,14,77,77-88,flowering,jassid,,,,,,unit_ambiguous,0,11,1258,1444,passed,no count and no verdict,True
+XIV|warangal|whitefly|11|1258,XIV,en,warangal,warangal,14,77,77-88,flowering,whitefly,,,,,,unit_ambiguous,0,11,1258,1444,passed,no count and no verdict,True
+XIV|warangal|thrips|11|1258,XIV,en,warangal,warangal,14,77,77-88,flowering,thrips,,,,,,unit_ambiguous,0,11,1258,1444,passed,no count and no verdict,True
+XIV|warangal|aphid|11|1258,XIV,en,warangal,warangal,14,77,77-88,flowering,aphid,,,,,,unit_ambiguous,0,11,1258,1444,passed,no count and no verdict,False
+XIV|warangal|thrips|11|1476,XIV,en,warangal,warangal,14,77,77-88,flowering,thrips,,,,,1,direct,0,11,1476,1527,passed,,True
+XIV|warangal|aphid|11|1476,XIV,en,warangal,warangal,14,77,77-88,flowering,aphid,,,,,1,direct,0,11,1476,1527,passed,,False
+XIV|warangal|jassid|11|1476,XIV,en,warangal,warangal,14,77,77-88,flowering,jassid,,,,,1,direct,0,11,1476,1527,passed,,True
+XIV|guntur|jassid|12|2632,XIV,en,,guntur,14,,,sowing,jassid,,,,,,unit_ambiguous,0,12,2632,2664,passed,no count and no verdict,True
+XIV|guntur|whitefly|12|2632,XIV,en,,guntur,14,,,sowing,whitefly,,,,,,unit_ambiguous,0,12,2632,2664,passed,no count and no verdict,True
+XIV|guntur|thrips|12|2632,XIV,en,,guntur,14,,,sowing,thrips,,,,,,unit_ambiguous,0,12,2632,2664,passed,no count and no verdict,True
+XIV|guntur|aphid|12|2632,XIV,en,,guntur,14,,,sowing,aphid,,,,,,unit_ambiguous,0,12,2632,2664,passed,no count and no verdict,False
+XIV|guntur|thrips|12|2664,XIV,en,,guntur,14,,,sowing,thrips,,,,,,unit_ambiguous,0,12,2664,2705,passed,no count and no verdict,True
+XIV|nandyal|jassid|12|3109,XIV,en,,nandyal,14,59,59-89,squaring and flowering stage,jassid,,,,,,direct,1,12,3109,3189,passed,around ETL: not forced,True
+XIV|nandyal|whitefly|12|3109,XIV,en,,nandyal,14,59,59-89,squaring and flowering stage,whitefly,,,,9.0,,direct,1,12,3109,3189,passed,around ETL: not forced,True
+XIV|nandyal|thrips|12|3109,XIV,en,,nandyal,14,59,59-89,squaring and flowering stage,thrips,,,,,,direct,1,12,3109,3189,passed,around ETL: not forced,True
+XIV|nandyal|aphid|12|3109,XIV,en,,nandyal,14,59,59-89,squaring and flowering stage,aphid,,,,,,direct,1,12,3109,3189,passed,around ETL: not forced,False
+XIV|dharwad|thrips|13|1779,XIV,en,,dharwad,14,71,71-76,flowering,thrips,,,,,,unit_ambiguous,0,13,1779,1887,passed,no count and no verdict,True
+XIV|raichur|jassid|13|2249,XIV,en,,raichur,14,,,squaring to flowering stage,jassid,,,,,,unit_ambiguous,0,13,2249,2339,passed,no count and no verdict,True
+XIV|raichur|whitefly|13|2249,XIV,en,,raichur,14,,,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,0,13,2249,2339,passed,no count and no verdict,True
+XIV|raichur|thrips|13|2249,XIV,en,,raichur,14,,,squaring to flowering stage,thrips,,,,,,unit_ambiguous,0,13,2249,2339,passed,no count and no verdict,True
+XIV|raichur|aphid|13|2249,XIV,en,,raichur,14,,,squaring to flowering stage,aphid,,,,,,unit_ambiguous,0,13,2249,2339,passed,no count and no verdict,False
+XIV|raichur|thrips|13|2339,XIV,en,,raichur,14,,,squaring to flowering stage,thrips,,,,,1,direct,0,13,2339,2421,passed,,True
+XIV|chamarajanagar|aphid|13|2544,XIV,en,,chamarajanagar,14,,,boll opening,aphid,25.0,40.0,per_three_leaves,,,no_etl_window,0,13,2544,2661,passed,no ETL row covers this crop age,False
+XIV|chamarajanagar|pink_bollworm|13|2544,XIV,en,,chamarajanagar,14,,,boll opening,pink_bollworm,5.0,5.0,percent,,,no_etl_window,0,13,2544,2661,passed,no ETL row covers this crop age,True
+XIX|bathinda|jassid|2|708,XIX,en,,bathinda,19,141,141-158,boll development,jassid,,,,,0,direct,0,2,708,820,passed,,True
+XIX|bathinda|whitefly|2|708,XIX,en,,bathinda,19,141,141-158,boll development,whitefly,,,,,0,direct,0,2,708,820,passed,,True
+XIX|bathinda|thrips|2|708,XIX,en,,bathinda,19,141,141-158,boll development,thrips,,,,,0,direct,0,2,708,820,passed,,True
+XIX|bathinda|aphid|2|708,XIX,en,,bathinda,19,141,141-158,boll development,aphid,,,,,0,direct,0,2,708,820,passed,,False
+XIX|faridkot|pink_bollworm|2|1018,XIX,en,,faridkot,19,149,149-159,boll opening,pink_bollworm,10.0,20.0,percent,,,no_etl_window,0,2,1018,1103,passed,no ETL row covers this crop age,True
+XIX|banswara|jassid|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,jassid,,,,,,unit_ambiguous,0,3,4514,4598,passed,no count and no verdict,True
+XIX|banswara|whitefly|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,whitefly,,,,,,unit_ambiguous,0,3,4514,4598,passed,no count and no verdict,True
+XIX|banswara|thrips|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,thrips,,,,,,unit_ambiguous,0,3,4514,4598,passed,no count and no verdict,True
+XIX|banswara|aphid|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,aphid,,,,,,unit_ambiguous,0,3,4514,4598,passed,no count and no verdict,False
+XIX|banswara|whitefly|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,whitefly,,,,9.0,0,direct,0,3,4514,4598,passed,,True
+XIX|banswara|jassid|3|4514,XIX,en,,banswara,19,99,99-106,boll development stage,jassid,,,,,1,direct,0,3,4514,4598,passed,,True
+XIX|banswara|pink_bollworm|3|4598,XIX,en,,banswara,19,99,99-106,boll development stage,pink_bollworm,,,,,,unit_ambiguous,0,3,4598,4644,passed,no count and no verdict,True
+XIX|surat|aphid|5|515,XIX,en,,surat,19,87,87-92,flowering,aphid,,,,,,unit_ambiguous,0,5,515,574,passed,no count and no verdict,False
+XIX|surat|pink_bollworm|5|574,XIX,en,,surat,19,87,87-92,flowering,pink_bollworm,,,,,,unit_ambiguous,0,5,574,656,passed,no count and no verdict,True
+XIX|junagadh|thrips|5|924,XIX,en,,junagadh,19,,,flowering,thrips,,,,,1,direct,1,5,924,994,passed,,True
+XIX|akola|jassid|6|2364,XIX,en,,akola,19,106,106-111,boll development,jassid,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,True
+XIX|akola|whitefly|6|2364,XIX,en,,akola,19,106,106-111,boll development,whitefly,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,True
+XIX|akola|thrips|6|2364,XIX,en,,akola,19,106,106-111,boll development,thrips,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,True
+XIX|akola|aphid|6|2364,XIX,en,,akola,19,106,106-111,boll development,aphid,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,False
+XIX|akola|whitefly|6|2364,XIX,en,,akola,19,106,106-111,boll development,whitefly,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,True
+XIX|akola|thrips|6|2364,XIX,en,,akola,19,106,106-111,boll development,thrips,,,,,,unit_ambiguous,1,6,2364,2462,passed,no count and no verdict,True
+XIX|akola|spotted_bollworm|6|2462,XIX,en,,akola,19,106,106-111,boll development,spotted_bollworm,,,,,,unit_ambiguous,1,6,2462,2574,passed,no count and no verdict,False
+XIX|akola|pink_bollworm|6|2462,XIX,en,,akola,19,106,106-111,boll development,pink_bollworm,,,,,,unit_ambiguous,1,6,2462,2574,passed,no count and no verdict,True
+XIX|rahuri|thrips|6|2822,XIX,en,,rahuri,19,99,99-134,boll development,thrips,,,,,0,direct,0,6,2822,2918,passed,,True
+XIX|rahuri|jassid|6|2822,XIX,en,,rahuri,19,99,99-134,boll development,jassid,,,,,,unit_ambiguous,0,6,2822,2918,passed,no count and no verdict,True
+XIX|rahuri|aphid|6|2822,XIX,en,,rahuri,19,99,99-134,boll development,aphid,,,,,,unit_ambiguous,0,6,2822,2918,passed,no count and no verdict,False
+XIX|rahuri|pink_bollworm|6|2967,XIX,en,,rahuri,19,99,99-134,boll development,pink_bollworm,,,,,,unit_ambiguous,0,6,2967,3008,passed,no count and no verdict,True
+XIX|nanded|jassid|6|3386,XIX,en,,nanded,19,95,95-120,,jassid,,,,,0,direct,0,6,3386,3441,passed,,True
+XIX|nanded|aphid|6|3386,XIX,en,,nanded,19,95,95-120,,aphid,,,,,0,direct,0,6,3386,3441,passed,,False
+XIX|adilabad|thrips|7|4116,XIX,en,adilabad,adilabad,19,106,106-107,boll development,thrips,,,,,1,direct,0,7,4116,4192,passed,,True
+XIX|adilabad|jassid|7|4116,XIX,en,adilabad,adilabad,19,106,106-107,boll development,jassid,,,,,1,direct,0,7,4116,4192,passed,,True
+XIX|adilabad|pink_bollworm|7|4251,XIX,en,adilabad,adilabad,19,106,106-107,boll development,pink_bollworm,,,,10.0,,direct,0,7,4251,4316,passed,around ETL: not forced,True
+XIX|warangal|thrips|7|4405,XIX,en,warangal,warangal,19,112,112-123,boll development,thrips,,,,,1,direct,0,7,4405,4457,passed,,True
+XIX|warangal|aphid|7|4405,XIX,en,warangal,warangal,19,112,112-123,boll development,aphid,,,,,1,direct,0,7,4405,4457,passed,,False
+XIX|warangal|jassid|7|4405,XIX,en,warangal,warangal,19,112,112-123,boll development,jassid,,,,,1,direct,0,7,4405,4457,passed,,True
+XIX|guntur|pink_bollworm|8|2682,XIX,en,,guntur,19,,,flowering,pink_bollworm,,,,,0,direct,0,8,2682,2724,passed,,True
+XIX|nandyal|jassid|8|3042,XIX,en,,nandyal,19,94,94-127,boll development,jassid,,,,,,unit_ambiguous,0,8,3042,3182,passed,no count and no verdict,True
+XIX|nandyal|whitefly|8|3042,XIX,en,,nandyal,19,94,94-127,boll development,whitefly,,,,,,unit_ambiguous,0,8,3042,3182,passed,no count and no verdict,True
+XIX|nandyal|thrips|8|3042,XIX,en,,nandyal,19,94,94-127,boll development,thrips,,,,,,unit_ambiguous,0,8,3042,3182,passed,no count and no verdict,True
+XIX|nandyal|aphid|8|3042,XIX,en,,nandyal,19,94,94-127,boll development,aphid,,,,,,unit_ambiguous,0,8,3042,3182,passed,no count and no verdict,False
+XIX|nandyal|pink_bollworm|8|3042,XIX,en,,nandyal,19,94,94-127,boll development,pink_bollworm,,,,10.0,1,direct,0,8,3042,3182,passed,,True
+XIX|dharwad|thrips|9|348,XIX,en,,dharwad,19,,,flowering,thrips,,,,,,unit_ambiguous,0,9,348,488,passed,no count and no verdict,True
+XIX|dharwad|aphid|9|348,XIX,en,,dharwad,19,,,flowering,aphid,,,,,,unit_ambiguous,0,9,348,488,passed,no count and no verdict,False
+XIX|dharwad|pink_bollworm|9|488,XIX,en,,dharwad,19,,,flowering,pink_bollworm,,,,,0,direct,0,9,488,518,passed,,True
+XIX|raichur|jassid|9|760,XIX,en,,raichur,19,,,emergence,jassid,,,,,,unit_ambiguous,0,9,760,849,passed,no count and no verdict,True
+XIX|raichur|whitefly|9|760,XIX,en,,raichur,19,,,emergence,whitefly,,,,,,unit_ambiguous,0,9,760,849,passed,no count and no verdict,True
+XIX|raichur|thrips|9|760,XIX,en,,raichur,19,,,emergence,thrips,,,,,,unit_ambiguous,0,9,760,849,passed,no count and no verdict,True
+XIX|raichur|aphid|9|760,XIX,en,,raichur,19,,,emergence,aphid,,,,,,unit_ambiguous,0,9,760,849,passed,no count and no verdict,False
+XIX|chamarajanagar|pink_bollworm|9|1291,XIX,en,,chamarajanagar,19,128,128-143,boll opening stage,pink_bollworm,5.0,10.0,percent,,,no_etl_window,0,9,1291,1384,passed,no ETL row covers this crop age,True
+XV|bathinda|pink_bollworm|2|686,XV,en,,bathinda,15,113,113-133,boll development stage,pink_bollworm,2.0,2.0,percent,,,no_etl_window,0,2,686,891,passed,no ETL row covers this crop age,True
+XV|bathinda|pink_bollworm|2|923,XV,en,,bathinda,15,113,113-133,boll development stage,pink_bollworm,0.0,5.0,percent,,,no_etl_window,0,2,923,1004,passed,no ETL row covers this crop age,True
+XV|faridkot|jassid|2|1222,XV,en,,faridkot,15,121,121-131,boll development,jassid,2.0,2.0,percent,,,no_etl_window,0,2,1222,1350,passed,no ETL row covers this crop age,True
+XV|faridkot|whitefly|2|1222,XV,en,,faridkot,15,121,121-131,boll development,whitefly,2.0,2.0,percent,,,no_etl_window,0,2,1222,1350,passed,no ETL row covers this crop age,True
+XV|faridkot|thrips|2|1222,XV,en,,faridkot,15,121,121-131,boll development,thrips,2.0,2.0,percent,,,no_etl_window,0,2,1222,1350,passed,no ETL row covers this crop age,True
+XV|faridkot|aphid|2|1222,XV,en,,faridkot,15,121,121-131,boll development,aphid,2.0,2.0,percent,,,no_etl_window,0,2,1222,1350,passed,no ETL row covers this crop age,False
+XV|faridkot|whitefly|2|1445,XV,en,,faridkot,15,121,121-131,boll development,whitefly,,,,,,unit_ambiguous,0,2,1445,1529,passed,no count and no verdict,True
+XV|faridkot|thrips|2|1445,XV,en,,faridkot,15,121,121-131,boll development,thrips,,,,,,unit_ambiguous,0,2,1445,1529,passed,no count and no verdict,True
+XV|faridkot|jassid|2|1445,XV,en,,faridkot,15,121,121-131,boll development,jassid,,,,,,unit_ambiguous,0,2,1445,1529,passed,no count and no verdict,True
+XV|faridkot|pink_bollworm|2|1642,XV,en,,faridkot,15,121,121-131,boll development,pink_bollworm,,,,,,unit_ambiguous,0,2,1642,1741,passed,no count and no verdict,True
+XV|faridkot|pink_bollworm|2|1741,XV,en,,faridkot,15,121,121-131,boll development,pink_bollworm,,,,,,unit_ambiguous,0,2,1741,1876,passed,no count and no verdict,True
+XV|hisar|whitefly|3|1670,XV,en,,hisar,15,,,boll opening,whitefly,,,,,,unit_ambiguous,0,3,1670,1838,passed,no count and no verdict,True
+XV|hisar|pink_bollworm|3|1838,XV,en,,hisar,15,,,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,3,1838,1944,passed,no count and no verdict,True
+XV|sirsa|jassid|3|2505,XV,en,,sirsa,15,121,121-141,boll development,jassid,1.0,11.0,per_three_leaves,,,no_etl_window,0,3,2505,2701,passed,no ETL row covers this crop age,True
+XV|sirsa|whitefly|3|2505,XV,en,,sirsa,15,121,121-141,boll development,whitefly,,,,,1,direct,0,3,2505,2701,passed,,True
+XV|sirsa|thrips|3|2505,XV,en,,sirsa,15,121,121-141,boll development,thrips,,,,,1,direct,0,3,2505,2701,passed,,True
+XV|sirsa|pink_bollworm|3|2701,XV,en,,sirsa,15,121,121-141,boll development,pink_bollworm,,,,,1,direct,0,3,2701,2789,passed,,True
+XV|banswara|jassid|4|2964,XV,en,,banswara,15,71,71-77,flowering,jassid,,,,,,unit_ambiguous,0,4,2964,3066,passed,no count and no verdict,True
+XV|banswara|whitefly|4|2964,XV,en,,banswara,15,71,71-77,flowering,whitefly,,,,,,unit_ambiguous,0,4,2964,3066,passed,no count and no verdict,True
+XV|banswara|thrips|4|2964,XV,en,,banswara,15,71,71-77,flowering,thrips,,,,,,unit_ambiguous,0,4,2964,3066,passed,no count and no verdict,True
+XV|banswara|aphid|4|2964,XV,en,,banswara,15,71,71-77,flowering,aphid,,,,,,unit_ambiguous,0,4,2964,3066,passed,no count and no verdict,False
+XV|banswara|whitefly|4|2964,XV,en,,banswara,15,71,71-77,flowering,whitefly,,,,9.0,0,direct,0,4,2964,3066,passed,,True
+XV|banswara|jassid|4|3066,XV,en,,banswara,15,71,71-77,flowering,jassid,,,,,1,direct,0,4,3066,3103,passed,,True
+XV|surat|thrips|6|238,XV,en,,surat,15,59,59-64,vegetative,thrips,,,,,1,direct,0,6,238,279,passed,,True
+XV|junagadh|thrips|6|669,XV,en,,junagadh,15,,,flowering,thrips,,,,,1,direct,1,6,669,740,passed,,True
+XV|akola|jassid|7|1575,XV,en,,akola,15,78,78-83,flowering,jassid,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,True
+XV|akola|whitefly|7|1575,XV,en,,akola,15,78,78-83,flowering,whitefly,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,True
+XV|akola|thrips|7|1575,XV,en,,akola,15,78,78-83,flowering,thrips,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,True
+XV|akola|aphid|7|1575,XV,en,,akola,15,78,78-83,flowering,aphid,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,False
+XV|akola|whitefly|7|1575,XV,en,,akola,15,78,78-83,flowering,whitefly,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,True
+XV|akola|thrips|7|1575,XV,en,,akola,15,78,78-83,flowering,thrips,,,,,,unit_ambiguous,1,7,1575,1643,passed,no count and no verdict,True
+XV|akola|spotted_bollworm|7|1643,XV,en,,akola,15,78,78-83,flowering,spotted_bollworm,,,,,,unit_ambiguous,1,7,1643,1756,passed,no count and no verdict,False
+XV|akola|pink_bollworm|7|1643,XV,en,,akola,15,78,78-83,flowering,pink_bollworm,,,,,,unit_ambiguous,1,7,1643,1756,passed,no count and no verdict,True
+XV|rahuri|thrips|7|2017,XV,en,,rahuri,15,71,71-106,flowering,thrips,,,,,0,direct,0,7,2017,2113,passed,,True
+XV|rahuri|aphid|7|2017,XV,en,,rahuri,15,71,71-106,flowering,aphid,,,,,0,direct,0,7,2017,2113,passed,,False
+XV|rahuri|pink_bollworm|7|2113,XV,en,,rahuri,15,71,71-106,flowering,pink_bollworm,,,,,,unit_ambiguous,0,7,2113,2160,passed,no count and no verdict,True
+XV|nanded|jassid|7|2479,XV,en,,nanded,15,67,67-92,,jassid,,,,,0,direct,0,7,2479,2536,passed,,True
+XV|nanded|aphid|7|2479,XV,en,,nanded,15,67,67-92,,aphid,,,,,0,direct,0,7,2479,2536,passed,,False
+XV|adilabad|jassid|9|374,XV,en,adilabad,adilabad,15,74,74-79,flowering,jassid,,,,,1,direct,1,9,374,450,passed,,True
+XV|warangal|jassid|9|559,XV,en,warangal,warangal,15,84,84-95,flowering,jassid,,,,,,unit_ambiguous,0,9,559,709,passed,no count and no verdict,True
+XV|warangal|whitefly|9|559,XV,en,warangal,warangal,15,84,84-95,flowering,whitefly,,,,,,unit_ambiguous,0,9,559,709,passed,no count and no verdict,True
+XV|warangal|thrips|9|559,XV,en,warangal,warangal,15,84,84-95,flowering,thrips,,,,,,unit_ambiguous,0,9,559,709,passed,no count and no verdict,True
+XV|warangal|aphid|9|559,XV,en,warangal,warangal,15,84,84-95,flowering,aphid,,,,,,unit_ambiguous,0,9,559,709,passed,no count and no verdict,False
+XV|warangal|thrips|9|742,XV,en,warangal,warangal,15,84,84-95,flowering,thrips,,,,,1,direct,0,9,742,793,passed,,True
+XV|warangal|aphid|9|742,XV,en,warangal,warangal,15,84,84-95,flowering,aphid,,,,,1,direct,0,9,742,793,passed,,False
+XV|warangal|jassid|9|742,XV,en,warangal,warangal,15,84,84-95,flowering,jassid,,,,,1,direct,0,9,742,793,passed,,True
+XV|dharwad|thrips|10|4114,XV,en,,dharwad,15,,,flowering,thrips,,,,,,unit_ambiguous,0,10,4114,4222,passed,no count and no verdict,True
+XV|raichur|jassid|10|4584,XV,en,,raichur,15,,,squaring to flowering stage,jassid,,,,,,unit_ambiguous,0,10,4584,4674,passed,no count and no verdict,True
+XV|raichur|whitefly|10|4584,XV,en,,raichur,15,,,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,0,10,4584,4674,passed,no count and no verdict,True
+XV|raichur|thrips|10|4584,XV,en,,raichur,15,,,squaring to flowering stage,thrips,,,,,,unit_ambiguous,0,10,4584,4674,passed,no count and no verdict,True
+XV|raichur|aphid|10|4584,XV,en,,raichur,15,,,squaring to flowering stage,aphid,,,,,,unit_ambiguous,0,10,4584,4674,passed,no count and no verdict,False
+XV|raichur|thrips|10|4674,XV,en,,raichur,15,,,squaring to flowering stage,thrips,,,,,1,direct,0,10,4674,4755,passed,,True
+XV|chamarajanagar|aphid|10|4953,XV,en,,chamarajanagar,15,,,boll development,aphid,50.0,60.0,per_three_leaves,,,no_etl_window,0,10,4953,5076,passed,no ETL row covers this crop age,False
+XV|chamarajanagar|pink_bollworm|10|4953,XV,en,,chamarajanagar,15,,,boll development,pink_bollworm,5.0,10.0,percent,,,no_etl_window,0,10,4953,5076,passed,no ETL row covers this crop age,True
+XVI|bathinda|pink_bollworm|2|707,XVI,en,,bathinda,16,120,120-140,boll development,pink_bollworm,,,,,,unit_ambiguous,0,2,707,826,passed,no count and no verdict,True
+XVI|bathinda|pink_bollworm|2|858,XVI,en,,bathinda,16,120,120-140,boll development,pink_bollworm,,,,,,unit_ambiguous,0,2,858,968,passed,no count and no verdict,True
+XVI|faridkot|jassid|2|1147,XVI,en,,faridkot,16,128,128-138,boll opening,jassid,,,,,,unit_ambiguous,0,2,1147,1217,passed,no count and no verdict,True
+XVI|faridkot|whitefly|2|1147,XVI,en,,faridkot,16,128,128-138,boll opening,whitefly,,,,,,unit_ambiguous,0,2,1147,1217,passed,no count and no verdict,True
+XVI|faridkot|thrips|2|1147,XVI,en,,faridkot,16,128,128-138,boll opening,thrips,,,,,,unit_ambiguous,0,2,1147,1217,passed,no count and no verdict,True
+XVI|faridkot|aphid|2|1147,XVI,en,,faridkot,16,128,128-138,boll opening,aphid,,,,,,unit_ambiguous,0,2,1147,1217,passed,no count and no verdict,False
+XVI|faridkot|jassid|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,jassid,,,,,,unit_ambiguous,0,2,1217,1317,passed,no count and no verdict,True
+XVI|faridkot|whitefly|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,whitefly,,,,,,unit_ambiguous,0,2,1217,1317,passed,no count and no verdict,True
+XVI|faridkot|thrips|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,thrips,,,,,,unit_ambiguous,0,2,1217,1317,passed,no count and no verdict,True
+XVI|faridkot|aphid|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,aphid,,,,,,unit_ambiguous,0,2,1217,1317,passed,no count and no verdict,False
+XVI|faridkot|whitefly|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,whitefly,,,,,0,direct,0,2,1217,1317,passed,,True
+XVI|faridkot|thrips|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,thrips,,,,,0,direct,0,2,1217,1317,passed,,True
+XVI|faridkot|jassid|2|1217,XVI,en,,faridkot,16,128,128-138,boll opening,jassid,,,,,0,direct,0,2,1217,1317,passed,,True
+XVI|faridkot|pink_bollworm|2|1317,XVI,en,,faridkot,16,128,128-138,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,2,1317,1416,passed,no count and no verdict,True
+XVI|faridkot|pink_bollworm|2|1416,XVI,en,,faridkot,16,128,128-138,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,2,1416,1550,passed,no count and no verdict,True
+XVI|faridkot|spotted_bollworm|2|1643,XVI,en,,faridkot,16,128,128-138,boll opening,spotted_bollworm,,,,,,unit_ambiguous,0,2,1643,1796,passed,no count and no verdict,False
+XVI|hisar|whitefly|3|1818,XVI,en,,hisar,16,,,boll opening stage,whitefly,,,,,,unit_ambiguous,0,3,1818,1983,passed,no count and no verdict,True
+XVI|hisar|pink_bollworm|3|1983,XVI,en,,hisar,16,,,boll opening stage,pink_bollworm,,,,,,unit_ambiguous,0,3,1983,2090,passed,no count and no verdict,True
+XVI|sirsa|jassid|3|2592,XVI,en,,sirsa,16,128,128-148,boll opening,jassid,1.0,12.0,per_three_leaves,,,no_etl_window,0,3,2592,2787,passed,no ETL row covers this crop age,True
+XVI|sirsa|whitefly|3|2592,XVI,en,,sirsa,16,128,128-148,boll opening,whitefly,10.0,38.0,per_three_leaves,,1,direct,0,3,2592,2787,passed,,True
+XVI|sirsa|thrips|3|2592,XVI,en,,sirsa,16,128,128-148,boll opening,thrips,,,,,1,direct,0,3,2592,2787,passed,,True
+XVI|sirsa|pink_bollworm|3|2787,XVI,en,,sirsa,16,128,128-148,boll opening,pink_bollworm,,,,,1,direct,0,3,2787,2876,passed,,True
+XVI|banswara|jassid|4|4159,XVI,en,,banswara,16,78,78-85,flowering,jassid,,,,,,unit_ambiguous,0,4,4159,4243,passed,no count and no verdict,True
+XVI|banswara|whitefly|4|4159,XVI,en,,banswara,16,78,78-85,flowering,whitefly,,,,,,unit_ambiguous,0,4,4159,4243,passed,no count and no verdict,True
+XVI|banswara|thrips|4|4159,XVI,en,,banswara,16,78,78-85,flowering,thrips,,,,,,unit_ambiguous,0,4,4159,4243,passed,no count and no verdict,True
+XVI|banswara|aphid|4|4159,XVI,en,,banswara,16,78,78-85,flowering,aphid,,,,,,unit_ambiguous,0,4,4159,4243,passed,no count and no verdict,False
+XVI|banswara|whitefly|4|4159,XVI,en,,banswara,16,78,78-85,flowering,whitefly,,,,9.0,0,direct,0,4,4159,4243,passed,,True
+XVI|banswara|jassid|4|4159,XVI,en,,banswara,16,78,78-85,flowering,jassid,,,,,1,direct,0,4,4159,4243,passed,,True
+XVI|banswara|pink_bollworm|4|4243,XVI,en,,banswara,16,78,78-85,flowering,pink_bollworm,,,,,,unit_ambiguous,0,4,4243,4288,passed,no count and no verdict,True
+XVI|surat|thrips|6|1105,XVI,en,,surat,16,66,66-71,flowering stage,thrips,,,,,1,direct,0,6,1105,1171,passed,,True
+XVI|junagadh|thrips|6|1514,XVI,en,,junagadh,16,,,flowering stage,thrips,,,,,1,direct,1,6,1514,1584,passed,,True
+XVI|khandwa|jassid|7|1177,XVI,en,,khandwa,16,70,70-118,flowering,jassid,,,,,,unit_ambiguous,0,7,1177,1257,passed,no count and no verdict,True
+XVI|khandwa|aphid|7|1177,XVI,en,,khandwa,16,70,70-118,flowering,aphid,,,,,,unit_ambiguous,0,7,1177,1257,passed,no count and no verdict,False
+XVI|khandwa|whitefly|7|1177,XVI,en,,khandwa,16,70,70-118,flowering,whitefly,,,,,,unit_ambiguous,0,7,1177,1257,passed,no count and no verdict,True
+XVI|akola|jassid|8|640,XVI,en,,akola,16,85,85-90,flowering,jassid,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,True
+XVI|akola|whitefly|8|640,XVI,en,,akola,16,85,85-90,flowering,whitefly,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,True
+XVI|akola|thrips|8|640,XVI,en,,akola,16,85,85-90,flowering,thrips,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,True
+XVI|akola|aphid|8|640,XVI,en,,akola,16,85,85-90,flowering,aphid,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,False
+XVI|akola|whitefly|8|640,XVI,en,,akola,16,85,85-90,flowering,whitefly,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,True
+XVI|akola|thrips|8|640,XVI,en,,akola,16,85,85-90,flowering,thrips,,,,,,unit_ambiguous,1,8,640,737,passed,no count and no verdict,True
+XVI|rahuri|thrips|8|1111,XVI,en,,rahuri,16,78,78-113,flowering,thrips,,,,,0,direct,0,8,1111,1207,passed,,True
+XVI|rahuri|aphid|8|1111,XVI,en,,rahuri,16,78,78-113,flowering,aphid,,,,,0,direct,0,8,1111,1207,passed,,False
+XVI|rahuri|jassid|8|1111,XVI,en,,rahuri,16,78,78-113,flowering,jassid,,,,,,unit_ambiguous,0,8,1111,1207,passed,no count and no verdict,True
+XVI|rahuri|pink_bollworm|8|1256,XVI,en,,rahuri,16,78,78-113,flowering,pink_bollworm,,,,,,unit_ambiguous,0,8,1256,1303,passed,no count and no verdict,True
+XVI|nanded|jassid|8|1620,XVI,en,,nanded,16,74,74-99,,jassid,,,,,0,direct,0,8,1620,1677,passed,,True
+XVI|nanded|aphid|8|1620,XVI,en,,nanded,16,74,74-99,,aphid,,,,,0,direct,0,8,1620,1677,passed,,False
+XVI|adilabad|jassid|9|4361,XVI,en,adilabad,adilabad,16,81,81-86,flowering,jassid,,,,,1,direct,1,9,4361,4437,passed,,True
+XVI|warangal|thrips|9|4730,XVI,en,warangal,warangal,16,91,91-102,flowering,thrips,,,,,1,direct,0,9,4730,4781,passed,,True
+XVI|warangal|aphid|9|4730,XVI,en,warangal,warangal,16,91,91-102,flowering,aphid,,,,,1,direct,0,9,4730,4781,passed,,False
+XVI|warangal|jassid|9|4730,XVI,en,warangal,warangal,16,91,91-102,flowering,jassid,,,,,1,direct,0,9,4730,4781,passed,,True
+XVI|nandyal|jassid|10|5292,XVI,en,,nandyal,16,73,73-106,flowering,jassid,,,,,,direct,1,10,5292,5372,passed,around ETL: not forced,True
+XVI|nandyal|whitefly|10|5292,XVI,en,,nandyal,16,73,73-106,flowering,whitefly,,,,9.0,,direct,1,10,5292,5372,passed,around ETL: not forced,True
+XVI|nandyal|thrips|10|5292,XVI,en,,nandyal,16,73,73-106,flowering,thrips,,,,,,direct,1,10,5292,5372,passed,around ETL: not forced,True
+XVI|nandyal|aphid|10|5292,XVI,en,,nandyal,16,73,73-106,flowering,aphid,,,,,,direct,1,10,5292,5372,passed,around ETL: not forced,False
+XVI|nandyal|pink_bollworm|10|5372,XVI,en,,nandyal,16,73,73-106,flowering,pink_bollworm,,,,,,unit_ambiguous,1,10,5372,5433,passed,no count and no verdict,True
+XVI|dharwad|thrips|11|3670,XVI,en,,dharwad,16,,,flowering,thrips,,,,,,unit_ambiguous,0,11,3670,3770,passed,no count and no verdict,True
+XVI|raichur|jassid|11|4140,XVI,en,,raichur,16,,,squaring to flowering stage,jassid,,,,,,unit_ambiguous,1,11,4140,4231,passed,no count and no verdict,True
+XVI|raichur|whitefly|11|4140,XVI,en,,raichur,16,,,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,1,11,4140,4231,passed,no count and no verdict,True
+XVI|raichur|thrips|11|4140,XVI,en,,raichur,16,,,squaring to flowering stage,thrips,,,,,,unit_ambiguous,1,11,4140,4231,passed,no count and no verdict,True
+XVI|raichur|aphid|11|4140,XVI,en,,raichur,16,,,squaring to flowering stage,aphid,,,,,,unit_ambiguous,1,11,4140,4231,passed,no count and no verdict,False
+XVI|chamarajanagar|pink_bollworm|11|4626,XVI,en,,chamarajanagar,16,,,boll opening,pink_bollworm,5.0,10.0,percent,,,no_etl_window,0,11,4626,4749,passed,no ETL row covers this crop age,True
+XVII|bathinda|pink_bollworm|2|674,XVII,en,,bathinda,17,127,127-147,boll maturity stage,pink_bollworm,,,,,,unit_ambiguous,0,2,674,793,passed,no count and no verdict,True
+XVII|bathinda|whitefly|2|793,XVII,en,,bathinda,17,127,127-147,boll maturity stage,whitefly,4.0,28.0,per_three_leaves,,,no_etl_window,0,2,793,851,passed,no ETL row covers this crop age,True
+XVII|bathinda|pink_bollworm|2|851,XVII,en,,bathinda,17,127,127-147,boll maturity stage,pink_bollworm,,,,,,unit_ambiguous,0,2,851,957,passed,no count and no verdict,True
+XVII|faridkot|pink_bollworm|2|1127,XVII,en,,faridkot,17,135,135-145,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,2,1127,1185,passed,no count and no verdict,True
+XVII|faridkot|pink_bollworm|2|1185,XVII,en,,faridkot,17,135,135-145,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,2,1185,1323,passed,no count and no verdict,True
+XVII|faridkot|pink_bollworm|2|1185,XVII,en,,faridkot,17,135,135-145,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,2,1185,1323,passed,no count and no verdict,True
+XVII|hisar|whitefly|3|961,XVII,en,,hisar,17,126,126-161,boll opening,whitefly,,,,,,unit_ambiguous,0,3,961,1034,passed,no count and no verdict,True
+XVII|hisar|jassid|3|961,XVII,en,,hisar,17,126,126-161,boll opening,jassid,,,,,,unit_ambiguous,0,3,961,1034,passed,no count and no verdict,True
+XVII|hisar|pink_bollworm|3|1034,XVII,en,,hisar,17,126,126-161,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,3,1034,1148,passed,no count and no verdict,True
+XVII|sirsa|jassid|3|1764,XVII,en,,sirsa,17,135,135-155,boll opening,jassid,1.0,10.0,per_three_leaves,,1,direct,0,3,1764,1960,passed,,True
+XVII|sirsa|thrips|3|1764,XVII,en,,sirsa,17,135,135-155,boll opening,thrips,,,,,1,direct,0,3,1764,1960,passed,,True
+XVII|sirsa|pink_bollworm|3|1960,XVII,en,,sirsa,17,135,135-155,boll opening,pink_bollworm,,,,,1,direct,0,3,1960,2047,passed,,True
+XVII|banswara|whitefly|4|3261,XVII,en,,banswara,17,85,85-92,flowering,whitefly,,,,9.0,0,direct,0,4,3261,3346,passed,,True
+XVII|banswara|jassid|4|3261,XVII,en,,banswara,17,85,85-92,flowering,jassid,,,,,1,direct,0,4,3261,3346,passed,,True
+XVII|banswara|pink_bollworm|4|3346,XVII,en,,banswara,17,85,85-92,flowering,pink_bollworm,,,,,,unit_ambiguous,0,4,3346,3391,passed,no count and no verdict,True
+XVII|surat|thrips|6|708,XVII,en,,surat,17,73,73-78,flowering stage,thrips,,,,,1,direct,0,6,708,764,passed,,True
+XVII|surat|aphid|6|764,XVII,en,,surat,17,73,73-78,flowering stage,aphid,,,,,,unit_ambiguous,0,6,764,817,passed,no count and no verdict,False
+XVII|junagadh|thrips|6|1165,XVII,en,,junagadh,17,,,flowering,thrips,,,,,1,direct,1,6,1165,1232,passed,,True
+XVII|khandwa|jassid|7|669,XVII,en,,khandwa,17,77,77-125,flowering,jassid,,,,,,unit_ambiguous,0,7,669,749,passed,no count and no verdict,True
+XVII|khandwa|aphid|7|669,XVII,en,,khandwa,17,77,77-125,flowering,aphid,,,,,,unit_ambiguous,0,7,669,749,passed,no count and no verdict,False
+XVII|khandwa|whitefly|7|669,XVII,en,,khandwa,17,77,77-125,flowering,whitefly,,,,,,unit_ambiguous,0,7,669,749,passed,no count and no verdict,True
+XVII|adilabad|thrips|9|3559,XVII,en,adilabad,adilabad,17,88,88-93,flowering,thrips,,,,,1,direct,0,9,3559,3635,passed,,True
+XVII|adilabad|jassid|9|3559,XVII,en,adilabad,adilabad,17,88,88-93,flowering,jassid,,,,,1,direct,0,9,3559,3635,passed,,True
+XVII|warangal|thrips|9|3915,XVII,en,warangal,warangal,17,98,98-109,flowering,thrips,,,,,1,direct,0,9,3915,3966,passed,,True
+XVII|warangal|aphid|9|3915,XVII,en,warangal,warangal,17,98,98-109,flowering,aphid,,,,,1,direct,0,9,3915,3966,passed,,False
+XVII|warangal|jassid|9|3915,XVII,en,warangal,warangal,17,98,98-109,flowering,jassid,,,,,1,direct,0,9,3915,3966,passed,,True
+XVII|nandyal|pink_bollworm|10|4859,XVII,en,,nandyal,17,80,80-113,flowering,pink_bollworm,,,,,,unit_ambiguous,1,10,4859,4917,passed,no count and no verdict,True
+XVII|dharwad|aphid|11|3433,XVII,en,,dharwad,17,,,flowering,aphid,,,,,,unit_ambiguous,0,11,3433,3541,passed,no count and no verdict,False
+XVII|dharwad|thrips|11|3433,XVII,en,,dharwad,17,,,flowering,thrips,,,,,,unit_ambiguous,0,11,3433,3541,passed,no count and no verdict,True
+XVII|chamarajanagar|aphid|11|4413,XVII,en,,chamarajanagar,17,,,boll development,aphid,10.0,20.0,per_three_leaves,,,no_etl_window,0,11,4413,4535,passed,no ETL row covers this crop age,False
+XVII|chamarajanagar|pink_bollworm|11|4413,XVII,en,,chamarajanagar,17,,,boll development,pink_bollworm,5.0,10.0,percent,,,no_etl_window,0,11,4413,4535,passed,no ETL row covers this crop age,True
+XVIII|bathinda|pink_bollworm|2|755,XVIII,en,,bathinda,18,134,134-151,boll maturity stage,pink_bollworm,,,,,,unit_ambiguous,0,2,755,838,passed,no count and no verdict,True
+XVIII|faridkot|pink_bollworm|2|1026,XVIII,en,,faridkot,18,142,142-152,boll opening,pink_bollworm,10.0,20.0,percent,,,no_etl_window,0,2,1026,1238,passed,no ETL row covers this crop age,True
+XVIII|hisar|whitefly|3|702,XVIII,en,,hisar,18,133,133-168,boll opening,whitefly,,,,,,unit_ambiguous,0,3,702,758,passed,no count and no verdict,True
+XVIII|hisar|pink_bollworm|3|758,XVIII,en,,hisar,18,133,133-168,boll opening,pink_bollworm,,,,,,unit_ambiguous,0,3,758,862,passed,no count and no verdict,True
+XVIII|sirsa|jassid|3|1406,XVIII,en,,sirsa,18,142,142-162,boll opening stage,jassid,,,,,0,direct,0,3,1406,1480,passed,,True
+XVIII|sirsa|thrips|3|1406,XVIII,en,,sirsa,18,142,142-162,boll opening stage,thrips,,,,,0,direct,0,3,1406,1480,passed,,True
+XVIII|sirsa|pink_bollworm|3|1480,XVIII,en,,sirsa,18,142,142-162,boll opening stage,pink_bollworm,,,,,1,direct,0,3,1480,1569,passed,,True
+XVIII|banswara|jassid|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,jassid,,,,,,unit_ambiguous,0,4,1011,1096,passed,no count and no verdict,True
+XVIII|banswara|whitefly|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,whitefly,,,,,,unit_ambiguous,0,4,1011,1096,passed,no count and no verdict,True
+XVIII|banswara|thrips|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,thrips,,,,,,unit_ambiguous,0,4,1011,1096,passed,no count and no verdict,True
+XVIII|banswara|aphid|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,aphid,,,,,,unit_ambiguous,0,4,1011,1096,passed,no count and no verdict,False
+XVIII|banswara|whitefly|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,whitefly,,,,9.0,0,direct,0,4,1011,1096,passed,,True
+XVIII|banswara|jassid|4|1011,XVIII,en,,banswara,18,92,92-99,flowering,jassid,,,,,1,direct,0,4,1011,1096,passed,,True
+XVIII|banswara|pink_bollworm|4|1096,XVIII,en,,banswara,18,92,92-99,flowering,pink_bollworm,,,,,,unit_ambiguous,0,4,1096,1141,passed,no count and no verdict,True
+XVIII|khandwa|jassid|6|3929,XVIII,en,,khandwa,18,84,84-132,flowering,jassid,,,,,,unit_ambiguous,0,6,3929,4009,passed,no count and no verdict,True
+XVIII|khandwa|aphid|6|3929,XVIII,en,,khandwa,18,84,84-132,flowering,aphid,,,,,,unit_ambiguous,0,6,3929,4009,passed,no count and no verdict,False
+XVIII|khandwa|whitefly|6|3929,XVIII,en,,khandwa,18,84,84-132,flowering,whitefly,,,,,,unit_ambiguous,0,6,3929,4009,passed,no count and no verdict,True
+XVIII|akola|jassid|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,jassid,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,True
+XVIII|akola|whitefly|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,whitefly,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,True
+XVIII|akola|thrips|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,thrips,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,True
+XVIII|akola|aphid|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,aphid,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,False
+XVIII|akola|whitefly|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,whitefly,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,True
+XVIII|akola|thrips|7|1389,XVIII,en,,akola,18,99,99-104,boll development stage,thrips,,,,,,unit_ambiguous,1,7,1389,1488,passed,no count and no verdict,True
+XVIII|akola|spotted_bollworm|7|1488,XVIII,en,,akola,18,99,99-104,boll development stage,spotted_bollworm,,,,,,unit_ambiguous,1,7,1488,1600,passed,no count and no verdict,False
+XVIII|akola|pink_bollworm|7|1488,XVIII,en,,akola,18,99,99-104,boll development stage,pink_bollworm,,,,,,unit_ambiguous,1,7,1488,1600,passed,no count and no verdict,True
+XVIII|rahuri|thrips|7|1848,XVIII,en,,rahuri,18,92,92-127,boll development,thrips,,,,,0,direct,0,7,1848,1944,passed,,True
+XVIII|rahuri|aphid|7|1848,XVIII,en,,rahuri,18,92,92-127,boll development,aphid,,,,,0,direct,0,7,1848,1944,passed,,False
+XVIII|rahuri|jassid|7|1848,XVIII,en,,rahuri,18,92,92-127,boll development,jassid,,,,,,unit_ambiguous,0,7,1848,1944,passed,no count and no verdict,True
+XVIII|rahuri|pink_bollworm|7|1994,XVIII,en,,rahuri,18,92,92-127,boll development,pink_bollworm,,,,,,unit_ambiguous,0,7,1994,2041,passed,no count and no verdict,True
+XVIII|nanded|jassid|7|2372,XVIII,en,,nanded,18,88,88-113,,jassid,,,,,0,direct,0,7,2372,2429,passed,,True
+XVIII|nanded|aphid|7|2372,XVIII,en,,nanded,18,88,88-113,,aphid,,,,,0,direct,0,7,2372,2429,passed,,False
+XVIII|adilabad|thrips|8|4196,XVIII,en,adilabad,adilabad,18,99,99-100,boll development stage,thrips,,,,,1,direct,0,8,4196,4272,passed,,True
+XVIII|adilabad|jassid|8|4196,XVIII,en,adilabad,adilabad,18,99,99-100,boll development stage,jassid,,,,,1,direct,0,8,4196,4272,passed,,True
+XVIII|adilabad|pink_bollworm|8|4309,XVIII,en,adilabad,adilabad,18,99,99-100,boll development stage,pink_bollworm,,,,10.0,,direct,0,8,4309,4374,passed,around ETL: not forced,True
+XVIII|warangal|thrips|8|4622,XVIII,en,warangal,warangal,18,105,105-116,flowering,thrips,,,,,1,direct,0,8,4622,4673,passed,,True
+XVIII|warangal|aphid|8|4622,XVIII,en,warangal,warangal,18,105,105-116,flowering,aphid,,,,,1,direct,0,8,4622,4673,passed,,False
+XVIII|warangal|jassid|8|4622,XVIII,en,warangal,warangal,18,105,105-116,flowering,jassid,,,,,1,direct,0,8,4622,4673,passed,,True
+XVIII|nandyal|jassid|9|4130,XVIII,en,,nandyal,18,87,87-120,boll development,jassid,,,,,,unit_ambiguous,1,9,4130,4210,passed,no count and no verdict,True
+XVIII|nandyal|whitefly|9|4130,XVIII,en,,nandyal,18,87,87-120,boll development,whitefly,,,,,,unit_ambiguous,1,9,4130,4210,passed,no count and no verdict,True
+XVIII|nandyal|thrips|9|4130,XVIII,en,,nandyal,18,87,87-120,boll development,thrips,,,,,,unit_ambiguous,1,9,4130,4210,passed,no count and no verdict,True
+XVIII|nandyal|aphid|9|4130,XVIII,en,,nandyal,18,87,87-120,boll development,aphid,,,,,,unit_ambiguous,1,9,4130,4210,passed,no count and no verdict,False
+XVIII|nandyal|pink_bollworm|9|4210,XVIII,en,,nandyal,18,87,87-120,boll development,pink_bollworm,,,,,,unit_ambiguous,1,9,4210,4269,passed,no count and no verdict,True
+XVIII|dharwad|thrips|10|1335,XVIII,en,,dharwad,18,,,flowering,thrips,,,,,,unit_ambiguous,0,10,1335,1443,passed,no count and no verdict,True
+XVIII|raichur|jassid|10|1746,XVIII,en,,raichur,18,,,squaring to flowering stage,jassid,,,,,,unit_ambiguous,0,10,1746,1835,passed,no count and no verdict,True
+XVIII|raichur|whitefly|10|1746,XVIII,en,,raichur,18,,,squaring to flowering stage,whitefly,,,,,,unit_ambiguous,0,10,1746,1835,passed,no count and no verdict,True
+XVIII|raichur|thrips|10|1746,XVIII,en,,raichur,18,,,squaring to flowering stage,thrips,,,,,,unit_ambiguous,0,10,1746,1835,passed,no count and no verdict,True
+XVIII|raichur|aphid|10|1746,XVIII,en,,raichur,18,,,squaring to flowering stage,aphid,,,,,,unit_ambiguous,0,10,1746,1835,passed,no count and no verdict,False
+XVIII|chamarajanagar|aphid|10|2300,XVIII,en,,chamarajanagar,18,,,boll development,aphid,10.0,15.0,per_three_leaves,,,no_etl_window,0,10,2300,2422,passed,no ETL row covers this crop age,False
+XVIII|chamarajanagar|pink_bollworm|10|2300,XVIII,en,,chamarajanagar,18,,,boll development,pink_bollworm,5.0,10.0,percent,,,no_etl_window,0,10,2300,2422,passed,no ETL row covers this crop age,True
+XXI|sirsa|pink_bollworm|3|734,XXI,en,,sirsa,21,,,harvesting stage,pink_bollworm,,,,,,unit_ambiguous,0,3,734,952,passed,no count and no verdict,True
+XXI|sirsa|pink_bollworm|3|952,XXI,en,,sirsa,21,,,harvesting stage,pink_bollworm,,,,,,unit_ambiguous,0,3,952,1153,passed,no count and no verdict,True
+XXI|banswara|whitefly|3|2894,XXI,en,,banswara,21,113,113-120,boll development stage,whitefly,,,,,0,direct,0,3,2894,2978,passed,,True
+XXI|banswara|jassid|3|2894,XXI,en,,banswara,21,113,113-120,boll development stage,jassid,,,,,1,direct,0,3,2894,2978,passed,,True
+XXI|banswara|pink_bollworm|3|2978,XXI,en,,banswara,21,113,113-120,boll development stage,pink_bollworm,,,,,,unit_ambiguous,0,3,2978,2998,passed,no count and no verdict,True
+XXI|khandwa|jassid|5|4117,XXI,en,,khandwa,21,105,105-153,flowering,jassid,,,,,,unit_ambiguous,0,5,4117,4197,passed,no count and no verdict,True
+XXI|khandwa|aphid|5|4117,XXI,en,,khandwa,21,105,105-153,flowering,aphid,,,,,,unit_ambiguous,0,5,4117,4197,passed,no count and no verdict,False
+XXI|khandwa|whitefly|5|4117,XXI,en,,khandwa,21,105,105-153,flowering,whitefly,,,,,,unit_ambiguous,0,5,4117,4197,passed,no count and no verdict,True
+XXI|rahuri|thrips|6|1625,XXI,en,,rahuri,21,113,113-148,boll development,thrips,,,,,0,direct,0,6,1625,1721,passed,,True
+XXI|rahuri|jassid|6|1625,XXI,en,,rahuri,21,113,113-148,boll development,jassid,,,,,,unit_ambiguous,0,6,1625,1721,passed,no count and no verdict,True
+XXI|rahuri|aphid|6|1625,XXI,en,,rahuri,21,113,113-148,boll development,aphid,,,,,,unit_ambiguous,0,6,1625,1721,passed,no count and no verdict,False
+XXI|rahuri|pink_bollworm|6|1770,XXI,en,,rahuri,21,113,113-148,boll development,pink_bollworm,,,,,,unit_ambiguous,0,6,1770,1811,passed,no count and no verdict,True
+XXI|nanded|whitefly|6|2173,XXI,en,,nanded,21,109,109-134,boll formation stage,whitefly,,,,9.0,0,direct,0,6,2173,2212,passed,,True
+XXI|guntur|whitefly|8|3784,XXI,en,,guntur,21,,,flowering,whitefly,,,,,0,direct,0,8,3784,3853,passed,,True
+XXI|guntur|pink_bollworm|8|3784,XXI,en,,guntur,21,,,flowering,pink_bollworm,,,,,0,direct,0,8,3784,3853,passed,,True
+XXI|dharwad|thrips|9|617,XXI,en,,dharwad,21,,,boll development,thrips,,,,,,unit_ambiguous,0,9,617,757,passed,no count and no verdict,True
+XXI|dharwad|aphid|9|617,XXI,en,,dharwad,21,,,boll development,aphid,,,,,,unit_ambiguous,0,9,617,757,passed,no count and no verdict,False
+XXI|dharwad|pink_bollworm|9|757,XXI,en,,dharwad,21,,,boll development,pink_bollworm,,,,,0,direct,0,9,757,787,passed,,True
+XXI|raichur|jassid|9|993,XXI,en,,raichur,21,,,boll development,jassid,,,,,,unit_ambiguous,0,9,993,1082,passed,no count and no verdict,True
+XXI|raichur|whitefly|9|993,XXI,en,,raichur,21,,,boll development,whitefly,,,,,,unit_ambiguous,0,9,993,1082,passed,no count and no verdict,True
+XXI|raichur|thrips|9|993,XXI,en,,raichur,21,,,boll development,thrips,,,,,,unit_ambiguous,0,9,993,1082,passed,no count and no verdict,True
+XXI|raichur|aphid|9|993,XXI,en,,raichur,21,,,boll development,aphid,,,,,,unit_ambiguous,0,9,993,1082,passed,no count and no verdict,False
