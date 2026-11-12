@@ -48,6 +48,15 @@ NAME_CROSSWALK = {
     "kamareddy": "kamareddy",
     "bhupalpally": "jaya shankar bhupalpally",
     "jagtal": "jagtial",
+    # the advisory's own spelling of the six tiered districts: the rainfall table and the
+    # crop-condition prose name the districts as the advisory writes them, which is not
+    # always the ADM2's spelling
+    "adilabad": "adilabad",
+    "warangal": "warangal",
+    "khammam": "khammam",
+    "karimnagar": "karimnagar",
+    "mahabubnagar": "mahabubnagar",
+    "wardha": "wardha",
 }
 
 

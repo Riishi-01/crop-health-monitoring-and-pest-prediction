@@ -233,6 +233,16 @@ def cmd_worldcover(args):
     return report
 
 
+def cmd_labels(args):
+    """Parse the advisory corpus: the rainfall tables and the pest labels."""
+    from .labels import build_rainfall_panel
+
+    ensure_dirs()
+    result = build_rainfall_panel()
+    print(json.dumps(result, indent=2))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -298,6 +308,9 @@ def main(argv=None):
                    help="run even if the projected peak exceeds the available RAM")
     q.add_argument("--district", default="warangal")
     q.set_defaults(func=cmd_spatial)
+
+    q = sub.add_parser("labels", help="parse the advisory corpus")
+    q.set_defaults(func=cmd_labels)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")
