@@ -243,6 +243,22 @@ empty** rather than contaminated.
 | the byte ledger | 10.68 GiB of the **12 GiB** cap; the cap was never raised |
 | the composite verification (an independent direct read) | **median abs-diff = 0.00000000** over 35 866 045 pixels |
 | the delineation | 55 193 components, **80 707 ha**, every polygon inside the district polygon, no duplicates |
+| the delineation stage | 604 s, a **peak resident set of 2.78 GiB** (measured with `/usr/bin/time -l`) |
+
+**The area reconciliation**, against two official anchors of different vintages — the
+IPASS district profile (2016-17) and the Directorate of Economics and Statistics'
+"Area Under Crops in Each District" report (2024-25, fetched by
+`tools/fetch_des_area.py`):
+
+| against | the official figure | the difference |
+|---|---|---|
+| the DES 2024-25 cotton area (80 423 ha) | 80 707 ha | **+0.4 %** |
+| the IPASS 2016-17 cotton area (74 115 ha) | 80 707 ha | +8.9 % |
+| the official total cropped area (232 811 ha) | 80 707 ha | −65.3 % |
+
+The layer is a **cotton candidate** layer, so the first two comparisons are the
+meaningful ones; the third is the size of the other crops, and it is the gap the
+classification has to fill.
 
 **The independent check** — ESA WorldCover 2021, masked to the AOI polygon, with every
 denominator published:
@@ -260,11 +276,11 @@ layer is a *cotton* candidate layer and WorldCover's class 40 is *all* cropland.
 truth in the project), with k = 4 by the silhouette and the cluster-to-crop assignment
 made by published spectral and phenological rules — never by matching the official areas:
 
-| class | mapped | the official 2016-17 figure | the difference |
+| class | mapped | the official 2024-25 figure | the difference |
 |---|---|---|---|
-| cotton | 23 592 ha | 74 115 ha | −68.2 % |
-| paddy | 96 587 ha | 56 665 ha | +70.5 % |
-| maize | 53 764 ha | 39 031 ha | +37.7 % |
+| cotton | 23 592 ha | 80 423 ha | −70.7 % |
+| paddy | 96 587 ha | 209 618 ha | −53.8 % |
+| maize | 53 764 ha | 71 000 ha | −24.3 % |
 | other | 56 442 ha | — | — |
 
 **The split does not reproduce the official areas, and that is published rather than

@@ -139,7 +139,7 @@ window.DATA = {
    "ndmi",
    "sos_before_record"
   ],
-  "generated_utc": "2026-11-11T20:54:53Z",
+  "generated_utc": "2026-11-12T00:14:08Z",
   "k": 4,
   "method": "unsupervised clustering of the per-pixel phenological and spectral features; the cluster-to-crop assignment is made by published spectral and phenological rules, never by matching the official areas",
   "note": "the classification is unsupervised: there is no crop-level ground truth in the project, so the official crop areas are a post-hoc check and the headline metric is the WorldCover agreement of the cropland domain",
@@ -164,6 +164,30 @@ window.DATA = {
      "mapped_ha": 96587.1,
      "official_ha": 56665.0
     }
+   },
+   "des": {
+    "crops": {
+     "cotton": {
+      "difference_ha": -56830.8,
+      "difference_pct": -70.7,
+      "mapped_ha": 23592.2,
+      "official_ha": 80423.0
+     },
+     "maize": {
+      "difference_ha": -17235.6,
+      "difference_pct": -24.3,
+      "mapped_ha": 53764.4,
+      "official_ha": 71000.0
+     },
+     "paddy": {
+      "difference_ha": -113030.9,
+      "difference_pct": -53.9,
+      "mapped_ha": 96587.1,
+      "official_ha": 209618.0
+     }
+    },
+    "source": "https://data.desagri.gov.in/weblus/lus-area-under-crops-report-web",
+    "year": "2024-2025"
    },
    "source": "Telangana government district profile, IPASS (ipass.telangana.gov.in)",
    "year": "2016-17 (the district profile's own vintage)"
@@ -283736,7 +283760,7 @@ window.DATA = {
   }
  ],
  "field_ranking": [],
- "generated_utc": "2026-11-12T00:12:58Z",
+ "generated_utc": "2026-11-12T00:18:09Z",
  "radiometry": {
   "district": "warangal",
   "generated_utc": "2026-11-11T23:46:06Z",
@@ -283835,7 +283859,7 @@ window.DATA = {
  "uav_plan": [],
  "validation": {
   "district": "warangal",
-  "generated_utc": "2026-11-11T21:15:17Z",
+  "generated_utc": "2026-11-12T00:13:00Z",
   "not_executed": [],
   "note": "every metric here comes from an executed run; a section whose artefact is missing says so instead of being omitted",
   "sections": [
@@ -283843,7 +283867,7 @@ window.DATA = {
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/radiometry_assertion.json",
     "district": "warangal",
     "executed": true,
-    "generated_utc": "2026-11-11T18:11:09Z",
+    "generated_utc": "2026-11-11T23:46:06Z",
     "section": "radiometry",
     "status": "measured",
     "strong_median_ndvi": 0.7382,
@@ -283950,6 +283974,12 @@ window.DATA = {
     "area_in_fields_ha": 45820.1,
     "area_reconciliation": {
      "data_limited": "false",
+     "des_cotton_ha": 80423.0,
+     "des_maize_ha": 71000.0,
+     "des_net_area_sown_ha": 230942.0,
+     "des_note": "the DES 'Area Under Crops in Each District' report for 2024-2025; the AOI is the undivided Warangal district, so the rural and the urban rows are summed",
+     "des_paddy_ha": 209618.0,
+     "des_year": "2024-2025",
      "district": "warangal",
      "mapped_ha": 80707.3,
      "note": "the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have",
@@ -283957,6 +283987,8 @@ window.DATA = {
      "official_geographical_ha": 340414.0,
      "official_total_cropped_ha": 232811.0,
      "pct_diff_vs_cotton": 8.9,
+     "pct_diff_vs_des_cotton": 0.4,
+     "pct_diff_vs_des_net_sown": -65.1,
      "pct_diff_vs_total_cropped": -65.3
     },
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/delineation_report.json",
@@ -283989,7 +284021,7 @@ window.DATA = {
     "executed": true,
     "fields": 55193,
     "fields_within_the_max_field_size": 54694,
-    "generated_utc": "2026-11-11T18:16:23Z",
+    "generated_utc": "2026-11-11T23:56:08Z",
     "gsl_passing": 38796959,
     "low_confidence_windows": [
      10,
@@ -284011,10 +284043,10 @@ window.DATA = {
       17,
       18
      ],
-     "sos_before_record_ha": 209035.1,
+     "sos_before_record_ha": 111011.8,
      "sos_hidden_by_hole_ha": 0.0,
-     "sos_missing_ha": 259265.4,
-     "sos_observed_ha": 62256.6,
+     "sos_missing_ha": 140783.5,
+     "sos_observed_ha": 31825.4,
      "windows": [
       0,
       1,
@@ -284087,8 +284119,46 @@ window.DATA = {
        "not_mapped_not_cropland": 30677732
       }
      },
+     "cropland_domain": {
+      "area_adjusted": {
+       "area_difference_ha": -24670.0,
+       "area_difference_pct": -11.5,
+       "confidence": 0.95,
+       "confidence_interval_ha": [
+        189825.2,
+        189879.1
+       ],
+       "mapped_area_ha": 189852.1,
+       "ok": true,
+       "reference_area_ha": 214522.1,
+       "sampling_design": "stratified by the reference class; the variance is that of Olofsson et al. (2014), eq. 8, with the finite-population correction",
+       "standard_error_ha": 13.8,
+       "strata": {
+        "mapped_and_cropland": 18985213,
+        "mapped_not_cropland": 4218774,
+        "not_mapped_cropland": 2467002,
+        "not_mapped_not_cropland": 31085459
+       }
+      },
+      "f1": 0.8503,
+      "generated_utc": "2026-11-11T23:56:08Z",
+      "inside_the_aoi": {
+       "both_ha": 189852.1,
+       "our_cropland_ha": 232039.9,
+       "our_only_ha": 42187.7,
+       "worldcover_cropland_ha": 214522.1,
+       "worldcover_only_ha": 24670.0
+      },
+      "note": "WorldCover is a 2021 map: it validates the cropland **extent**, not the 2026 season. The comparison is inside the AOI polygon, never inside the bounding box.",
+      "precision": 0.8182,
+      "precision_denominator": 23203987,
+      "precision_denominator_ha": 232039.9,
+      "recall": 0.885,
+      "recall_denominator": 21452215,
+      "recall_denominator_ha": 214522.1
+     },
      "f1": 0.4046,
-     "generated_utc": "2026-11-11T18:16:23Z",
+     "generated_utc": "2026-11-11T23:56:08Z",
      "inside_the_aoi": {
       "both_ha": 66128.1,
       "our_cropland_ha": 112393.2,
@@ -284149,7 +284219,7 @@ window.DATA = {
       }
      },
      "f1": 0.8503,
-     "generated_utc": "2026-11-11T20:19:36Z",
+     "generated_utc": "2026-11-11T23:56:08Z",
      "inside_the_aoi": {
       "both_ha": 189852.1,
       "our_cropland_ha": 232039.9,
@@ -284167,7 +284237,7 @@ window.DATA = {
     },
     "executed": true,
     "f1": 0.4046,
-    "generated_utc": "2026-11-11T20:19:36Z",
+    "generated_utc": "2026-11-11T23:56:08Z",
     "inside_the_aoi": {
      "both_ha": 66128.1,
      "our_cropland_ha": 112393.2,
@@ -284323,8 +284393,8 @@ window.DATA = {
     "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/area_validation.csv",
     "executed": true,
     "rows": [
-     "district,mapped_ha,official_cotton_ha,official_total_cropped_ha,official_geographical_ha,pct_diff_vs_cotton,pct_diff_vs_total_cropped,data_limited,note",
-     "warangal,80707.3,74115.0,232811.0,340414.0,8.9,-65.3,false,the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have"
+     "district,mapped_ha,official_cotton_ha,official_total_cropped_ha,official_geographical_ha,pct_diff_vs_cotton,pct_diff_vs_total_cropped,des_year,des_cotton_ha,des_paddy_ha,des_maize_ha,des_net_area_sown_ha,pct_diff_vs_des_cotton,pct_diff_vs_des_net_sown,data_limited,note,des_note",
+     "warangal,80707.3,74115.0,232811.0,340414.0,8.9,-65.3,2024-2025,80423.0,209618.0,71000.0,230942.0,0.4,-65.1,false,the mapped layer is a rabi-cropland candidate layer: it is compared with the official total cropped area; separating cotton from rice needs a crop discriminator (red-edge phenology or SAR) that the v1 layer does not have,\"the DES 'Area Under Crops in Each District' report for 2024-2025; the AOI is the undivided Warangal district, so the rural and the urban rows are summed\""
     ],
     "section": "area_reconciliation",
     "status": "measured"
@@ -284426,14 +284496,14 @@ window.DATA = {
    },
    {
     "artefact": "the memory guard",
-    "available_gib": 4.24,
+    "available_gib": 5.6,
     "executed": true,
     "fits": true,
     "note": "the delineation stage never holds the whole stack: the NDVI cube is memory-mapped on disk and the windows are processed in row bands",
     "projected_peak_gib": {
      "composite": 3.4,
      "publish": 0.6,
-     "spatial": 2.0
+     "spatial": 2.4
     },
     "section": "memory",
     "status": "measured"

@@ -401,7 +401,7 @@ def _official_check(areas: dict) -> dict:
     clusters were named by the spectral and phenological rules, and this comparison is
     published whatever it says.
     """
-    from .sources.area import load_anchors
+    from .sources.area import des_anchor, load_anchors
 
     anchors = load_anchors() or {}
     profiles = anchors.get("profiles", {}) or {}
@@ -427,6 +427,28 @@ def _official_check(areas: dict) -> dict:
                 "difference_ha": round(mapped - official_ha, 1),
                 "difference_pct": round(100.0 * (mapped - official_ha) / official_ha, 1),
             }
+
+    # the **second, more recent** anchor: the DES's annual report. The district profile
+    # is 2016-17 vintage; this is 2024-25, and it is the more relevant comparison for a
+    # 2026 layer.
+    des = des_anchor(2024) or {}
+    des_crops = des.get("crops", {}) or {}
+    if des_crops:
+        out["des"] = {
+            "year": des.get("year"),
+            "source": des.get("source"),
+            "crops": {},
+        }
+        for name in ("cotton", "paddy", "maize"):
+            official_ha = des_crops.get(name.capitalize())
+            mapped = areas.get(name, {}).get("area_ha")
+            if official_ha and mapped is not None:
+                out["des"]["crops"][name] = {
+                    "mapped_ha": mapped,
+                    "official_ha": official_ha,
+                    "difference_ha": round(mapped - official_ha, 1),
+                    "difference_pct": round(100.0 * (mapped - official_ha) / official_ha, 1),
+                }
     return out
 
 

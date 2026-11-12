@@ -88,7 +88,7 @@
     "ndmi",
     "sos_before_record"
   ],
-  "generated_utc": "2026-11-11T20:54:53Z",
+  "generated_utc": "2026-11-12T00:14:08Z",
   "k": 4,
   "method": "unsupervised clustering of the per-pixel phenological and spectral features; the cluster-to-crop assignment is made by published spectral and phenological rules, never by matching the official areas",
   "note": "the classification is unsupervised: there is no crop-level ground truth in the project, so the official crop areas are a post-hoc check and the headline metric is the WorldCover agreement of the cropland domain",
@@ -113,6 +113,30 @@
         "mapped_ha": 96587.1,
         "official_ha": 56665.0
       }
+    },
+    "des": {
+      "crops": {
+        "cotton": {
+          "difference_ha": -56830.8,
+          "difference_pct": -70.7,
+          "mapped_ha": 23592.2,
+          "official_ha": 80423.0
+        },
+        "maize": {
+          "difference_ha": -17235.6,
+          "difference_pct": -24.3,
+          "mapped_ha": 53764.4,
+          "official_ha": 71000.0
+        },
+        "paddy": {
+          "difference_ha": -113030.9,
+          "difference_pct": -53.9,
+          "mapped_ha": 96587.1,
+          "official_ha": 209618.0
+        }
+      },
+      "source": "https://data.desagri.gov.in/weblus/lus-area-under-crops-report-web",
+      "year": "2024-2025"
     },
     "source": "Telangana government district profile, IPASS (ipass.telangana.gov.in)",
     "year": "2016-17 (the district profile's own vintage)"
