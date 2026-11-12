@@ -94,7 +94,9 @@ def report(budget: Budget | None = None) -> str:
         t = state.get("tasks", {}).get(tid, {})
         status = t.get("status", "todo")
         mark_ = {"done": "[x]", "in_progress": "[~]", "blocked": "[!]", "failed": "[X]"}.get(status, "[ ]")
-        exists = " " if status == "done" else ("*" if Path(artefact).exists() else " ")
+        exists = " "
+        if status != "done" and artefact:
+            exists = "*" if Path(artefact).exists() else " "
         lines.append(f"  {mark_} {tid:6s} {desc}")
         if t.get("note"):
             lines.append(f"           -> {t['note']}")
