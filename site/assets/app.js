@@ -84,7 +84,7 @@
       params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
     });
     var view = path || "fields";
-    if (["fields", "validation", "provenance", "limits"].indexOf(view) < 0) view = "fields";
+    if (["fields", "priority", "validation", "provenance", "limits"].indexOf(view) < 0) view = "fields";
     state.view = view;
     if (params.district) state.district = params.district;
     if (params.layer) state.layer = params.layer;
@@ -290,6 +290,8 @@
       if (App.map) App.map.render();
       if (App.table) App.table.render();
       if (App.detail) App.detail.render();
+    } else if (state.view === "priority") {
+      if (App.priority) App.priority.render();
     } else if (App.notes) {
       App.notes.render(state.view);
     }
@@ -362,9 +364,11 @@
     if (!el) return;
     var meta = DATA.meta || {};
     var built = (DATA.generated_utc || "").replace("T", " ").replace("Z", " UTC");
+    var notBuilt = (meta.not_built || []).length;
     el.innerHTML = "Built <b>" + (built || "—") + "</b> · the 2026 season · " +
       "Warangal district, Telangana · " +
-      ((meta.not_built || []).length ? "the pest model is not built — see Limits" : "");
+      (notBuilt ? "partly built: " + notBuilt + " parts are not — see Limits" :
+        "everything on this page comes from an executed run");
   }
 
   /* ------------------------------------------------------------------ the skeleton */

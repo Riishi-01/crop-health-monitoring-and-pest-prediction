@@ -111,9 +111,12 @@ def parse_paragraph(text: str, offset: int, page: int) -> dict:
     das_min = das_max = None
     for pattern in _DAS_PATTERNS:
         m = pattern.search(text)
-        if m:
-            das_min, das_max = int(m.group(1)), int(m.group(2))
-            break
+        if not m:
+            continue
+        groups = m.groups()
+        das_min = int(groups[0])
+        das_max = int(groups[1]) if len(groups) > 1 else das_min
+        break
 
     stage = None
     low = text.lower()

@@ -57,6 +57,57 @@ NAME_CROSSWALK = {
     "karimnagar": "karimnagar",
     "mahabubnagar": "mahabubnagar",
     "wardha": "wardha",
+    # the advisory writes the districts by their current names; Nandyal was Mandya until
+    # the 2023 reorganisation, and the boundary file still says Mandya
+    "nandyal": "mandya",
+    "mandya": "mandya",
+    # --- the districts the advisory reports that are **not** Kapas Kanti targets.
+    # The mission's list (PIB PRID 2200815) is the vocabulary for the *tiered*
+    # districts; the advisory also reports its neighbours, and those names have to
+    # resolve too - otherwise their rainfall never joins their labels.
+    "faridkot": "faridkot",
+    "rahuri": "rahuri",
+    "khandwa": "khandwa",
+    # the boundary file still carries Khandwa's old name
+    "khandwa (east nimar)": "khandwa",
+    "surat": "surat",
+    # the advisory's spellings of the districts the boundary file spells differently
+    "bhatinda": "bathinda",
+    "mysore": "mysuru",
+    "trichy": "tiruchirappalli",
+    "virudhunagar": "virudhunagar",
+    "sri ganganagar": "ganganagar",
+    "sriganganagar": "ganganagar",
+    "ganganagar": "ganganagar",
+    "hanumangarh": "hanumangarh",
+    "banas": "banas_kantha",
+    "sabarkantha": "sabar_kantha",
+    "surendranagar": "surendranagar",
+    "baroda": "vadodara",
+    "mehesana": "mahesana",
+    "ahmedabad": "ahmedabad",
+    "ahmednagar": "ahmednagar",
+    "chhatrapati sambhajinagar": "chhatrapati_sambhajinagar",
+    "bhupalpally": "jaya_shankar_bhupalpally",
+    "jaya shankar bhupalpally": "jaya_shankar_bhupalpally",
+    # --- the districts the advisory reports that the mission does not target and the
+    # boundary file spells differently. The Kapas list is the vocabulary for the
+    # *tiered* districts; these are the neighbours the advisory also reports, and
+    # their names have to resolve or their rainfall never joins their labels.
+    "firozpur": "firozpur",
+    "sangrur": "sangrur",
+    "ludhiana": "ludhiana",
+    "jodhpur": "jodhpur",
+    "bhavnagar": "bhavnagar",
+    "balangir": "balangir",
+    "koraput": "koraput",
+    "kalahandi": "kalahandi",
+    "jind": "jind",
+    "muktsar": "muktsar",
+    "mansa": "mansa",
+    "fazilka": "fazilka",
+    "banas kantha": "banas_kantha",
+    "mehsana": "mahesana",
 }
 
 

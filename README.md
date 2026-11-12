@@ -236,12 +236,16 @@ no build step, no network request at view time; open the file and it works.
 | the map | an **SVG** of the district and 6 000 field polygons, ramped by peak NDVI, area, growing season, start of season or crop class, with a scale bar, a legend, the keyboard path and an **opt-in** online basemap |
 | the selectors | district · map layer · composite window — all in the URL hash, so every view is a shareable link |
 | the table | the fields, sortable by any column, filterable by id and by facet, exportable as CSV; the table and the map are two views of one selection |
+| the priority | the model's own cross-validated performance with **the scheme printed inline**, the label corpus and what was held back from it, the fused visit list with the reason for each rank, and the flight plan against the blanket survey of the district |
 | the notes | the validation, the provenance and the limits — every number with the artefact it came from |
 
-The **pest** routes of the design of record are absent rather than faked: the advisory
-parser, the label audit, the feature table, the per-pest model, the fusion and the UAV
-plan are not built, and the dashboard says so. The three faces are **vendored** (220 KB,
-SIL OFL), so the page makes no request to a font host either.
+The **pest** routes of the design of record are now built: the advisory parser, the
+label audit, the feature table, the per-pest model, the fusion and the UAV plan. What is
+still absent is stated rather than faked — the satellite layer exists for **Warangal
+only**, so the ranking and the flight plan cover Warangal, and the four tiered
+districts the English advisory does not write about have no prose and therefore no
+labels. The three faces are **vendored** (220 KB, SIL OFL), so the page makes no
+request to a font host either.
 
 The full description — the routes, the payload, the contracts CI enforces — is in
 [`docs/dashboard.md`](docs/dashboard.md).
@@ -309,6 +313,55 @@ made by published spectral and phenological rules — never by matching the offi
 tuned away.** The clusters are separated at a silhouette of 0.24 — weak — and the
 official figures are 2016-17 vintage. The honest reading is that the cropland *extent*
 is validated independently, the *crop split* is not.
+
+### The pest model, the ranking and the flight plan (executed 2026-11-12)
+
+**The label corpus** is the advisory's own above-ETL statements — weak supervision, not
+crop-level ground truth, and the artefact says so. 816 label rows were read from 22
+advisories across 19 locations; **267** are usable for training and **549** were held
+back, each with its reason (475 "no count and no verdict", 45 "no ETL row covers this
+crop age", 21 "around ETL: not forced", 8 "the ETL offers alternatives", 3 "the count
+was divided by three").
+
+**The model** is one classifier per pest, cross-validated two ways and never pooled:
+leave-one-location-out (how it does on a district it has never seen) and
+leave-one-week-out. The threshold is chosen inside the training folds.
+
+| pest | the model (LOCO PR-AUC) | the prevalence baseline | the fold spread |
+|---|---|---|---|
+| jassid | **0.758** | 0.528 | 0.588 ± 0.451 |
+| thrips | **0.808** (logistic) | 0.688 | 0.585 ± 0.447 |
+| whitefly | 0.237 | **0.312** | 0.327 ± 0.429 |
+| pink bollworm | 0.245 | **0.387** | 0.417 ± 0.425 |
+| American bollworm | not modelled — the advisory never reports it | — | — |
+
+**Two of the four modelled pests do not beat the prevalence baseline.** That is
+published rather than tuned away: the corpus is small and weakly supervised, and for
+those pests the weather and the calendar do not separate the above-ETL weeks from the
+others. For jassid and thrips the **stage-and-calendar baseline matches the full
+model** — the season carries the signal, not the weather.
+
+**The ranking** is `w × the district's above-ETL probability + (1 − w) × the field's
+within-district percentile of the candidate biotic residual`, computed within
+(district, pest, week), with the composite window chosen as the last 10-day window
+that ends before the advisory's own week began — no pixel after the observation. The
+weight's sensitivity is degenerate **by construction** and is reported as such: the
+district risk is constant across a district's fields, so within a district the order
+is the residual percentile's.
+
+**The flight plan**, from the ten fields the ranking puts first, at the 0.1 ha floor:
+
+| | the targeted survey | the blanket survey |
+|---|---|---|
+| the area | **8.98 ha** (10 fields) | 80 707 ha (55 193 fields) |
+| the flight time | **91 minutes** (11 sorties) | 6 828 hours (16 388 sorties) as one block |
+| as the same area, one block | 46 minutes | — |
+
+The per-field computation charges every field four flight lines and three turns,
+whatever its size, so flying small fields one at a time costs more than flying the
+same hectares as a block: the plan reports both, and an operator would group the
+adjacent fields. At the 0.5 ha and 1.0 ha floors the targeted set falls to 5 and 2
+fields (the floors were a decision, and they are reported at all three).
 
 ---
 

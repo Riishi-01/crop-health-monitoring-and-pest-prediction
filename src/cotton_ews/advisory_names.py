@@ -77,6 +77,27 @@ def _iso(d: int, month: int | None, year: int | None) -> str | None:
         return None
 
 
+def _week_pair(d1: int, m1: int | None, d2: int, m2: int | None, year: int):
+    """The start and the end of a week, with the month boundary handled.
+
+    A week that spans a month boundary is printed with **one** month name - the end's
+    ("31-to-5-August") - so the start is in the **previous** month. Read as one month,
+    the week came out reversed: 31 August to 5 August, and every date derived from it
+    was wrong.
+    """
+    if m1 and m2:
+        return _iso(d1, m1, year), _iso(d2, m2, year)
+    month = m1 or m2
+    if not month:
+        return None, None
+    if d1 > d2:
+        # the week wraps the month boundary: the start is in the previous month
+        start_month = month - 1 if month > 1 else 12
+        start_year = year if month > 1 else year - 1
+        return _iso(d1, start_month, start_year), _iso(d2, month, year)
+    return _iso(d1, month, year), _iso(d2, month, year)
+
+
 def _normalise(stem: str) -> str:
     """Every separator becomes a space; digits and letters are split apart.
 
@@ -192,15 +213,7 @@ def parse_advisory_filename(name: str, url: str = "") -> dict:
                               span.group(4), int(span.group(5)))
         m1n = _month_of(m1) if m1 else None
         m2n = _month_of(m2) if m2 else None
-        if m1n and m2n:                      # two months
-            out["week_start"] = _iso(d1, m1n, yr)
-            out["week_end"] = _iso(d2, m2n, yr)
-        elif m2n:                           # one month, both days
-            out["week_start"] = _iso(d1, m2n, yr)
-            out["week_end"] = _iso(d2, m2n, yr)
-        elif m1n:                           # one month, both days
-            out["week_start"] = _iso(d1, m1n, yr)
-            out["week_end"] = _iso(d2, m1n, yr)
+        out["week_start"], out["week_end"] = _week_pair(d1, m1n, d2, m2n, yr)
     elif single:
         out["week_start"] = _iso(int(single.group(1)), _month_of(single.group(2)),
                                  int(single.group(3)))
@@ -214,15 +227,7 @@ def parse_advisory_filename(name: str, url: str = "") -> dict:
                            int(span_no_year.group(3)), span_no_year.group(4))
         m1n = _month_of(m1) if m1 else None
         m2n = _month_of(m2) if m2 else None
-        if m1n and m2n:
-            out["week_start"] = _iso(d1, m1n, default_year)
-            out["week_end"] = _iso(d2, m2n, default_year)
-        elif m2n:
-            out["week_start"] = _iso(d1, m2n, default_year)
-            out["week_end"] = _iso(d2, m2n, default_year)
-        elif m1n:
-            out["week_start"] = _iso(d1, m1n, default_year)
-            out["week_end"] = _iso(d2, m1n, default_year)
+        out["week_start"], out["week_end"] = _week_pair(d1, m1n, d2, m2n, default_year)
 
 
     if out["week_start"] and out["week_end"]:

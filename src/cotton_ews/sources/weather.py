@@ -42,14 +42,28 @@ POWER_PARAM_MAP = {"T2M": "t2m", "T2M_MAX": "t2m_max", "T2M_MIN": "t2m_min",
                    "RH2M": "rh2m", "PRECTOTCORR": "prcp"}
 
 
-def _get(url: str, params: dict, tries: int = 4, timeout: int = 120) -> dict | None:
-    """A GET with retries. The free endpoints occasionally time out; that is not a data error."""
+def _get(url: str, params: dict, tries: int = 4, timeout: int = 120,
+         budget: Budget | None = None, key: str | None = None) -> dict | None:
+    """A GET with retries. The free endpoints occasionally time out; that is not a data error.
+
+    Every request is **charged against the byte ledger**: the 12 GB cap covers every
+    download the project makes, not only the imagery, and a request that would exceed it
+    is refused before it starts.
+    """
     last = None
     for attempt in range(tries):
         try:
-            r = requests.get(url, params=params, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+            r = requests.get(url, params=params, headers={"User-Agent": USER_AGENT},
+                             timeout=timeout, stream=True)
             if r.status_code == 200:
-                return r.json()
+                body = r.content
+                if budget is not None:
+                    budget.commit(len(body), "auxiliary", key or url)
+                try:
+                    return r.json()
+                except ValueError:
+                    last = "the response was not JSON"
+                    continue
             last = f"HTTP {r.status_code}"
         except Exception as exc:
             last = f"{type(exc).__name__}"
@@ -66,7 +80,8 @@ def _dates() -> list[str]:
     return out
 
 
-def fetch_power(lat: float, lon: float) -> list[dict]:
+def fetch_power(lat: float, lon: float, budget: Budget | None = None,
+                key: str | None = None) -> list[dict]:
     """NASA POWER daily point. Returns one row per date, or [] on failure."""
     params = {
         "parameters": ",".join(POWER_PARAMS),
@@ -77,7 +92,7 @@ def fetch_power(lat: float, lon: float) -> list[dict]:
         "end": SEASON_END.strftime("%Y%m%d"),
         "format": "JSON",
     }
-    payload = _get(POWER_URL, params)
+    payload = _get(POWER_URL, params, budget=budget, key=key or f"power:{lat:.3f},{lon:.3f}")
     if not payload:
         return []
     try:
@@ -95,7 +110,8 @@ def fetch_power(lat: float, lon: float) -> list[dict]:
     return rows
 
 
-def fetch_open_meteo(lat: float, lon: float) -> list[dict]:
+def fetch_open_meteo(lat: float, lon: float, budget: Budget | None = None,
+                     key: str | None = None) -> list[dict]:
     """Open-Meteo ERA5 archive. The fallback for a date POWER does not supply.
 
     The request is chunked by month: the archive rejects a range that runs past its last
@@ -140,6 +156,28 @@ def fetch_open_meteo(lat: float, lon: float) -> list[dict]:
     return out
 
 
+def _f(v):
+    """A float, or None."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def iso_date(value: str) -> str:
+    """The date in ISO form.
+
+    NASA POWER writes its dates as "20260601" and Open-Meteo writes "2026-06-01".
+    The cache carried **both** spellings, so a sort by the date string put the two
+    halves of the season in the wrong order and the rolling windows were taken from
+    the wrong days. Every date is written in one form.
+    """
+    s = (value or "").strip()
+    if len(s) == 8 and s.isdigit():
+        return f"{s[0:4]}-{s[4:6]}-{s[6:8]}"
+    return s
+
+
 def fetch_all(locations: dict[str, tuple[float, float]], budget: Budget) -> dict:
     """Fetch the weather for every location, merging the two providers.
 
@@ -150,13 +188,31 @@ def fetch_all(locations: dict[str, tuple[float, float]], budget: Budget) -> dict
     out: dict[str, dict[str, dict]] = {}
     gaps = 0
     t0 = time.time()
+    # The cache is **merged**, not overwritten: fetching one more location must not wipe
+    # the rows of the others.
+    if CACHE_CSV.exists():
+        import csv as _csv
+        with open(CACHE_CSV, newline="", encoding="utf-8") as fh:
+            for row in _csv.DictReader(fh):
+                slug = row.get("location_slug")
+                if not slug or slug in locations:
+                    continue
+                try:
+                    out.setdefault(slug, {})[iso_date(row["date"])] = {
+                        "date": row["date"], "source": row.get("source", ""),
+                        "t2m": _f(row.get("t2m")), "t2m_max": _f(row.get("t2m_max")),
+                        "t2m_min": _f(row.get("t2m_min")), "rh2m": _f(row.get("rh2m")),
+                        "prcp": _f(row.get("prcp")),
+                    }
+                except (KeyError, ValueError):
+                    continue
     for slug, (lat, lon) in locations.items():
-        power = fetch_power(lat, lon)
+        power = fetch_power(lat, lon, budget=budget, key=f"power:{slug}")
         have = {r["date"] for r in power}
         missing = [d for d in _dates() if d not in have]
         fallback: list[dict] = []
         if missing:
-            fallback = fetch_open_meteo(lat, lon)
+            fallback = fetch_open_meteo(lat, lon, budget=budget, key=f"open-meteo:{slug}")
         by_date: dict[str, dict] = {}
         for r in power:
             # POWER's most recent days come back with null values: they are gaps
@@ -168,7 +224,8 @@ def fetch_all(locations: dict[str, tuple[float, float]], budget: Budget) -> dict
             if r["date"] not in by_date:
                 by_date[r["date"]] = r
                 gaps += 1
-        out[slug] = {d: by_date[d] for d in sorted(by_date)}
+        # every date in one spelling, and the cache sorted by the date
+        out[slug] = {iso_date(d): by_date[d] for d in sorted(by_date)}
 
     # --- write the cache (a CSV mirror; the Parquet copy needs pyarrow)
     fields = ["location_slug", "date", "source", "t2m", "t2m_max", "t2m_min", "rh2m", "prcp"]

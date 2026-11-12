@@ -181,8 +181,129 @@ def memory_benchmarks() -> dict:
     }
 
 
+def _rows(path: Path) -> list[dict]:
+    import csv
+
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _rainfall_section() -> dict:
+    """The rainfall panel: what was read, and how much of it resolved."""
+    rows = _rows(CURATED / "rainfall_panel.csv")
+    if not rows:
+        return {"executed": False, "reason": "the rainfall panel has not been built"}
+    issues = sorted({r["issue_id"] for r in rows})
+    return {
+        "executed": True,
+        "rows": len(rows),
+        "the advisories parsed": len(issues),
+        "the issues": issues,
+        "the locations": len({r["location_norm"] for r in rows}),
+        "the districts resolved": len({r["district_slug"] for r in rows if r["district_slug"]}),
+        "the names that did not resolve": len(
+            {r["location_norm"] for r in rows if not r["district_slug"]}),
+        "the actual rainfall rows": sum(1 for r in rows if r["rainfall_actual_mm"] != ""),
+        "the forecast rainfall rows": sum(1 for r in rows if r["rainfall_forecast_mm"] != ""),
+    }
+
+
+def _label_section() -> dict:
+    """The label panel: the audit summary."""
+    audit = _load(CURATED / "label_audit.json")
+    if not audit:
+        return {"executed": False, "reason": "the label panel has not been built"}
+    return {"executed": True, **audit}
+
+
+def _feature_section() -> dict:
+    """The feature table: its shape and its missing values."""
+    rows = _rows(CURATED / "feature_table.csv")
+    if not rows:
+        return {"executed": False, "reason": "the feature table has not been built"}
+    missing = {}
+    for r in rows:
+        for k, v in r.items():
+            if v in ("", "None"):
+                missing[k] = missing.get(k, 0) + 1
+    return {
+        "executed": True,
+        "rows": len(rows),
+        "the locations": len({r["location_slug"] for r in rows}),
+        "the weeks": len({r["week_index"] for r in rows}),
+        "the pests": sorted({r["pest"] for r in rows}),
+        "the missing values per column": missing,
+        "the features": [k for k in rows[0] if k not in
+                         ("record_id", "issue_id", "district_slug", "location_slug",
+                          "week_index", "pest", "above_etl")],
+    }
+
+
+def _model_section() -> dict:
+    """The model: its metrics, per pest and per cross-validation scheme."""
+    metrics = _load(CURATED / "model_metrics.json")
+    if not metrics:
+        return {"executed": False, "reason": "the model has not been trained"}
+    results = metrics.get("results", {})
+    out = {}
+    for pest, res in results.items():
+        if res.get("error"):
+            out[pest] = {"not modelled": res["error"]}
+            continue
+        entry = {"rows": res.get("n_rows"), "prevalence": res.get("prevalence")}
+        for model, schemes in (res.get("results") or {}).items():
+            for scheme, m in schemes.items():
+                if m.get("error"):
+                    continue
+                entry.setdefault(model, {})[scheme] = {
+                    "pr_auc": m.get("pr_auc"),
+                    "precision_at_5": m.get("precision_at_5"),
+                    "folds": m.get("folds"),
+                    "fold_mean": m.get("fold_mean"),
+                    "fold_std": m.get("fold_std"),
+                }
+        out[pest] = entry
+    return {
+        "executed": True,
+        "the meta": metrics.get("meta", {}),
+        "the results": out,
+    }
+
+
+def _fusion_section() -> dict:
+    """The fusion: the ranking and the weight's sensitivity."""
+    report = _load(CURATED / "fusion_report.json")
+    if not report:
+        return {"executed": False, "reason": "the ranking has not been built"}
+    return {
+        "executed": True,
+        "rows": report.get("rows"),
+        "the districts": report.get("districts"),
+        "the pests": report.get("pests"),
+        "the weeks": report.get("weeks"),
+        "the weight": report.get("weight"),
+        "the weight sensitivity": (report.get("the weight sensitivity") or {}).get("weights"),
+        "the advisory week -> the composite window": report.get(
+            "the advisory week -> the composite window"),
+    }
+
+
+def _uav_section() -> dict:
+    """The UAV plan: the targeted survey against the blanket one."""
+    rows = _rows(CURATED / "uav_plan.csv")
+    if not rows:
+        return {"executed": False, "reason": "the flight plan has not been built"}
+    totals = [r for r in rows if r.get("row_type") == "total"]
+    return {
+        "executed": True,
+        "the targeted fields": len([r for r in rows if r.get("row_type") == "field"]),
+        "the totals": totals,
+    }
+
+
 def build_report(district: str) -> dict:
-    """The whole report."""
     ensure_dirs()
     sections = []
 
@@ -202,6 +323,12 @@ def build_report(district: str) -> dict:
         ("temporal_consistency", "the NDVI cube", temporal_consistency(district)),
         ("downloads", "the byte ledger", download_benchmarks()),
         ("memory", "the memory guard", memory_benchmarks()),
+        ("rainfall_panel", "rainfall_panel.csv", _rainfall_section()),
+        ("label_panel", "label_audit.json", _label_section()),
+        ("feature_table", "feature_table.csv", _feature_section()),
+        ("model", "model_metrics.json", _model_section()),
+        ("fusion", "fusion_report.json", _fusion_section()),
+        ("uav_plan", "uav_plan.csv", _uav_section()),
     ):
         sections.append({
             "section": name,

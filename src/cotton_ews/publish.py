@@ -38,6 +38,17 @@ def _read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
+def _read_parquet(path: Path) -> list[dict]:
+    """The rows of a Parquet artefact, as dictionaries."""
+    if not path.exists():
+        return []
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        return []
+    return pq.read_table(path).to_pylist()
+
+
 def _num(value, default=None):
     try:
         if value in ("", None):
@@ -367,18 +378,32 @@ def build_bundle() -> dict:
             "ndvi": [None if r[1] is None else round(r[1], 4) for r in rows],
             "obs": [None if r[2] is None else int(r[2]) for r in rows],
         })
-    ranking = _read_csv(CURATED / "field_ranking.csv")
+    ranking = _read_parquet(CURATED / "field_ranking.parquet")
+    # Only the **visit set** is published: the fields the ranking puts in the top ten
+    # for their (district, pest, week). The full ranking is 800,000 rows and the
+    # payload has a size budget.
     field_ranking = [
-        {"field_id": r.get("field_id"), "pest": r.get("pest"), "week": r.get("week"),
-         "district_risk": _num(r.get("district_risk")), "residual": _num(r.get("residual")),
-         "score": _num(r.get("score")), "rank": _num(r.get("rank"))}
-        for r in ranking
+        {"field_id": r.get("field_id"), "pest": r.get("pest"), "week": r.get("week_index"),
+         "district": r.get("district_slug"),
+         "risk": _num(r.get("district_risk")),
+         "residual": _num(r.get("candidate_biotic_residual")),
+         "pct": _num(r.get("residual_pct")),
+         "window": r.get("satellite_window"),
+         "window_age_days": r.get("window_age_days"),
+         "score": _num(r.get("fused_score")), "rank": r.get("rank"),
+         "recommendation": r.get("recommendation")}
+        for r in ranking if int(r.get("rank") or 0) <= 10
     ]
     uav = _read_csv(CURATED / "uav_plan.csv")
     uav_plan = [
-        {"field_id": r.get("field_id"), "area_ha": _num(r.get("area_ha")),
-         "lines": _num(r.get("lines")), "line_length_m": _num(r.get("line_length_m")),
-         "minutes": _num(r.get("minutes")), "sorties": _num(r.get("sorties"))}
+        {"field_id": r.get("field_id"), "district": r.get("district_slug"),
+         "area_ha": _num(r.get("area_ha")),
+         "lines": _num(r.get("n_lines")), "line_length_m": _num(r.get("line_length_m")),
+         "total_length_m": _num(r.get("total_length_m")),
+         "minutes": _num(r.get("flight_minutes")), "sorties": _num(r.get("sorties")),
+         "plan_type": r.get("plan_type"), "row_type": r.get("row_type"),
+         "floor_ha": _num(r.get("floor_ha")), "week": r.get("week_index"),
+         "pest": r.get("pest"), "rank": r.get("rank")}
         for r in uav
     ]
     quality = []
@@ -388,6 +413,8 @@ def build_bundle() -> dict:
                         "low_confidence": int(w) in (delineation.get("low_confidence_windows") or [])})
     area_validation = _read_csv(CURATED / "area_validation.csv")
     limits = read_json(CONFIG / "limits.json", {}) or {}
+    model_metrics = read_json(CURATED / "model_metrics.json", {}) or {}
+    risk = _read_csv(CURATED / "district_risk.csv")
     return {
         "meta": {
             "build_utc": utcnow(),
@@ -398,16 +425,36 @@ def build_bundle() -> dict:
             "references": limits.get("references", []),
             "statement": limits.get("statement", ""),
             "not_built": [
-                "the rainfall parser, the label audit, the feature table, the per-pest "
-                "model, the fusion and the UAV plan (the advisory corpus is fetched and "
-                "indexed; the model is not)",
-                "the satellite stage for the other five districts",
+                "the satellite stage for the other five districts (the advisory corpus "
+                "is parsed, the feature table is built and the model is trained; only "
+                "Warangal has a field layer, so the fused ranking and the UAV plan "
+                "cover Warangal alone)",
+                "the crop-condition prose for the four tiered districts the English "
+                "advisory does not cover (Khammam, Karimnagar, Mahabubnagar, Wardha "
+                "have rainfall but no prose)",
+                "a soil module, a pheromone-trap layout and a variable-rate "
+                "prescription (the SRS marks them Could)",
             ],
+            "weak_supervision": (
+                "the labels are the advisory's own above-ETL statements; there is no "
+                "crop-level ground truth in this build, and the model is trained on "
+                "them as weak labels"),
         },
         "generated_utc": utcnow(),
         "field_features": field_features,
         "field_ranking": field_ranking,
         "uav_plan": uav_plan,
+        "model_metrics": model_metrics,
+        "district_risk": [
+            {"district": r.get("district_slug"), "pest": r.get("pest"),
+             "week": r.get("week_index"), "issue": r.get("issue_id"),
+             "risk": _num(r.get("risk")), "observed": r.get("above_etl_observed"),
+             "record": r.get("advisory_record_id")}
+            for r in risk
+        ],
+        "label_audit": read_json(CURATED / "label_audit.json", {}) or {},
+        "fusion_report": read_json(CURATED / "fusion_report.json", {}) or {},
+        "uav_report": read_json(CURATED / "uav_report.json", {}) or {},
         "window_quality": quality,
         "area_validation": [
             {"district": r.get("district"), "mapped_ha": _num(r.get("mapped_ha")),

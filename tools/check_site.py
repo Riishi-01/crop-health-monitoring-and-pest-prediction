@@ -34,11 +34,12 @@ BUNDLE_BUDGET_MB = 3.0
 REQUIRED_IDS = [
     "f-district", "f-layer", "f-window", "f-search",
     "status", "kpis", "map", "map-desc", "legend", "detail",
-    "tablewrap", "table-note", "validation", "provenance", "limits", "footer-meta",
+    "tablewrap", "table-note", "priority", "validation", "provenance", "limits",
+    "footer-meta",
 ]
 
 #: The routes the router knows about.
-ROUTES = ["fields", "validation", "provenance", "limits"]
+ROUTES = ["fields", "priority", "validation", "provenance", "limits"]
 
 #: The phrases that mark the loading, empty and error states.
 STATE_PHRASES = {

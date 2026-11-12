@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "rows": 816,
+  "the rows eligible for training": 267,
+  "the rows quarantined": 549,
+  "by the audit status": {
+    "passed": 816
+  },
+  "by the ETL status": {
+    "converted_per3_to_per1": 3,
+    "unit_ambiguous": 483,
+    "direct": 285,
+    "no_etl_window": 45
+  },
+  "by the pest": {
+    "jassid": 199,
+    "thrips": 193,
+    "whitefly": 167,
+    "pink_bollworm": 112,
+    "aphid": 136,
+    "spotted_bollworm": 9
+  },
+  "the quarantine reasons": {
+    "the count was divided by three": 3,
+    "no count and no verdict": 475,
+    "the ETL offers 2 per-leaf alternatives for this pest": 8,
+    "no ETL row covers this crop age": 45,
+    "around ETL: not forced": 21
+  },
+  "the locations": 19,
+  "the label type": "weak supervision: the advisory's own above-ETL statement, with the ETL unit trap applied (a count per three leaves is divided by three before it meets a per-leaf ETL, and a row whose unit the ETL does not use is quarantined)",
+  "generated_utc": "2026-11-12T10:57:35Z"
+}

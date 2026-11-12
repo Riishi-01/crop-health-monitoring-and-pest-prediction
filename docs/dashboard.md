@@ -4,12 +4,13 @@ The interactive report for the Warangal AOI. Static, offline-capable, no framewo
 no build step ([ADR-0006](../plan/docs/adr/0006-no-frontend-framework-or-build-step.md)).
 
 ```
-site/index.html        the shell and the four routes
+site/index.html        the shell and the five routes
 site/assets/app.css    the token layer: colour, space, type, the grid
 site/assets/app.js     the state, the router, the filters, the chrome
 site/assets/map.js     the SVG map: the outline, the polygons, the legend, the scale bar
 site/assets/table.js   the sortable, filterable, exportable table
 site/assets/detail.js  the side panel: the selected field, its season, its provenance
+site/assets/risk.js    the priority page: the model, the labels, the visit list, the plan
 site/assets/notes.js   the validation, the provenance and the limits pages
 site/data/geo.js       the geometry payload   (window.GEO)
 site/data/bundle.js    the data payload       (window.DATA)
@@ -23,14 +24,17 @@ Open `site/index.html` from the file system — there is no server and no networ
 | route | what it answers | the data behind it |
 |---|---|---|
 | `#/fields` | which fields, and what state are they in? | the field layer, the per-window NDVI series |
-| `#/validation` | can I trust these numbers? | the WorldCover check, the area reconciliation, the radiometry assertion, the classification |
+| `#/priority` | which fields first, and why? | the model's cross-validated metrics with the scheme inline, the label audit, the fused visit list, the flight plan against the blanket survey |
+| `#/validation` | can I trust these numbers? | the WorldCover check, the area reconciliation, the radiometry assertion, the classification, and every stage of the pest pipeline |
 | `#/provenance` | where did every number come from? | the validation report's sections, the artefact list, what is not built |
 | `#/limits` | what can this not do? | the stated limits, the prohibited claims, the references |
 
-The **pest** routes of the design of record (`#/overview`, `#/mechanism`, `#/plan`) are
-**absent**, not faked: the advisory parser, the label audit, the feature table, the
-per-pest model, the fusion and the UAV plan are not built. The masthead says so, and
-`#/provenance` lists what is missing.
+The **pest** routes of the design of record are now built: the advisory parser, the
+label audit, the feature table, the per-pest model, the fusion and the UAV plan are in
+`#/priority`. What is still missing is stated rather than faked — the satellite layer
+exists for **Warangal only**, so the ranking and the flight plan cover Warangal, and
+the four tiered districts the English advisory does not write about have no prose and
+therefore no labels. `#/provenance` lists what is missing.
 
 ## The filters
 

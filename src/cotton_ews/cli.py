@@ -243,6 +243,62 @@ def cmd_labels(args):
     return result
 
 
+def cmd_features(args):
+    """The feature table: the label joined to the weather."""
+    from .features import build_features
+
+    ensure_dirs()
+    result = build_features()
+    print(json.dumps(result, indent=2))
+    return result
+
+
+def cmd_model(args):
+    """The per-pest above-ETL model: both CV schemes, the baselines, the risk panel."""
+    from .model import predict_risk, train_all
+
+    ensure_dirs()
+    result = train_all()
+    risk = predict_risk()
+    print(json.dumps({
+        "meta": result["meta"],
+        "the pests": {p: ("error: " + r["error"]) if "error" in r
+                      else {m: {s: {"pr_auc": v.get("pr_auc"),
+                                   "precision_at_5": v.get("precision_at_5"),
+                                   "folds": v.get("folds"),
+                                   "fold_mean": v.get("fold_mean"),
+                                   "fold_std": v.get("fold_std")}
+                              for s, v in schemes.items()}
+                      for m, schemes in r["results"].items()}
+                      for p, r in result["results"].items()},
+        "the risk panel": risk,
+    }, indent=2, default=str))
+    return result
+
+
+def cmd_fusion(args):
+    """The fused ranking: the district risk and the field's own condition."""
+    from .fusion import FieldSeries, build_ranking, weight_sensitivity
+
+    ensure_dirs()
+    series = FieldSeries.load()
+    result = build_ranking(series=series)
+    sensitivity = weight_sensitivity(series)
+    print(json.dumps({"the ranking": result, "the weight sensitivity": sensitivity},
+                     indent=2, default=str))
+    return result
+
+
+def cmd_uav(args):
+    """The UAV survey plan: the targeted survey against the blanket one."""
+    from .uav import build_plan
+
+    ensure_dirs()
+    result = build_plan()
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -311,6 +367,18 @@ def main(argv=None):
 
     q = sub.add_parser("labels", help="parse the advisory corpus")
     q.set_defaults(func=cmd_labels)
+
+    q = sub.add_parser("features", help="build the feature table")
+    q.set_defaults(func=cmd_features)
+
+    q = sub.add_parser("model", help="train the per-pest above-ETL model")
+    q.set_defaults(func=cmd_model)
+
+    q = sub.add_parser("fusion", help="build the fused field ranking")
+    q.set_defaults(func=cmd_fusion)
+
+    q = sub.add_parser("uav", help="build the UAV survey plan")
+    q.set_defaults(func=cmd_uav)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")

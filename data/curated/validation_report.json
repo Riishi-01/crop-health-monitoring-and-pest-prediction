@@ -1,6 +1,6 @@
 {
   "district": "warangal",
-  "generated_utc": "2026-11-12T00:18:12Z",
+  "generated_utc": "2026-11-12T11:33:12Z",
   "not_executed": [],
   "note": "every metric here comes from an executed run; a section whose artefact is missing says so instead of being omitted",
   "sections": [
@@ -639,8 +639,8 @@
           "limit_gib": 0.5
         },
         "auxiliary": {
-          "bytes": 185764077,
-          "files": 163,
+          "bytes": 186012006,
+          "files": 180,
           "gib": 0.173,
           "limit_gib": 0.3
         },
@@ -661,7 +661,7 @@
     },
     {
       "artefact": "the memory guard",
-      "available_gib": 5.04,
+      "available_gib": 3.68,
       "executed": true,
       "fits": true,
       "note": "the delineation stage never holds the whole stack: the NDVI cube is memory-mapped on disk and the windows are processed in row bands",
@@ -672,6 +672,782 @@
       },
       "section": "memory",
       "status": "measured"
+    },
+    {
+      "artefact": "rainfall_panel.csv",
+      "executed": true,
+      "rows": 15144,
+      "section": "rainfall_panel",
+      "status": "measured",
+      "the actual rainfall rows": 8893,
+      "the advisories parsed": 22,
+      "the districts resolved": 66,
+      "the forecast rainfall rows": 6209,
+      "the issues": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "IX",
+        "V",
+        "VI",
+        "VII",
+        "VIII",
+        "X",
+        "XI",
+        "XII",
+        "XIII",
+        "XIV",
+        "XIX",
+        "XV",
+        "XVI",
+        "XVII",
+        "XVIII",
+        "XX",
+        "XXI",
+        "XXII"
+      ],
+      "the locations": 99,
+      "the names that did not resolve": 0
+    },
+    {
+      "artefact": "label_audit.json",
+      "by the ETL status": {
+        "converted_per3_to_per1": 3,
+        "direct": 285,
+        "no_etl_window": 45,
+        "unit_ambiguous": 483
+      },
+      "by the audit status": {
+        "passed": 816
+      },
+      "by the pest": {
+        "aphid": 136,
+        "jassid": 199,
+        "pink_bollworm": 112,
+        "spotted_bollworm": 9,
+        "thrips": 193,
+        "whitefly": 167
+      },
+      "executed": true,
+      "generated_utc": "2026-11-12T10:57:35Z",
+      "ok": true,
+      "rows": 816,
+      "section": "label_panel",
+      "status": "measured",
+      "the label type": "weak supervision: the advisory's own above-ETL statement, with the ETL unit trap applied (a count per three leaves is divided by three before it meets a per-leaf ETL, and a row whose unit the ETL does not use is quarantined)",
+      "the locations": 19,
+      "the quarantine reasons": {
+        "around ETL: not forced": 21,
+        "no ETL row covers this crop age": 45,
+        "no count and no verdict": 475,
+        "the ETL offers 2 per-leaf alternatives for this pest": 8,
+        "the count was divided by three": 3
+      },
+      "the rows eligible for training": 267,
+      "the rows quarantined": 549
+    },
+    {
+      "artefact": "feature_table.csv",
+      "executed": true,
+      "rows": 267,
+      "section": "feature_table",
+      "status": "measured",
+      "the features": [
+        "rain_1d",
+        "rain_7d",
+        "rain_14d",
+        "rain_30d",
+        "rain_fc_7d",
+        "rain_fc_14d",
+        "dslr_2p5mm",
+        "tmax_7d",
+        "tmin_7d",
+        "tmean_7d",
+        "rh_7d",
+        "vpd_7d",
+        "das",
+        "stage_ordinal",
+        "gdd_base12",
+        "day_of_season",
+        "window_complete"
+      ],
+      "the locations": 17,
+      "the missing values per column": {
+        "das": 51,
+        "rain_fc_14d": 76,
+        "rain_fc_7d": 76,
+        "stage_ordinal": 43
+      },
+      "the pests": [
+        "aphid",
+        "jassid",
+        "pink_bollworm",
+        "spotted_bollworm",
+        "thrips",
+        "whitefly"
+      ],
+      "the weeks": 22
+    },
+    {
+      "artefact": "model_metrics.json",
+      "executed": true,
+      "section": "model",
+      "status": "measured",
+      "the meta": {
+        "cv_schemes": [
+          "leave_one_location_out",
+          "leave_one_week_out"
+        ],
+        "estimator_settings": {
+          "hist_gradient_boosting": {
+            "early_stopping": false,
+            "learning_rate": 0.05,
+            "max_iter": 200,
+            "min_samples_leaf": 10
+          },
+          "logistic_regression": {
+            "imputer": "median, fitted inside the fold",
+            "penalty": "l2 (the default)",
+            "scaler": "StandardScaler fitted inside the fold",
+            "solver": "lbfgs"
+          }
+        },
+        "generated_utc": "2026-11-12T10:34:36Z",
+        "label_type": "weak supervision: the advisory's own above-ETL statement, with the ETL unit trap applied",
+        "locations": 17,
+        "models": [
+          "hist_gradient_boosting",
+          "logistic_regression",
+          "baseline_prevalence",
+          "baseline_rainfall",
+          "baseline_stage_calendar"
+        ],
+        "n_rows": 267,
+        "random_state": 42,
+        "satellite_features": "none: the pest model uses the weather, the advisory and the calendar only",
+        "threshold": "chosen inside the training folds: the precision@5 maximum",
+        "weeks": 22
+      },
+      "the results": {
+        "american_bollworm": {
+          "not modelled": "only 0 rows: not enough to model"
+        },
+        "jassid": {
+          "baseline_prevalence": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5269230769230769,
+              "fold_std": 0.46517795793048783,
+              "folds": 13,
+              "pr_auc": 0.5277777777777778,
+              "precision_at_5": 1.0
+            }
+          },
+          "baseline_rainfall": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5576923076923077,
+              "fold_std": 0.4556677913729196,
+              "folds": 13,
+              "pr_auc": 0.5072355924342726,
+              "precision_at_5": 0.4
+            }
+          },
+          "baseline_stage_calendar": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5884615384615385,
+              "fold_std": 0.45070621770123853,
+              "folds": 13,
+              "pr_auc": 0.7347150889844543,
+              "precision_at_5": 0.8
+            }
+          },
+          "hist_gradient_boosting": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5884615384615385,
+              "fold_std": 0.45070621770123853,
+              "folds": 13,
+              "pr_auc": 0.7577833319193736,
+              "precision_at_5": 1.0
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.54,
+              "fold_std": 0.31373201586350374,
+              "folds": 20,
+              "pr_auc": 0.8451569987533378,
+              "precision_at_5": 0.8
+            }
+          },
+          "logistic_regression": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5884615384615385,
+              "fold_std": 0.45070621770123853,
+              "folds": 13,
+              "pr_auc": 0.7347150889844543,
+              "precision_at_5": 0.8
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.54,
+              "fold_std": 0.31373201586350374,
+              "folds": 20,
+              "pr_auc": 0.8101946397614203,
+              "precision_at_5": 0.8
+            }
+          },
+          "prevalence": 0.5278,
+          "rows": 72
+        },
+        "pink_bollworm": {
+          "baseline_prevalence": {
+            "leave_one_location_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.42491829279939874,
+              "folds": 6,
+              "pr_auc": 0.3870967741935484,
+              "precision_at_5": 0.0
+            }
+          },
+          "baseline_rainfall": {
+            "leave_one_location_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.42491829279939874,
+              "folds": 6,
+              "pr_auc": 0.24302648744659594,
+              "precision_at_5": 0.0
+            }
+          },
+          "baseline_stage_calendar": {
+            "leave_one_location_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.42491829279939874,
+              "folds": 6,
+              "pr_auc": 0.24489036431047279,
+              "precision_at_5": 0.0
+            }
+          },
+          "hist_gradient_boosting": {
+            "leave_one_location_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.42491829279939874,
+              "folds": 6,
+              "pr_auc": 0.2597234545964616,
+              "precision_at_5": 0.0
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.40540331998128953,
+              "folds": 18,
+              "pr_auc": 0.5466405790574457,
+              "precision_at_5": 0.6
+            }
+          },
+          "logistic_regression": {
+            "leave_one_location_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.42491829279939874,
+              "folds": 6,
+              "pr_auc": 0.24489036431047279,
+              "precision_at_5": 0.0
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.4166666666666667,
+              "fold_std": 0.40540331998128953,
+              "folds": 18,
+              "pr_auc": 0.5613787765959865,
+              "precision_at_5": 0.6
+            }
+          },
+          "prevalence": 0.3871,
+          "rows": 31
+        },
+        "thrips": {
+          "baseline_prevalence": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5846153846153845,
+              "fold_std": 0.46051167837217744,
+              "folds": 13,
+              "pr_auc": 0.6883116883116883,
+              "precision_at_5": 0.8
+            }
+          },
+          "baseline_rainfall": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5692307692307692,
+              "fold_std": 0.4630743674859204,
+              "folds": 13,
+              "pr_auc": 0.5577122165203336,
+              "precision_at_5": 0.2
+            }
+          },
+          "baseline_stage_calendar": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5846153846153845,
+              "fold_std": 0.44694889373335234,
+              "folds": 13,
+              "pr_auc": 0.8084908105797576,
+              "precision_at_5": 1.0
+            }
+          },
+          "hist_gradient_boosting": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5384615384615384,
+              "fold_std": 0.45999742731464777,
+              "folds": 13,
+              "pr_auc": 0.6361365831229006,
+              "precision_at_5": 0.6
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.6015151515151516,
+              "fold_std": 0.33668425887539205,
+              "folds": 22,
+              "pr_auc": 0.8376241371707274,
+              "precision_at_5": 0.8
+            }
+          },
+          "logistic_regression": {
+            "leave_one_location_out": {
+              "fold_mean": 0.5846153846153845,
+              "fold_std": 0.44694889373335234,
+              "folds": 13,
+              "pr_auc": 0.8084908105797576,
+              "precision_at_5": 1.0
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.5924242424242424,
+              "fold_std": 0.3338907185555738,
+              "folds": 22,
+              "pr_auc": 0.8711702218540963,
+              "precision_at_5": 1.0
+            }
+          },
+          "prevalence": 0.6883,
+          "rows": 77
+        },
+        "whitefly": {
+          "baseline_prevalence": {
+            "leave_one_location_out": {
+              "fold_mean": 0.29090909090909095,
+              "fold_std": 0.437876166501538,
+              "folds": 11,
+              "pr_auc": 0.3125,
+              "precision_at_5": 0.4
+            }
+          },
+          "baseline_rainfall": {
+            "leave_one_location_out": {
+              "fold_mean": 0.36363636363636365,
+              "fold_std": 0.433322737738654,
+              "folds": 11,
+              "pr_auc": 0.23971266822249904,
+              "precision_at_5": 0.0
+            }
+          },
+          "baseline_stage_calendar": {
+            "leave_one_location_out": {
+              "fold_mean": 0.32727272727272727,
+              "fold_std": 0.42872094991096715,
+              "folds": 11,
+              "pr_auc": 0.23681263599755342,
+              "precision_at_5": 0.0
+            }
+          },
+          "hist_gradient_boosting": {
+            "leave_one_location_out": {
+              "fold_mean": 0.34545454545454546,
+              "fold_std": 0.4271760045262084,
+              "folds": 11,
+              "pr_auc": 0.2587623245404926,
+              "precision_at_5": 0.2
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.2982456140350877,
+              "fold_std": 0.20468880508031637,
+              "folds": 19,
+              "pr_auc": 0.457973290088181,
+              "precision_at_5": 0.4
+            }
+          },
+          "logistic_regression": {
+            "leave_one_location_out": {
+              "fold_mean": 0.32727272727272727,
+              "fold_std": 0.42872094991096715,
+              "folds": 11,
+              "pr_auc": 0.23681263599755342,
+              "precision_at_5": 0.0
+            },
+            "leave_one_week_out": {
+              "fold_mean": 0.2982456140350877,
+              "fold_std": 0.20468880508031637,
+              "folds": 19,
+              "pr_auc": 0.5074599264681324,
+              "precision_at_5": 0.8
+            }
+          },
+          "prevalence": 0.3125,
+          "rows": 48
+        }
+      }
+    },
+    {
+      "artefact": "fusion_report.json",
+      "executed": true,
+      "rows": 858500,
+      "section": "fusion",
+      "status": "measured",
+      "the advisory week -> the composite window": {
+        "I": 0,
+        "II": 0,
+        "III": 1,
+        "IV": 1,
+        "IX": 1,
+        "V": 1,
+        "VI": 1,
+        "VII": 1,
+        "VIII": 1,
+        "X": 1,
+        "XI": 7,
+        "XII": 7,
+        "XIII": 7,
+        "XIV": 7,
+        "XIX": 12,
+        "XV": 7,
+        "XVI": 10,
+        "XVII": 11,
+        "XVIII": 12,
+        "XX": 13,
+        "XXI": 14,
+        "XXII": 14
+      },
+      "the districts": [
+        "warangal"
+      ],
+      "the pests": [
+        "jassid",
+        "thrips"
+      ],
+      "the weeks": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22
+      ],
+      "the weight": 0.5,
+      "the weight sensitivity": {
+        "0.3": {
+          "spearman_rho_vs_w0.5": 1.0,
+          "top_decile_overlap_vs_w0.5": 1.0,
+          "weight": 0.3
+        },
+        "0.4": {
+          "spearman_rho_vs_w0.5": 1.0,
+          "top_decile_overlap_vs_w0.5": 1.0,
+          "weight": 0.4
+        },
+        "0.5": {
+          "spearman_rho_vs_w0.5": 1.0,
+          "top_decile_overlap_vs_w0.5": 1.0,
+          "weight": 0.5
+        },
+        "0.6": {
+          "spearman_rho_vs_w0.5": 1.0,
+          "top_decile_overlap_vs_w0.5": 1.0,
+          "weight": 0.6
+        },
+        "0.7": {
+          "spearman_rho_vs_w0.5": 1.0,
+          "top_decile_overlap_vs_w0.5": 1.0,
+          "weight": 0.7
+        }
+      }
+    },
+    {
+      "artefact": "uav_plan.csv",
+      "executed": true,
+      "section": "uav_plan",
+      "status": "measured",
+      "the targeted fields": 17,
+      "the totals": [
+        {
+          "area_ha": "8.98",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "91.297",
+          "floor_ha": "0.1",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "171.79",
+          "line_spacing_m": "13.13",
+          "n_fields": "10",
+          "n_lines": "64",
+          "pest": "",
+          "plan_type": "targeted",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "11",
+          "swath_m": "43.78",
+          "total_length_m": "10994.43",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "80707.34",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "648113.663",
+          "floor_ha": "0.1",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "241.21",
+          "line_spacing_m": "13.13",
+          "n_fields": "55193",
+          "n_lines": "343320",
+          "pest": "",
+          "plan_type": "blanket",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "67290",
+          "swath_m": "43.78",
+          "total_length_m": "82810510.24",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "80707.34",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_block__",
+          "flight_minutes": "409698.566",
+          "floor_ha": "0.1",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "55193",
+          "n_lines": "2165",
+          "pest": "",
+          "plan_type": "blanket_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "16388",
+          "swath_m": "43.78",
+          "total_length_m": "61454784.97",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "8.98",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__targeted_block__",
+          "flight_minutes": "45.586",
+          "floor_ha": "0.1",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "10",
+          "n_lines": "24",
+          "pest": "",
+          "plan_type": "targeted_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "2",
+          "swath_m": "43.78",
+          "total_length_m": "6837.84",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "7.66",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "68.831",
+          "floor_ha": "0.5",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "214.37",
+          "line_spacing_m": "13.13",
+          "n_fields": "5",
+          "n_lines": "40",
+          "pest": "",
+          "plan_type": "targeted",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "6",
+          "swath_m": "43.78",
+          "total_length_m": "8574.67",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "72228.35",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "503847.347",
+          "floor_ha": "0.5",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "374.26",
+          "line_spacing_m": "13.13",
+          "n_fields": "18323",
+          "n_lines": "180298",
+          "pest": "",
+          "plan_type": "blanket",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "30420",
+          "swath_m": "43.78",
+          "total_length_m": "67478348.3",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "72228.35",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_block__",
+          "flight_minutes": "366656.26",
+          "floor_ha": "0.5",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "18323",
+          "n_lines": "2048",
+          "pest": "",
+          "plan_type": "blanket_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "14667",
+          "swath_m": "43.78",
+          "total_length_m": "54998439.02",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "7.66",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__targeted_block__",
+          "flight_minutes": "38.885",
+          "floor_ha": "0.5",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "5",
+          "n_lines": "23",
+          "pest": "",
+          "plan_type": "targeted_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "2",
+          "swath_m": "43.78",
+          "total_length_m": "5832.72",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "5.37",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "44.098",
+          "floor_ha": "1.0",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "255.22",
+          "line_spacing_m": "13.13",
+          "n_fields": "2",
+          "n_lines": "22",
+          "pest": "",
+          "plan_type": "targeted",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "3",
+          "swath_m": "43.78",
+          "total_length_m": "5614.81",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "66401.86",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_total__",
+          "flight_minutes": "437038.711",
+          "floor_ha": "1.0",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "469.22",
+          "line_spacing_m": "13.13",
+          "n_fields": "9947",
+          "n_lines": "127215",
+          "pest": "",
+          "plan_type": "blanket",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "22044",
+          "swath_m": "43.78",
+          "total_length_m": "59692405.81",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "66401.86",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__district_block__",
+          "flight_minutes": "337078.968",
+          "floor_ha": "1.0",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "9947",
+          "n_lines": "1964",
+          "pest": "",
+          "plan_type": "blanket_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "13484",
+          "swath_m": "43.78",
+          "total_length_m": "50561845.15",
+          "week_index": "22"
+        },
+        {
+          "area_ha": "5.37",
+          "axis_angle_deg": "",
+          "axis_ratio": "",
+          "district_slug": "warangal",
+          "field_id": "__targeted_block__",
+          "flight_minutes": "27.26",
+          "floor_ha": "1.0",
+          "fused_score": "",
+          "gsd_cm": "0.8",
+          "line_length_m": "",
+          "line_spacing_m": "13.13",
+          "n_fields": "2",
+          "n_lines": "19",
+          "pest": "",
+          "plan_type": "targeted_block",
+          "rank": "",
+          "row_type": "total",
+          "sorties": "2",
+          "swath_m": "43.78",
+          "total_length_m": "4089.0",
+          "week_index": "22"
+        }
+      ]
     }
   ]
 }

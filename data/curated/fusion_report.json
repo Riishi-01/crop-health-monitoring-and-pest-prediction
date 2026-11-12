@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "rows": 858500,
+  "weight": 0.5,
+  "fields_ranked": 55193,
+  "districts": [
+    "warangal"
+  ],
+  "pests": [
+    "jassid",
+    "thrips"
+  ],
+  "weeks": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22
+  ],
+  "the advisory week -> the composite window": {
+    "I": 0,
+    "II": 0,
+    "III": 1,
+    "IV": 1,
+    "IX": 1,
+    "V": 1,
+    "VI": 1,
+    "VII": 1,
+    "VIII": 1,
+    "X": 1,
+    "XI": 7,
+    "XII": 7,
+    "XIII": 7,
+    "XIV": 7,
+    "XIX": 12,
+    "XV": 7,
+    "XVI": 10,
+    "XVII": 11,
+    "XVIII": 12,
+    "XX": 13,
+    "XXI": 14,
+    "XXII": 14
+  },
+  "the window's age in days": {
+    "I": 7,
+    "II": 14,
+    "III": 11,
+    "IV": 18,
+    "IX": 53,
+    "V": 25,
+    "VI": 32,
+    "VII": 39,
+    "VIII": 46,
+    "X": 60,
+    "XI": 7,
+    "XII": 14,
+    "XIII": 21,
+    "XIV": 28,
+    "XIX": 13,
+    "XV": 35,
+    "XVI": 12,
+    "XVII": 9,
+    "XVIII": 6,
+    "XX": 10,
+    "XXI": 7,
+    "XXII": 14
+  },
+  "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_ranking.parquet",
+  "generated_utc": "2026-11-12T11:32:55Z",
+  "the weight sensitivity": {
+    "ok": true,
+    "weights": {
+      "0.3": {
+        "weight": 0.3,
+        "spearman_rho_vs_w0.5": 1.0,
+        "top_decile_overlap_vs_w0.5": 1.0
+      },
+      "0.4": {
+        "weight": 0.4,
+        "spearman_rho_vs_w0.5": 1.0,
+        "top_decile_overlap_vs_w0.5": 1.0
+      },
+      "0.5": {
+        "weight": 0.5,
+        "spearman_rho_vs_w0.5": 1.0,
+        "top_decile_overlap_vs_w0.5": 1.0
+      },
+      "0.6": {
+        "weight": 0.6,
+        "spearman_rho_vs_w0.5": 1.0,
+        "top_decile_overlap_vs_w0.5": 1.0
+      },
+      "0.7": {
+        "weight": 0.7,
+        "spearman_rho_vs_w0.5": 1.0,
+        "top_decile_overlap_vs_w0.5": 1.0
+      }
+    },
+    "note": "the ordering is compared within (district, pest, week); the reference is the w = 0.5 ordering. The district risk is a **district** quantity, so it is constant across a district's fields and the weight cannot change the ordering within a district: the field order is the residual percentile's. The weight would matter only for a cross-district comparison, which the ranking deliberately never does."
+  },
+  "the method": "score = w * the district's above-ETL probability + (1 - w) * the field's within-district percentile of the candidate biotic residual. The residual is the field's NDVI in the composite window minus the district's median NDVI in the same window. The combination is a HEURISTIC: it is a ranking rule, not a model, and it is labelled as one wherever it is published.",
+  "the label type": "the district risk is the per-pest model's probability, and the model's labels are the advisory's own above-ETL statements - weak supervision, not crop-level ground truth"
+}
