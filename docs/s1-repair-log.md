@@ -175,3 +175,25 @@ version.
 
 The memory guard's declaration was raised from 2.0 GB to the measured 2.4 GB: a
 declaration that is lower than the measurement is not a declaration.
+
+---
+
+## The three decisions, taken (2026-11-12)
+
+| # | Decision | Taken |
+|---|---|---|
+| **D1** | the minimum parcel area | **Report at both floors, retain at 0.1 ha.** The published layer keeps every component >= 0.1 ha (55 193 components, 80 707 ha) and the statistics are published at 0.5 ha (18 323 components, 72 228 ha) and at 1.0 ha (9 947 components, 66 402 ha) side by side. A hard 1 ha floor would discard most real farms: 68.65 % of the official Telangana holdings are smaller than 1 ha |
+| **D2** | the download cap | **Keep the 12 GiB cap.** The ledger stands at 10.68 GiB used and 1.32 GiB remaining; the cap was never raised, and the imagery's internal ceiling was re-allocated (11.0 -> 11.7 GiB) inside it, because the advisory and auxiliary corpora cost 0.27 GiB rather than the 0.8 GiB they had been allocated |
+| **D3** | Sentinel-1 | **Deferred.** Access is verified (53 GRD scenes, descending orbit, VV+VH), but the GRD->sigma0 chain is a separate workstream with its own budget, and the optical pipeline is only now repaired and independently validated |
+
+---
+
+## What is still open
+
+| | |
+|---|---|
+| the crop split | the classification separates the crops at a silhouette of 0.24 and does **not** reproduce the official areas. The cropland *extent* is validated independently; the split is not. Sentinel-1 is the discriminator the optical bands cannot provide |
+| the official anchor's vintage | both anchors are published (the IPASS profile 2016-17 and the DES 2024-25 report). The 2024-25 figures are the more relevant comparison for a 2026 layer |
+| nine advisories | nine of the CICR advisories live on a host that no longer answers (`cicr.ankhub.in`); they are recorded as failures rather than guessed |
+| the meteorology | Open-Meteo's archive refuses the November chunk (it is past the archive's end); the POWER series covers to 10 November |
+| ground truth | there is **none** in the project: no crop-level labels exist, so the classification is unsupervised and every accuracy claim is against an independent *extent* map, not against field truth |
