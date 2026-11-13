@@ -9,6 +9,11 @@
       "from_bytes": 27917287424,
       "to_bytes": 60129542144,
       "when": "2026-11-13T17:10:38Z"
+    },
+    {
+      "from_bytes": 60129542144,
+      "to_bytes": 23622320128,
+      "when": "2026-11-13T18:16:52Z"
     }
   ],
   "categories": {
@@ -21,14 +26,17 @@
       "files": 180
     },
     "satellite": {
-      "bytes": 11040103129,
-      "files": 48
+      "bytes": 21345770201,
+      "files": 84
     }
   },
   "reserved": {
     "advisories": {},
     "auxiliary": {},
-    "satellite": {}
+    "satellite": {
+      "window:karimnagar:p2:12": 190840832,
+      "window:mahabubnagar:p2:14": 100663296
+    }
   },
-  "total_bytes": 60129542144
+  "total_bytes": 23622320128
 }

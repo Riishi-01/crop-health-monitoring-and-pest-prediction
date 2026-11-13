@@ -87,24 +87,26 @@ def test_the_ledger_is_persistent_across_instances(tmp_path: Path) -> None:
     assert second.remaining == 600
 
 
-def test_the_default_cap_is_fifty_six_gib() -> None:
-    """The cap was raised on 2026-11-13 (the author's decision, option C1).
+def test_the_default_cap_is_twenty_two_gib() -> None:
+    """The cap's 2026-11-13 history: 12 -> 26 -> 56 -> 22 GiB, all in one day.
 
-    It was 12 GiB from the start and was never raised; the five remaining tiered
-    districts' **measured** batch plans cost 40.39 GiB (karimnagar 3.84, mahabubnagar
-    6.44, adilabad 7.92, khammam 8.83, wardha 13.36) on top of Warangal's 10.28 GiB,
-    so the decision was to raise the cap to 56 GiB rather than thin the acquisition.
-    An interim 26 GiB raise was set on the stale 2.7-GiB-per-district estimate and
-    corrected the same day once the plans were measured. This test exists so the
-    raise is deliberate and never accidental.
+    The author first took option C1 (raise the cap, acquire the five remaining
+    districts): 26 GiB on a stale estimate, 56 GiB once the measured batch plans put
+    the need at 40.39 GiB. The acquisition charged 9.60 GiB (karimnagar complete,
+    mahabubnagar phase 1 complete and part of phase 2) before the author stopped it —
+    **the AOI is Warangal only**. The cap is now 22 GiB: the 20.55 GiB actually spent
+    plus the ~1.4 GiB of incidental headroom the original cap carried, so the
+    mechanical enforcement itself refuses any further other-district read. The spent
+    bytes stay spent — the downloads really happened. This test exists so every value
+    the cap has held is deliberate and recorded.
     """
-    assert DEFAULT_TOTAL_BYTES == 56 * 1024**3
+    assert DEFAULT_TOTAL_BYTES == 22 * 1024**3
 
 
 def test_the_real_ledger_reports_its_categories(tmp_path: Path) -> None:
     b = Budget(path=tmp_path / "budget.json")
     report = b.report()
-    assert report["total_bytes"] == 56 * 1024**3
+    assert report["total_bytes"] == 22 * 1024**3
     assert "satellite" in report["categories"] or report["categories"] == {}
     assert json.dumps(report)  # serialisable
 

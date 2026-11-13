@@ -270,7 +270,7 @@ empty** rather than contaminated.
 | | |
 |---|---|
 | the transfer that actually crossed the wire | **2.551 GiB** (measured from the `Content-Range` of every response) |
-| the byte ledger | 10.68 GiB spent on Warangal; the cap was **raised to 56 GiB on 2026-11-13** (the author's decision, option C1) because the five remaining districts' measured batch plans cost 40.39 GiB more — the raise and its reason are recorded in the ledger's cap history |
+| the byte ledger | 20.55 GiB spent: 10.68 on Warangal, 9.60 on the five-district acquisition the author started and then stopped on 2026-11-13 (**the AOI is Warangal only**); the cap is 22 GiB and every step of its 12 → 26 → 56 → 22 GiB history is timestamped in the ledger's `cap_history` |
 | the composite verification (an independent direct read) | **median abs-diff = 0.00000000** over 35 866 045 pixels |
 | the delineation | 55 193 components, **80 707 ha**, every polygon inside the district polygon, no duplicates |
 | the delineation stage | 604 s, a **peak resident set of 2.78 GiB** (measured with `/usr/bin/time -l`) |

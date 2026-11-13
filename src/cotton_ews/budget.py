@@ -20,34 +20,31 @@ MIB = 1024**2
 
 #: The hard cap for the whole goal, in bytes. Overridable with ``COTTON_BUDGET_BYTES``.
 #:
-#: **Raised on 2026-11-13 (the author's decision, option C1)** from the original
-#: 12 GiB. Warangal consumed 10.28 GiB of imagery (both phases); the five remaining
-#: tiered districts cost about 2.7 GiB each at the same two-phase acquisition, so 12
-#: GiB could not hold them (10.68 used + 13.5 needed > 12). The new cap is 26 GiB —
-#: 24.2 GiB of need plus headroom for the re-requests a resumed run makes. Nothing
-#: was deleted: the ledger records what was spent, and the spent bytes stay spent.
-#:
-#: **Raised again the same day, 26 -> 56 GiB, on the measured plans.** The 2.7 GiB
-#: per district above was the stale estimate; the batch plans built from the live
-#: scene indexes measure the true reservations (the ledger charges the reservation,
-#: the uncompressed upper bound): karimnagar 3.84, mahabubnagar 6.44, adilabad 7.92,
-#: khammam 8.83, wardha 13.36 = **40.39 GiB**, on top of the 10.28 GiB Warangal
-#: already charged - 50.67 GiB of satellite, plus the 0.8 GiB the advisory and
-#: auxiliary categories are allocated and headroom for re-reads a resumed run makes.
-#: The cap history in ``data/state/budget.json`` records both raises.
-DEFAULT_TOTAL_BYTES = 56 * GIB
+#: **The history of 2026-11-13, in one place.** The original cap was 12 GiB and was
+#: never raised; Warangal (both band phases) charged 10.28 GiB of imagery against it.
+#: The author then took option C1 — raise the cap and acquire the five remaining
+#: districts — first to 26 GiB on a stale per-district estimate, then to 56 GiB once
+#: the batch plans measured the true need (40.39 GiB). The acquisition ran and charged
+#: 9.60 GiB (karimnagar complete, both phases; mahabubnagar phase 1 complete and part
+#: of phase 2) before **the author stopped it: the AOI is Warangal only**. The cap was
+#: then set to 22 GiB — the 20.55 GiB actually spent, plus the ~1.4 GiB of incidental
+#: headroom the original cap carried — so the mechanical enforcement itself refuses
+#: any further other-district read. The spent bytes stay spent (the downloads really
+#: happened), the ledger's ``cap_history`` records every step, and the out-of-scope
+#: composites stay on disk, untracked and unpublished.
+DEFAULT_TOTAL_BYTES = 22 * GIB
 
 #: Per-category ceilings. The satellite imagery category is the interesting one: the
 #: allocation there is deliberately smaller than the budget so that the advisory corpus
 #: and the auxiliary layers always fit, and so that a little headroom remains.
 #:
 #: The imagery ceiling tracks the cap: the cap minus the 0.5 + 0.3 GiB the other two
-#: categories are allocated. When the cap was 12 GiB this was 11.7 GiB; the raises took
-#: it to 25.2 and then 55.2 GiB. The **global cap is still enforced mechanically** —
-#: only its value changed.
+#: categories are allocated. It was 11.7 GiB under the original 12 GiB cap, 25.2 and
+#: 55.2 GiB under the two raises, and is 21.2 GiB now. The **global cap is still
+#: enforced mechanically** — only its value changed.
 DEFAULT_CATEGORY_LIMITS = {
     "advisories": 0.5 * GIB,
-    "satellite": 55.2 * GIB,
+    "satellite": 21.2 * GIB,
     "auxiliary": 0.3 * GIB,
 }
 

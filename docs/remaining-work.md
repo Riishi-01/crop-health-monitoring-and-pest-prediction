@@ -11,8 +11,7 @@ The plan (as of 2026-11-12):
 
 | | |
 |---|---|
-| **now** | the acquisition of the five districts (option C1 — the cap is raised to 56 GiB, the plans are measured at 40.39 GiB, the download is resumable) |
-| **then** | the per-district pipeline for each new district: composite → spatial → features → model → fusion → plan → publish |
+| **now** | nothing is open in the build: the AOI is **Warangal only**, the dashboard, the model and the M-6 residual are done, and the five-district acquisition was taken and then stopped by the author (see C) |
 | **open** | the districts the advisory does not write about (D2); the artefacts the contract lists but the build does not produce (D4) |
 
 ---
@@ -48,28 +47,29 @@ The plan (as of 2026-11-12):
 
 ## C · The other five districts — and the budget
 
-**Resolved on 2026-11-13: option C1 — the cap is raised, the districts are acquired.**
+**Resolved on 2026-11-13, then reversed the same day: the AOI is Warangal only.**
 
-The five remaining tiered districts' **measured** batch plans (built from the live scene
-indexes after the decision) cost, in ledger charges — the reservation, an uncompressed
-upper bound:
+The author first took option C1 — raise the cap and acquire the five districts. The
+scene indexes were built (1 445 scenes) and the batch plans measured the true ledger
+charge: karimnagar 3.84, mahabubnagar 6.44, adilabad 7.92, khammam 8.83, wardha 13.36
+— **40.39 GiB** together. The cap went 12 → 26 (a stale estimate) → 56 GiB (the
+measured need), and the acquisition ran: **karimnagar completed both phases,
+mahabubnagar completed phase 1 and part of phase 2, charging 9.60 GiB**, before the
+author stopped it — **the AOI is Warangal only**.
 
-| district | phase 1 (red, nir, scl) | phase 2 (rededge1, swir22) | total |
-|---|---|---|---|
-| karimnagar | 3.109 GiB | 0.731 GiB | 3.84 GiB |
-| mahabubnagar | 5.213 GiB | 1.227 GiB | 6.44 GiB |
-| adilabad | 6.408 GiB | 1.508 GiB | 7.92 GiB |
-| khammam | 7.151 GiB | 1.683 GiB | 8.83 GiB |
-| wardha | 10.816 GiB | 2.545 GiB | 13.36 GiB |
-| **together** | | | **40.39 GiB** |
+The standing state:
 
-On top of Warangal's 10.28 GiB of satellite charge, the need is 50.67 GiB; the cap went
-12 → 26 → 56 GiB (the interim 26 was set on the stale "2.7 GiB each" estimate and
-corrected the same day, once the plans were measured). **Nothing was deleted** — the
-ledger records what was spent, the spent bytes stay spent, and the raises are in the
-ledger's cap history (`data/state/budget.json`) with their timestamps. Every district's
-unfunded windows are the monsoon hole (8–9), the same gap Warangal has — published as a
-gap, not filled.
+- the cap is **22 GiB** — the 20.55 GiB actually spent plus the ~1.4 GiB of incidental
+  headroom the original cap carried — so the mechanical enforcement itself refuses any
+  further other-district read;
+- the **charges stand**: the downloads really happened, the spent bytes stay spent, and
+  the ledger's `cap_history` records every step with its timestamp;
+- the partial composites (`data/raw/composite/karimnagar`, `…/mahabubnagar`) and the
+  five districts' scene indexes **stay on disk, untracked and unpublished** — nothing
+  was deleted, but nothing outside Warangal enters the curated layer, the model or the
+  dashboard;
+- the five districts remain in the "no satellite layer in this build" state the
+  dashboard already shows, honestly.
 
 ---
 
