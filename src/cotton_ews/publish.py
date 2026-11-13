@@ -593,7 +593,8 @@ def build_bundle() -> dict:
         "model_metrics": model_metrics,
         "district_risk": [
             {"district": r.get("district_slug"), "pest": r.get("pest"),
-             "week": r.get("week_index"), "issue": r.get("issue_id"),
+             "week": int(r.get("week_index")) if r.get("week_index") not in (None, "") else r.get("week_index"),
+             "issue": r.get("issue_id"),
              "risk": _num(r.get("risk")), "observed": r.get("above_etl_observed"),
              "record": r.get("advisory_record_id")}
             for r in risk
