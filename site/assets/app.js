@@ -105,7 +105,8 @@
       var rows = DATA.district_risk || [];
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
-        if (r.district === district && r.pest === pest && r.week === week) return r;
+        if (r.district === district && r.pest === pest &&
+            (r.week === week || Number(r.week) === Number(week))) return r;
       }
       return null;
     },

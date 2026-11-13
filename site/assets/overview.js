@@ -300,11 +300,39 @@
     host.appendChild(wrap);
   }
 
+  /* ------------------------------------------------------------------ the kpi row */
+  function kpiRow() {
+    var wrap = document.createElement("div");
+    wrap.className = "kpi-row";
+    var state = App.state;
+    var risk = App.risk(state.district, state.pest, state.week);
+    var visit = App.visitSet();
+    var visitN = Object.keys(visit).filter(function (k) { return k !== "__key"; }).length;
+    var q = (DATA.window_quality || []).filter(function (w) { return w.window === state.window; })[0];
+    var clear = q ? (q.clear_fraction * 100).toFixed(0) + " % clear" : "—";
+    var kpis = [
+      { v: risk ? num(risk.risk, 3) : "—", l: "P(above ETL) · " + state.pest.replace(/_/g, " ") },
+      { v: visitN, l: "fields in the visit set" },
+      { v: (App.fields.length || 0).toLocaleString("en-IN"), l: "fields mapped" },
+      { v: clear, l: "window " + state.window + " · " + state.week + " advisory week" }
+    ];
+    kpis.forEach(function (k) {
+      var cell = document.createElement("div");
+      cell.className = "kpi";
+      cell.innerHTML = '<span class="kpi__value">' + k.v + "</span>" +
+        '<span class="kpi__label">' + k.l + "</span>";
+      wrap.appendChild(cell);
+    });
+    return wrap;
+  }
+
   /* ------------------------------------------------------------------ the view */
   function render() {
     var host = document.getElementById("overview");
     if (!host) return;
     host.innerHTML = "";
+
+    host.appendChild(kpiRow());
 
     var head = document.createElement("p");
     head.className = "panel__note";
