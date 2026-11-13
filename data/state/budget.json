@@ -1,4 +1,16 @@
 {
+  "cap_history": [
+    {
+      "from_bytes": 12884901888,
+      "to_bytes": 27917287424,
+      "when": "2026-11-13T16:51:23Z"
+    },
+    {
+      "from_bytes": 27917287424,
+      "to_bytes": 60129542144,
+      "when": "2026-11-13T17:10:38Z"
+    }
+  ],
   "categories": {
     "advisories": {
       "bytes": 245147188,
@@ -18,5 +30,5 @@
     "auxiliary": {},
     "satellite": {}
   },
-  "total_bytes": 12884901888
+  "total_bytes": 60129542144
 }

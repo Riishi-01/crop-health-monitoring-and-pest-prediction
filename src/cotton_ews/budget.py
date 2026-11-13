@@ -19,20 +19,35 @@ GIB = 1024**3
 MIB = 1024**2
 
 #: The hard cap for the whole goal, in bytes. Overridable with ``COTTON_BUDGET_BYTES``.
-DEFAULT_TOTAL_BYTES = 12 * GIB
+#:
+#: **Raised on 2026-11-13 (the author's decision, option C1)** from the original
+#: 12 GiB. Warangal consumed 10.28 GiB of imagery (both phases); the five remaining
+#: tiered districts cost about 2.7 GiB each at the same two-phase acquisition, so 12
+#: GiB could not hold them (10.68 used + 13.5 needed > 12). The new cap is 26 GiB —
+#: 24.2 GiB of need plus headroom for the re-requests a resumed run makes. Nothing
+#: was deleted: the ledger records what was spent, and the spent bytes stay spent.
+#:
+#: **Raised again the same day, 26 -> 56 GiB, on the measured plans.** The 2.7 GiB
+#: per district above was the stale estimate; the batch plans built from the live
+#: scene indexes measure the true reservations (the ledger charges the reservation,
+#: the uncompressed upper bound): karimnagar 3.84, mahabubnagar 6.44, adilabad 7.92,
+#: khammam 8.83, wardha 13.36 = **40.39 GiB**, on top of the 10.28 GiB Warangal
+#: already charged - 50.67 GiB of satellite, plus the 0.8 GiB the advisory and
+#: auxiliary categories are allocated and headroom for re-reads a resumed run makes.
+#: The cap history in ``data/state/budget.json`` records both raises.
+DEFAULT_TOTAL_BYTES = 56 * GIB
 
 #: Per-category ceilings. The satellite imagery category is the interesting one: the
 #: allocation there is deliberately smaller than the budget so that the advisory corpus
 #: and the auxiliary layers always fit, and so that a little headroom remains.
 #:
-#: The imagery ceiling is the **whole cap minus what the other categories have spent**
-#: (0.5 + 0.3 GiB of allocations, of which 0.27 GiB was used), rounded down. The **total
-#: cap is unchanged**: it is still 12 GiB, and it is still enforced mechanically. Only
-#: the internal split changed, because the advisory and auxiliary corpora turned out to
-#: cost a quarter of a gigabyte rather than the eight tenths they were allocated.
+#: The imagery ceiling tracks the cap: the cap minus the 0.5 + 0.3 GiB the other two
+#: categories are allocated. When the cap was 12 GiB this was 11.7 GiB; the raises took
+#: it to 25.2 and then 55.2 GiB. The **global cap is still enforced mechanically** —
+#: only its value changed.
 DEFAULT_CATEGORY_LIMITS = {
     "advisories": 0.5 * GIB,
-    "satellite": 11.7 * GIB,
+    "satellite": 55.2 * GIB,
     "auxiliary": 0.3 * GIB,
 }
 
@@ -46,6 +61,11 @@ def _env_total_bytes() -> int:
         except ValueError:
             pass
     return DEFAULT_TOTAL_BYTES
+
+
+def _utcnow() -> str:
+    from .paths import utcnow
+    return utcnow()
 
 
 @dataclass
@@ -78,7 +98,13 @@ class Budget:
             self._state = self._read()
             self._state.setdefault("categories", {})
             self._state.setdefault("reserved", {})
-            # the cap may have been raised between runs; always honour the current one
+            # the cap may have been raised between runs; always honour the current one,
+            # and record the change in the ledger so the raise is auditable, not silent
+            previous = int(self._state.get("total_bytes") or 0)
+            if previous and previous != self.total_bytes:
+                history = self._state.setdefault("cap_history", [])
+                history.append({"from_bytes": previous, "to_bytes": self.total_bytes,
+                                "when": _utcnow()})
             self._state["total_bytes"] = self.total_bytes
             self._save()
 

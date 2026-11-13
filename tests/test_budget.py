@@ -87,13 +87,44 @@ def test_the_ledger_is_persistent_across_instances(tmp_path: Path) -> None:
     assert second.remaining == 600
 
 
-def test_the_default_cap_is_twelve_gib() -> None:
-    assert DEFAULT_TOTAL_BYTES == 12 * 1024**3
+def test_the_default_cap_is_fifty_six_gib() -> None:
+    """The cap was raised on 2026-11-13 (the author's decision, option C1).
+
+    It was 12 GiB from the start and was never raised; the five remaining tiered
+    districts' **measured** batch plans cost 40.39 GiB (karimnagar 3.84, mahabubnagar
+    6.44, adilabad 7.92, khammam 8.83, wardha 13.36) on top of Warangal's 10.28 GiB,
+    so the decision was to raise the cap to 56 GiB rather than thin the acquisition.
+    An interim 26 GiB raise was set on the stale 2.7-GiB-per-district estimate and
+    corrected the same day once the plans were measured. This test exists so the
+    raise is deliberate and never accidental.
+    """
+    assert DEFAULT_TOTAL_BYTES == 56 * 1024**3
 
 
 def test_the_real_ledger_reports_its_categories(tmp_path: Path) -> None:
     b = Budget(path=tmp_path / "budget.json")
     report = b.report()
-    assert report["total_bytes"] == 12 * 1024**3
+    assert report["total_bytes"] == 56 * 1024**3
     assert "satellite" in report["categories"] or report["categories"] == {}
     assert json.dumps(report)  # serialisable
+
+
+def test_a_raised_cap_is_recorded_in_the_ledger(tmp_path: Path) -> None:
+    """Raising the cap between runs is a decision, not a silent change.
+
+    The ledger is the audit trail of what was spent; a cap change that leaves no
+    trace in it could not be distinguished from an accident.
+    """
+    path = tmp_path / "budget.json"
+    first = Budget(path=path, total_bytes=1000)
+    first.commit(400, "satellite", "k1")
+    second = Budget(path=path, total_bytes=2000)
+    history = second._state.get("cap_history") or []
+    assert len(history) == 1, "the cap raise left no trace in the ledger"
+    assert history[0]["from_bytes"] == 1000 and history[0]["to_bytes"] == 2000
+    assert history[0]["when"]
+    # the spent bytes survive the raise — nothing is deleted or rebased
+    assert second.fetched == 400
+    # and a second load records no further change
+    third = Budget(path=path, total_bytes=2000)
+    assert len(third._state.get("cap_history") or []) == 1

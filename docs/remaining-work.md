@@ -11,10 +11,9 @@ The plan (as of 2026-11-12):
 
 | | |
 |---|---|
-| **now** | the dashboard: the payload, the filters, the overview, the mechanism chart, the validation detail, the provenance |
-| **next** | the rest of Warangal: the water-variance residual, the field features, the map's layers |
-| **then** | the other five districts — which do **not** fit in the byte budget |
-| **open** | the two decisions only the author can take: the budget for the other districts, and the districts the advisory does not write about |
+| **now** | the acquisition of the five districts (option C1 — the cap is raised to 56 GiB, the plans are measured at 40.39 GiB, the download is resumable) |
+| **then** | the per-district pipeline for each new district: composite → spatial → features → model → fusion → plan → publish |
+| **open** | the districts the advisory does not write about (D2); the artefacts the contract lists but the build does not produce (D4) |
 
 ---
 
@@ -49,17 +48,28 @@ The plan (as of 2026-11-12):
 
 ## C · The other five districts — and the budget
 
-The five remaining tiered districts need about **2.7 GiB each**; **1.32 GiB** is left of
-the 12 GiB cap. **They do not fit.** Three ways out, and only the author can choose:
+**Resolved on 2026-11-13: option C1 — the cap is raised, the districts are acquired.**
 
-| option | what it costs | what it buys |
-|---|---|---|
-| **C1** | raise the cap | the five districts, at ~13.5 GiB in total. The cap was set as a hard constraint and has never been raised |
-| **C2** | a cheaper acquisition: the COG collection, a per-window scene cap, or the phase-1 bands only | two or three districts, with a thinner layer (no phase-2 red-edge, so **no residual** — see B1) |
-| **C3** | Sentinel-1 SAR for the monsoon | a cloud-proof layer, but a different product and a new delineation; the SRS defers it (D3) |
+The five remaining tiered districts' **measured** batch plans (built from the live scene
+indexes after the decision) cost, in ledger charges — the reservation, an uncompressed
+upper bound:
 
-Until one of them is chosen, the five districts stay in the "no satellite layer in this
-build" state the dashboard already shows, and the model and the plan stay Warangal-only.
+| district | phase 1 (red, nir, scl) | phase 2 (rededge1, swir22) | total |
+|---|---|---|---|
+| karimnagar | 3.109 GiB | 0.731 GiB | 3.84 GiB |
+| mahabubnagar | 5.213 GiB | 1.227 GiB | 6.44 GiB |
+| adilabad | 6.408 GiB | 1.508 GiB | 7.92 GiB |
+| khammam | 7.151 GiB | 1.683 GiB | 8.83 GiB |
+| wardha | 10.816 GiB | 2.545 GiB | 13.36 GiB |
+| **together** | | | **40.39 GiB** |
+
+On top of Warangal's 10.28 GiB of satellite charge, the need is 50.67 GiB; the cap went
+12 → 26 → 56 GiB (the interim 26 was set on the stale "2.7 GiB each" estimate and
+corrected the same day, once the plans were measured). **Nothing was deleted** — the
+ledger records what was spent, the spent bytes stay spent, and the raises are in the
+ledger's cap history (`data/state/budget.json`) with their timestamps. Every district's
+unfunded windows are the monsoon hole (8–9), the same gap Warangal has — published as a
+gap, not filled.
 
 ---
 
