@@ -150,6 +150,51 @@
     html += "</ul>";
 
     html += modelDetail();
+
+    /* --- the water model (M-6): the removal step behind the residual layer */
+    var water = DATA.water || {};
+    var wm = water["the model"] || {};
+    if (wm["the rows"] !== undefined) {
+      html += "<h3>The water model (M-6)</h3>";
+      html += "<p>A random forest predicts each field's NDVI anomaly from the " +
+        "water-responsive bands; what is left over is the <b>candidate biotic " +
+        "residual</b> the map offers as a layer. It is a removal step, and the " +
+        "out-of-bag score says how much to trust it.</p>";
+      var oob = wm["the out-of-bag score"];
+      html += "<p><b>Explained variance in-sample:</b> " +
+        num(wm["the explained variance fraction (R²)"], 3) +
+        " · <b>out-of-bag:</b> " + (oob === null ? "—" : num(oob, 3)) +
+        (oob !== null && Math.abs(oob) < 0.1
+          ? " — <b>near zero</b>, so the in-sample fit is memorisation: the residual " +
+            "is 'the anomaly minus what the water bands explain in-sample', not a " +
+            "validated decomposition. The fused ranking therefore consumes the plain " +
+            "anomaly, and the residual is published as a layer with this caveat."
+          : "") + "</p>";
+      var imps = wm["the feature importances"] || [];
+      if (imps.length) {
+        html += table(["the feature", "its importance"], imps.map(function (d) {
+          return [d.feature, num(d.importance, 3)];
+        }));
+      }
+      var cov = water["the coverage"] || {};
+      if (cov.rows) {
+        html += "<p><b>Coverage:</b> " + num(cov.with_residual) + " of " + num(cov.rows) +
+          " published (field, window) rows carry a residual (" +
+          pct(cov.with_residual / cov.rows, 0) + ") — the phase-2 red-edge and SWIR " +
+          "bands have gaps, and a row without them is published without a residual " +
+          "rather than with a filled one.</p>";
+      }
+      var missing = wm["the features the engine names that are NOT here"] || {};
+      var missKeys = Object.keys(missing);
+      if (missKeys.length) {
+        html += "<p><b>The engine's features that are not computed:</b><ul>";
+        missKeys.forEach(function (k) {
+          html += "<li><b>" + esc(k) + "</b> — " + esc(missing[k]) + "</li>";
+        });
+        html += "</ul></p>";
+      }
+    }
+
     html += "</div>";
     return html;
   }

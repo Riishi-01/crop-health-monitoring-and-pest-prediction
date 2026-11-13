@@ -20,7 +20,22 @@
     { key: "peak_ndvi", label: "Peak NDVI", align: "right", get: function (f) { return f.peak_ndvi; } },
     { key: "sos_doy", label: "SOS (day)", align: "right", get: function (f) { return f.sos_doy; } },
     { key: "gsl_days", label: "GSL (d)", align: "right", get: function (f) { return f.gsl_days; } },
-    { key: "n_windows_above", label: "Windows above", align: "right", get: function (f) { return f.n_windows_above; } }
+    { key: "n_windows_above", label: "Windows above", align: "right", get: function (f) { return f.n_windows_above; } },
+    /* the ranking's columns, for the selected (pest, week). Only the visit set — the
+     * top ten — carries them, because only the visit set is published; every other
+     * field shows an em dash rather than a zero. */
+    { key: "rank", label: "Rank", align: "right",
+      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.rank : null; },
+      csv: function (f) { var r = App.visitSet()[f.id]; return r ? r.rank : ""; } },
+    { key: "ranking_residual", label: "Residual (ranked)", align: "right",
+      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.residual : null; },
+      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.residual !== null ? r.residual : ""; } },
+    { key: "district_risk", label: "District risk", align: "right",
+      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.risk : null; },
+      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.risk !== null ? r.risk : ""; } },
+    { key: "fused", label: "Fused score", align: "right",
+      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.score : null; },
+      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.score !== null ? r.score : ""; } }
   ];
 
   function filtered() {
@@ -54,6 +69,8 @@
     if (v === null || v === undefined) return "—";
     if (col.key === "area_ha") return Number(v).toFixed(2);
     if (col.key === "peak_ndvi") return Number(v).toFixed(3);
+    if (col.key === "ranking_residual" || col.key === "fused" ||
+        col.key === "district_risk") return Number(v).toFixed(3);
     if (col.key === "crop_class") {
       return '<span class="swatch" style="background:' + cropColor(f.crop_class) + '"></span>' + v;
     }
@@ -125,11 +142,15 @@
         ? "showing the first " + MAX_ROWS + " of " + rows.length.toLocaleString("en-IN") +
           " matching fields — refine the filter, or export the CSV for the whole set"
         : rows.length.toLocaleString("en-IN") + " fields");
+      parts.push("rank · residual (ranked) · district risk · fused score belong to " +
+        "<b>" + state.pest.replace(/_/g, " ") + "</b> in advisory week <b>" +
+        state.week + "</b>, and only the visit set — the top ten — carries them: " +
+        "every other field shows an em dash");
       if (state.selected && !shown.some(function (f) { return f.id === state.selected; })) {
         parts.push("the selected field " + state.selected +
           " is outside this view — sort or filter to bring it into view");
       }
-      note.textContent = parts.join(" · ");
+      note.innerHTML = parts.join(" · ");
     }
   }
 

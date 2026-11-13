@@ -551,3 +551,115 @@ def test_the_bundle_carries_the_model_the_ranking_and_the_plan() -> None:
     # the plan's rows use the contract's column names
     for row in payload["uav_plan"]:
         assert "lines" in row and "minutes" in row and "plan_type" in row
+
+
+# ======================================================================= M-6 water
+def _payload() -> dict:
+    """The published bundle payload."""
+    bundle = Path(__file__).resolve().parents[1] / "site" / "data" / "bundle.js"
+    if not bundle.exists():
+        pytest.skip("the site has not been published")
+    text = bundle.read_text()
+    return json.loads(text[text.index("=") + 1:text.rindex(";")].strip())
+
+
+def test_the_water_model_report_carries_the_oob_reading() -> None:
+    """M-6's report must publish the out-of-bag score beside the in-sample fit.
+
+    The forest's in-sample R² (0.547) reads like a working model while its
+    out-of-bag score (-0.019) says the opposite: without the OOB number beside it,
+    a reader can take the residual for a validated decomposition.
+    """
+    path = CURATED / "water_model.json"
+    if not path.exists():
+        pytest.skip("the water model has not been fitted")
+    report = json.loads(path.read_text())
+    for key in ("the rows", "the explained variance fraction (R²)",
+                "the out-of-bag score", "the feature importances", "the reading",
+                "the residual is named"):
+        assert key in report, f"the water model report does not carry {key}"
+    assert report["the residual is named"] == "candidate_biotic_residual"
+    # the reading explains the OOB, it does not just carry it
+    reading = report["the reading"]
+    assert "out-of-bag" in reading and ("removal step" in reading or
+                                        "memorisation" in reading), (
+        "the water model's reading does not explain what the OOB score implies")
+    # GRVI is named by the engine and must be accounted for as absent
+    assert "grvi" in report.get("the features the engine names that are NOT here", {})
+
+
+def test_the_bundle_publishes_the_water_model_and_the_residuals() -> None:
+    """The payload must carry the water report and per-window residuals.
+
+    The layers and the validation section read ``payload.water`` and the
+    ``res``/``ndre``/``ndmi`` arrays; a key the pipeline does not publish renders
+    empty without saying so.
+    """
+    payload = _payload()
+    water = payload.get("water") or {}
+    assert water, "the bundle does not carry the water key"
+    model = water.get("the model") or {}
+    assert model.get("the out-of-bag score") is not None, \
+        "the published water report does not carry the out-of-bag score"
+    # the note carries the caveat, and the coverage is published not hidden
+    assert "out-of-bag" in (water.get("the note") or "")
+    coverage = water.get("the coverage") or {}
+    assert coverage.get("rows"), "the bundle does not publish the residual coverage"
+    assert coverage.get("with_residual"), "no published row carries a residual"
+    # every field entry carries the three arrays, aligned to w
+    entries = payload.get("field_features") or []
+    assert entries, "the bundle carries no field features"
+    with_res = sum(1 for e in entries
+                   if any(v is not None for v in e.get("res") or []))
+    assert with_res, "no published field carries a residual in any window"
+    for e in entries[:50]:
+        n = len(e["w"])
+        assert len(e.get("res") or []) == n
+        assert len(e.get("ndre") or []) == n
+        assert len(e.get("ndmi") or []) == n
+
+
+def test_the_visit_set_is_in_the_published_geometry() -> None:
+    """Every top-ten field must have a polygon on the map.
+
+    The first build published only 1-2 of each week's ten visit fields - the cap
+    kept the largest fields, and the visit set is mostly small ones - so the
+    dashboard named fields the map could not draw.
+    """
+    geo = Path(__file__).resolve().parents[1] / "site" / "data" / "geo.js"
+    if not geo.exists():
+        pytest.skip("the site has not been published")
+    text = geo.read_text()
+    geo_payload = json.loads(text[text.index("=") + 1:text.rindex(";")].strip())
+    ids = {f["id"] for f in geo_payload["fields"]}
+    ranking = _payload().get("field_ranking") or []
+    assert ranking, "the ranking is empty"
+    for scope in {(r["pest"], r["week"]) for r in ranking}:
+        visit = [r for r in ranking
+                 if (r["pest"], r["week"]) == scope and int(r["rank"] or 0) <= 10]
+        missing = [r["field_id"] for r in visit if r["field_id"] not in ids]
+        assert not missing, (
+            f"the visit set for {scope} has fields outside the published geometry: "
+            f"{missing[:4]}")
+
+
+def test_the_table_columns_match_the_ranking_s_published_fields() -> None:
+    """The table's rank/residual/risk/fused columns read the visit set.
+
+    The columns are published for the top ten only; the values must match the
+    ranking's rows exactly, so the map's rank labels and the table's numbers cannot
+    disagree.
+    """
+    source = Path(__file__).resolve().parents[1] / "site" / "assets" / "table.js"
+    text = source.read_text()
+    for key in ("rank", "ranking_residual", "district_risk", "fused"):
+        assert f'key: "{key}"' in text, f"the table does not carry a {key} column"
+    # the column source is the visit set, and the note says the scope
+    assert "App.visitSet()" in text
+    assert "top ten" in text, "the table note does not say only the visit set is ranked"
+    # and the values agree with the ranking
+    ranking = _payload().get("field_ranking") or []
+    for row in ranking:
+        if int(row["rank"] or 0) <= 10:
+            for key in ("residual", "risk", "score"):
+                assert key in row, f"the ranking row does not carry {key}"

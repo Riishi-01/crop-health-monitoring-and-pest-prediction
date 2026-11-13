@@ -433,6 +433,22 @@ def build_geo() -> dict:
                    key=lambda f: -(f.get("area_ha") or 0))
     room = max(0, MAX_PUBLISHED_FIELDS - len(blocks))
     published = blocks + small[:room]
+    # the visit set is always published, whatever the cap would have kept: a dashboard
+    # that names a field the map cannot draw is not answering its own question. The
+    # union of the top-ten per (pest, week) is a few hundred small polygons.
+    visit_ids: set[str] = set()
+    ranking = _read_parquet(CURATED / "field_ranking.parquet")
+    for r in ranking:
+        if int(r.get("rank") or 0) <= 10:
+            visit_ids.add(r.get("field_id"))
+    published_ids = {f["id"] for f in published}
+    missing = sorted(visit_ids - published_ids)
+    extra: list = []
+    if missing:
+        by_id = {f["id"]: f for f in fields}
+        extra = [by_id[fid] for fid in missing if fid in by_id]
+        published = published + extra
+        published.sort(key=lambda f: f["id"])
     return {
         # the CRS identifiers are strings, as the data contract says: "EPSG:32644"
         "crs_work": f"EPSG:{WORKING_EPSG}",
@@ -442,9 +458,11 @@ def build_geo() -> dict:
         "fields": published,
         "published_cap": MAX_PUBLISHED_FIELDS,
         "published_rule": ("every contiguous cropland block, plus the largest individual fields "
-                            "up to the cap; the full layer is in the repository"),
+                            "up to the cap, plus every field of the visit set (the top ten "
+                            "per pest and week); the full layer is in the repository"),
         "fields_total": len(fields),
         "fields_published": len(published),
+        "visit_set_published": len(extra) if missing else 0,
     }
 
 
@@ -463,14 +481,46 @@ def build_bundle() -> dict:
             continue
         by_field.setdefault(fid, []).append(
             (int(r["window_index"]), _num(r["ndvi_median"]), _num(r["obs_count_median"])))
+    # the per-window spectral features (M-6): the water residual and the two indices
+    # the map offers as layers. Rows whose phase-2 bands are missing carry null, and
+    # the coverage is reported rather than hidden.
+    water_rows: dict[str, dict[int, dict]] = {}
+    coverage = {"rows": 0, "with_residual": 0, "with_indices": 0}
+    ff_path = CURATED / "field_features.csv"
+    if ff_path.exists():
+        for r in _read_csv(ff_path):
+            fid = r.get("field_id")
+            if fid not in published_ids:
+                continue
+            try:
+                w = int(r["window_index"])
+            except (TypeError, ValueError, KeyError):
+                continue
+            slot = water_rows.setdefault(fid, {})
+            entry = {}
+            for src, dst in (("water_residual", "res"), ("ndre", "ndre"), ("ndmi22", "ndmi")):
+                value = _num(r.get(src))
+                if value is not None:
+                    entry[dst] = round(value, 4)
+            coverage["rows"] += 1
+            if "res" in entry:
+                coverage["with_residual"] += 1
+            if "ndre" in entry or "ndmi" in entry:
+                coverage["with_indices"] += 1
+            if entry:
+                slot[w] = entry
     field_features = []
     for fid in sorted(by_field):
         rows = sorted(by_field[fid])
+        water = water_rows.get(fid, {})
         field_features.append({
             "id": fid,
             "w": [r[0] for r in rows],
             "ndvi": [None if r[1] is None else round(r[1], 4) for r in rows],
             "obs": [None if r[2] is None else int(r[2]) for r in rows],
+            "res": [water.get(r[0], {}).get("res") for r in rows],
+            "ndre": [water.get(r[0], {}).get("ndre") for r in rows],
+            "ndmi": [water.get(r[0], {}).get("ndmi") for r in rows],
         })
     ranking = _read_parquet(CURATED / "field_ranking.parquet")
     # Only the **visit set** is published: the fields the ranking puts in the top ten
@@ -542,6 +592,16 @@ def build_bundle() -> dict:
         "generated_utc": utcnow(),
         "field_features": field_features,
         "field_ranking": field_ranking,
+        "water": {
+            "the model": (read_json(CURATED / "water_model.json", {}) or {}),
+            "the coverage": coverage,
+            "the note": (
+                "the candidate biotic residual is the field's NDVI anomaly minus what a "
+                "random forest on the water-responsive bands explains in-sample. Read "
+                "the model's out-of-bag score first: near zero, the removal is a "
+                "removal step, not a validated decomposition, and every layer that "
+                "ramps by it carries the same caveat."),
+        },
         "uav_plan": uav_plan,
         "model_metrics": model_metrics,
         "district_risk": [

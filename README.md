@@ -101,6 +101,8 @@ make serve       # http://localhost:8000
 | `make plan` | The **budget-aware** batch plan | no |
 | `make composite` | Read, mask and composite the planned windows | yes |
 | `make spatial` | Indices, delineation, field polygons, the radiometry assertion | no |
+| `make mechanism` | The advisory's rainfall and the model's verdict, week by week | no |
+| `make water` | **M-6**: the water-variance removal — the per-field features, the forest and the candidate biotic residual | no |
 | `make publish` | `data/curated/` → `site/data/*.js` | no |
 | `make validate` | Schema-validate every artefact | no |
 | `make goal` | The goal's state, the byte budget and the task table | no |
@@ -349,7 +351,20 @@ within-district percentile of the candidate biotic residual`, computed within
 that ends before the advisory's own week began — no pixel after the observation. The
 weight's sensitivity is degenerate **by construction** and is reported as such: the
 district risk is constant across a district's fields, so within a district the order
-is the residual percentile's.
+is the residual percentile's. **The residual here is the plain anomaly** — the field's
+NDVI minus the district's median — not M-6's water-removed residual: M-6's forest does
+not generalise out of bag (OOB ≈ −0.02) and its residual covers only 13–65 % of the
+fields per window, so a percentile over it would be a percentile of a biased subset
+(`fusion_report.json` · "the residual the ranking consumes"). The M-6 residual is
+published beside the ranking — a map layer and a validation page — and the fusion
+switches to it only when M-6 is validated.
+
+**The water model (M-6)** fits a random forest to each field's NDVI anomaly from the
+water-responsive bands, and the leftover is the candidate biotic residual. Its own
+report (`data/curated/water_model.json`) carries the number to read first: the
+**out-of-bag score, −0.019** — the water bands do not predict the anomaly on fields
+the forest did not see, so the in-sample fit (R² 0.547) is memorisation. The residual
+is published with that caveat everywhere it appears.
 
 **The flight plan**, from the ten fields the ranking puts first, at the 0.1 ha floor:
 

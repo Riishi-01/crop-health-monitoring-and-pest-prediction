@@ -128,6 +128,43 @@ the CSV export, against the published payload.
 ## What is published, and what is not
 
 The payload caps the field layer at 6 000 geometries — every contiguous cropland block
-(the geometry a reader looks at) and the largest individual fields. The full layer of
-55 193 components stays in the repository as `data/curated/field_geometry.geojson` and
+(the geometry a reader looks at) and the largest individual fields — **plus the visit
+set**: the union of the top ten per (pest, week) is always published, whatever the cap
+would have kept, because a dashboard that names a field the map cannot draw is not
+answering its own question (this build publishes 6 044). The full layer of 55 193
+components stays in the repository as `data/curated/field_geometry.geojson` and
 `field_table.csv`.
+
+### The map's layers
+
+| layer | what it ramps by | the caveat printed in the legend |
+|---|---|---|
+| Peak NDVI, Area, Growing season, Start of season | the field's own phenology | — |
+| Crop class | the per-pixel WorldCover class | — |
+| **Biotic residual (M-6)** | − the per-window water residual, so *darker = worse than the water model expects* | the forest's out-of-bag score is ≈ 0, so this is a removal step, not a validated decomposition |
+| **NDRE (window)** | the red-edge NDVI of the selected composite window | per window; empty where the phase-2 bands had no data |
+| **NDMI22 (window)** | the canopy-moisture index of the selected composite window | per window; empty where the phase-2 bands had no data |
+
+The three windowed layers read the composite window the filter bar selects, and a
+window the field was not observed in is drawn empty rather than filled.
+
+### The water model (M-6)
+
+A random forest predicts each field's NDVI anomaly from the water-responsive bands
+(NDI45, NDMI₂₂, the red-edge ratio, NDRE, and the raw red / NIR / SWIR₂₂ — §7.2 of the
+math engine, with `swir22` for the unmeasured `swir16`, and **GRVI not computed**
+because the green band was never read). What is left over is the *candidate biotic
+residual*. The numbers that must be read first are on the validation page:
+
+- **in-sample R² 0.547, out-of-bag −0.019** — near zero, so the in-sample fit is
+  memorisation, and the residual is "the anomaly minus what the water bands explain
+  in-sample", not a validated decomposition;
+- **coverage 26.7 %** of published (field, window) rows carry a residual (12 690 of
+  47 609) — the phase-2 bands have gaps, and a row without them is published without a
+  residual rather than with a filled one;
+- the **fused ranking consumes the plain anomaly**, not this residual — the reason is
+  recorded in `fusion_report.json` ("the residual the ranking consumes").
+
+`make water` rebuilds the model; the weak label is the advisory's moisture-stress flag
+per district-week (Warangal carries none in this corpus, so the stressed/other
+comparison is legitimately empty and is stated as such).

@@ -310,6 +310,17 @@ def cmd_mechanism(args):
     return result
 
 
+def cmd_water(args):
+    """M-6: the water-variance removal — the features, the forest, the residual."""
+    from .water import build
+
+    district = getattr(args, "district", None) or "warangal"
+    ensure_dirs()
+    result = build(district)
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -394,6 +405,11 @@ def main(argv=None):
     q = sub.add_parser("mechanism", help="build the mechanism series (the advisory's rainfall "
                                          "and the model's verdict, week by week)")
     q.set_defaults(func=cmd_mechanism)
+
+    q = sub.add_parser("water", help="M-6: the water-variance removal (the features, the "
+                                     "forest, the candidate biotic residual)")
+    q.add_argument("--district", default="warangal")
+    q.set_defaults(func=cmd_water)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")

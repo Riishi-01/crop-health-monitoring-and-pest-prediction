@@ -70,7 +70,7 @@
     "XXII": 14
   },
   "artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_ranking.parquet",
-  "generated_utc": "2026-11-12T11:32:55Z",
+  "generated_utc": "2026-11-13T16:26:08Z",
   "the weight sensitivity": {
     "ok": true,
     "weights": {
@@ -103,5 +103,6 @@
     "note": "the ordering is compared within (district, pest, week); the reference is the w = 0.5 ordering. The district risk is a **district** quantity, so it is constant across a district's fields and the weight cannot change the ordering within a district: the field order is the residual percentile's. The weight would matter only for a cross-district comparison, which the ranking deliberately never does."
   },
   "the method": "score = w * the district's above-ETL probability + (1 - w) * the field's within-district percentile of the candidate biotic residual. The residual is the field's NDVI in the composite window minus the district's median NDVI in the same window. The combination is a HEURISTIC: it is a ranking rule, not a model, and it is labelled as one wherever it is published.",
-  "the label type": "the district risk is the per-pest model's probability, and the model's labels are the advisory's own above-ETL statements - weak supervision, not crop-level ground truth"
+  "the label type": "the district risk is the per-pest model's probability, and the model's labels are the advisory's own above-ETL statements - weak supervision, not crop-level ground truth",
+  "the residual the ranking consumes": "the PLAIN anomaly (the field's NDVI minus the district's median), not M-6's water-removed residual. Two measured reasons: M-6's forest does not generalise out of bag (the water_model.json report carries the out-of-bag score - read it first), and the water residual covers only 13-65 % of the fields per composite window (the phase-2 bands have gaps), so a within-district percentile over it would be a percentile of a biased subset. The water residual is published beside the ranking - as a map layer and a table column - and the fusion switches to it only when M-6 is validated."
 }

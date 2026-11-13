@@ -1,0 +1,68 @@
+{
+  "district": "warangal",
+  "generated_utc": "2026-11-13T16:24:27Z",
+  "ok": true,
+  "the artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/field_features.csv",
+  "the explained variance fraction (R\u00b2)": 0.54693,
+  "the feature importances": [
+    {
+      "feature": "ndre",
+      "importance": 0.18415
+    },
+    {
+      "feature": "swir22",
+      "importance": 0.16749
+    },
+    {
+      "feature": "ndmi22",
+      "importance": 0.16722
+    },
+    {
+      "feature": "nir",
+      "importance": 0.15687
+    },
+    {
+      "feature": "red",
+      "importance": 0.15007
+    },
+    {
+      "feature": "red_edge_ratio",
+      "importance": 0.08893
+    },
+    {
+      "feature": "ndi45",
+      "importance": 0.08526
+    }
+  ],
+  "the features": [
+    "ndi45",
+    "ndmi22",
+    "red_edge_ratio",
+    "ndre",
+    "nir",
+    "red",
+    "swir22"
+  ],
+  "the features the engine names that are NOT here": {
+    "grvi": "the green band was never read (phase 1b was not bought), so GRVI cannot be computed",
+    "swir16": "swir16 was not bought; the engine's raw-band slot carries the measured swir22 instead"
+  },
+  "the fields": 38575,
+  "the label type": "weak supervision: the advisory's moisture-stress flag, recorded per advisory district and week (the corpus does not geocode the villages it names), so the flag applies to every field of that district in that week.",
+  "the moisture-stressed fields": {
+    "the absolute mean residual": null,
+    "the mean residual": null,
+    "the rows": 0,
+    "the weeks the advisory flagged for this district": []
+  },
+  "the other fields": {
+    "the absolute mean residual": 0.06524,
+    "the mean residual": 0.00028,
+    "the rows": 122190
+  },
+  "the out-of-bag score": -0.01893,
+  "the reading": "The out-of-bag score is the number to read first. When it is near zero, the water bands do not predict the anomaly on fields the forest did not see, so the in-sample explained-variance fraction is memorisation and the residual should be read as 'the anomaly minus what the water bands explain in-sample' \u2014 a removal step, not a validated decomposition. The residual is published with this number beside it, and the ranking that consumes it carries the same caveat.",
+  "the residual is named": "candidate_biotic_residual",
+  "the rows": 122190,
+  "the windows": 10
+}

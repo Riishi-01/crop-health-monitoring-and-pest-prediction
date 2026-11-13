@@ -370,6 +370,15 @@ def build_ranking(weight: float = FUSION_WEIGHT, series: FieldSeries = None,
         "the district risk is the per-pest model's probability, and the model's labels "
         "are the advisory's own above-ETL statements - weak supervision, not "
         "crop-level ground truth")
+    report["the residual the ranking consumes"] = (
+        "the PLAIN anomaly (the field's NDVI minus the district's median), not M-6's "
+        "water-removed residual. Two measured reasons: M-6's forest does not "
+        "generalise out of bag (the water_model.json report carries the out-of-bag "
+        "score - read it first), and the water residual covers only 13-65 % of the "
+        "fields per composite window (the phase-2 bands have gaps), so a "
+        "within-district percentile over it would be a percentile of a biased subset. "
+        "The water residual is published beside the ranking - as a map layer and a "
+        "table column - and the fusion switches to it only when M-6 is validated.")
     (Path(report_path or FUSION_REPORT)).write_text(json.dumps(report, indent=2))
     return summary
 

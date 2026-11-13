@@ -27,7 +27,26 @@
       fmt: function (v) { return v === null || v === undefined ? "—" : "day " + v; } },
     { id: "crop", label: "Crop class (per pixel)", ramp: "cat", unit: "",
       get: function (f) { return f.crop_class; },
-      fmt: function (v) { return v ? (CROP_NAMES[v] || "not cropland") : "not cropland"; } }
+      fmt: function (v) { return v ? (CROP_NAMES[v] || "not cropland") : "not cropland"; } },
+    /* the M-6 layers: per field, per **composite window** — they read the window the
+     * filter bar selects, and are empty where the phase-2 bands had no data. The
+     * residual is ramped as its negative, so *darker* means the field looks worse
+     * than the water model explains — the operationally interesting tail. */
+    { id: "residual", label: "Biotic residual (M-6)", ramp: "seq", unit: "NDVI units",
+      windowed: true,
+      note: "the field's NDVI anomaly minus what the water-responsive bands explain in-sample; darker = the field looks worse than the water model expects. The forest's out-of-bag score is ≈ 0, so this is a removal step, not a validated decomposition.",
+      get: function (f) { var v = App.at(f, "res"); return v === null ? null : -v; },
+      fmt: function (v) { return v === null || v === undefined ? "—" : (-v).toFixed(3); } },
+    { id: "ndre", label: "NDRE (window)", ramp: "seq", unit: "",
+      windowed: true,
+      note: "the red-edge NDVI of the selected composite window (the 20 m red-edge band).",
+      get: function (f) { return App.at(f, "ndre"); },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(3); } },
+    { id: "ndmi", label: "NDMI22 (window)", ramp: "seq", unit: "",
+      windowed: true,
+      note: "the canopy-moisture index of the selected composite window (the SWIR 22 band).",
+      get: function (f) { return App.at(f, "ndmi"); },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(3); } }
   ];
 
   /* ------------------------------------------------------------------ the state */
@@ -83,6 +102,33 @@
         if (r.district === district && r.pest === pest && r.week === week) return r;
       }
       return null;
+    },
+    /* The published field-feature entry of a field, at the selected composite window:
+     * the per-window layers read through this, and a window the field was not
+     * observed in returns null rather than zero. */
+    at: function (f, key) {
+      var row = App.series && App.series[f.id];
+      if (!row || !row.w) return null;
+      var i = row.w.indexOf(state.window);
+      if (i < 0) return null;
+      var values = row[key];
+      return values && values[i] !== undefined ? values[i] : null;
+    },
+    /* The visit set: the top-ten fields for the selected (district, pest, week),
+     * keyed by field id. Only these fields carry a rank, a district score and a
+     * fused score, because only the visit set is published. */
+    visitSet: function () {
+      var out = App._visit;
+      var key = state.district + "|" + state.pest + "|" + state.week;
+      if (out && out.__key === key) return out;
+      out = { __key: key };
+      (DATA.field_ranking || []).forEach(function (r) {
+        if (r.district === state.district && r.pest === state.pest && r.week === state.week) {
+          out[r.field_id] = r;
+        }
+      });
+      App._visit = out;
+      return out;
     },
     subscribe: function (fn) { App.onChange.push(fn); },
     notify: function () { for (var i = 0; i < App.onChange.length; i++) App.onChange[i](); },

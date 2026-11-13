@@ -214,6 +214,9 @@
     if (hi === lo) hi = lo + 1;
 
     var sel = state.selected;
+    var visit = App.visitSet();
+    var byId = {};
+    fields.forEach(function (f) { byId[f.id] = f; });
     fields.forEach(function (f) {
       var v = layer.get(f);
       var t = (v === null || v === undefined) ? 0 : (v - lo) / (hi - lo);
@@ -225,13 +228,27 @@
         d += (i ? "L" : "M") + f.geometry[i][0] + " " + f.geometry[i][1];
       }
       d += "Z";
-      var cls = "map__field" + (f.id === sel ? " map__field--selected" : "");
+      var cls = "map__field" + (f.id === sel ? " map__field--selected" : "") +
+        (visit[f.id] ? " map__field--top" : "");
       var path = el("path", { class: cls, d: d, fill: color, "data-id": f.id });
       path.addEventListener("mouseenter", function (e) { showTip(e, f); });
       path.addEventListener("mousemove", function (e) { moveTip(e); });
       path.addEventListener("mouseleave", hideTip);
       path.addEventListener("click", function () { App.set({ selected: f.id }); });
       world.appendChild(path);
+    });
+
+    /* the visit set: the top-ten fields of the selected (pest, week) are outlined and
+     * carry their rank, so the map answers "which fields first" without the table */
+    Object.keys(visit).forEach(function (fid) {
+      var f = byId[fid];
+      if (!f || !f.centroid) return;
+      var label = el("text", {
+        x: f.centroid[0].toFixed(0), y: (-f.centroid[1]).toFixed(0),
+        class: "map__rank", "text-anchor": "middle", "dominant-baseline": "middle"
+      });
+      label.textContent = String(visit[fid].rank);
+      world.appendChild(label);
     });
 
     host.appendChild(svg);
@@ -341,10 +358,15 @@
     var tip = document.getElementById("map-tip");
     if (!tip) return;
     var layer = App.layer();
+    var visit = App.visitSet();
     tip.textContent = f.id + "\n" +
       f.area_ha + " ha · " + f.area_class + "\n" +
-      layer.label + ": " + layer.fmt(layer.get(f)) + "\n" +
-      "peak NDVI " + fmt(f.peak_ndvi) + " · GSL " + fmt(f.gsl_days) + " d";
+      layer.label + (layer.windowed ? " · window " + App.state.window : "") + ": " +
+      layer.fmt(layer.get(f)) + "\n" +
+      "peak NDVI " + fmt(f.peak_ndvi) + " · GSL " + fmt(f.gsl_days) + " d" +
+      (visit[f.id] ? "\nvisit set: rank " + visit[f.id].rank + " · fused " +
+        (visit[f.id].score === null || visit[f.id].score === undefined ? "—" :
+          Number(visit[f.id].score).toFixed(3)) : "");
     tip.dataset.show = "1";
     moveTip(e);
   }
@@ -384,11 +406,13 @@
     for (var i = 0; i <= 7; i++) {
       ramp += '<span class="legend__step" style="background:' + seqColor(i / 7) + '"></span>';
     }
-    host.innerHTML = '<span>' + layer.label + "</span>" +
+    host.innerHTML = '<span>' + layer.label +
+      (layer.windowed ? " · window " + App.state.window : "") + "</span>" +
       '<span class="legend__ramp">' + ramp + "</span>" +
       '<span class="legend__scale"><span>' + layer.fmt(domain.lo) + "</span><span>" +
       layer.fmt(domain.hi) + "</span></span>" +
-      (layer.unit ? "<span>in " + layer.unit + "</span>" : "");
+      (layer.unit ? "<span>in " + layer.unit + "</span>" : "") +
+      (layer.note ? '<span class="legend__note">' + layer.note + "</span>" : "");
   }
 
   /* ------------------------------------------------------------------ the controls */

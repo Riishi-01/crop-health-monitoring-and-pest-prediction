@@ -380,6 +380,17 @@ main { max-width: var(--measure); margin: 0 auto; padding: var(--space-6) var(--
 .map__field { stroke: var(--color-map-bg); stroke-width: 0.4; vector-effect: non-scaling-stroke; }
 .map__field:hover { stroke: var(--color-ink); stroke-width: 1.2; }
 .map__field--selected { stroke: var(--color-ink); stroke-width: 2; }
+/* the visit set: outlined in the accent, with the rank printed on the field */
+.map__field--top { stroke: var(--color-accent); stroke-width: 1.8; }
+.map__rank {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+  fill: var(--color-accent); paint-order: stroke; stroke: var(--color-map-bg);
+  stroke-width: 4px; stroke-linejoin: round; pointer-events: none;
+}
+.legend__note {
+  display: block; max-width: 46ch; font-size: var(--type-xs);
+  color: var(--color-ink-muted); margin-top: var(--space-1);
+}
 .map__empty {
   fill: var(--color-ink-faint); font-family: var(--font-mono); font-size: 13px;
 }

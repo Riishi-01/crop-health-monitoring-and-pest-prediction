@@ -77,13 +77,24 @@ rows = App.table.filtered();
 console.log("  the first by the peak NDVI, ascending:",
   rows.slice(0, 3).map(function (f) { return f.id + " " + f.peak_ndvi; }).join(" | "));
 
-/* the CSV: the same rows, the same columns */
+/* the CSV: the same rows, the same columns - including the ranking's, read from the
+ * visit set the way table.js reads them */
 App.state.q = "";
 App.state.facets.minarea = false;
 rows = App.table.filtered();
-var cols = ["id", "area_ha", "area_class", "crop_class", "peak_ndvi", "sos_doy", "gsl_days", "n_windows_above"];
+var cols = ["id", "area_ha", "area_class", "crop_class", "peak_ndvi", "sos_doy",
+            "gsl_days", "n_windows_above", "rank", "ranking_residual",
+            "district_risk", "fused"];
+var visit = App.visitSet();
 var csv = cols.join(",") + "\n" + rows.map(function (f) {
   return cols.map(function (c) {
+    if (c === "rank" || c === "ranking_residual" || c === "district_risk" ||
+        c === "fused") {
+      var r = visit[f.id];
+      if (!r) return "";
+      return r[c === "rank" ? "rank" : c === "ranking_residual" ? "residual"
+              : c === "district_risk" ? "risk" : "score"];
+    }
     var v = (c === "crop_class")
       ? (f.crop_class ? (App.CROP_NAMES[f.crop_class] || "") : "not cropland")
       : f[c];
@@ -99,16 +110,26 @@ console.log("  the CSV head:\n" + csv.split("\n").slice(0, 4).map(function (l) {
 var problems = [];
 function check(ok, message) { if (!ok) problems.push(message); }
 
-check(App.fields.length === 6000, "the payload should carry 6 000 fields");
+/* The publication rule grew the visit set (the top ten per pest and week), so the
+ * count is at least the cap, not exactly the cap. */
+check(App.fields.length >= 6000, "the payload should carry at least the 6 000-field cap");
 check(App.districts.length === 6, "the payload should carry six districts");
-check(rows.length === 6000, "without a filter every field of the district is listed");
+check(rows.length === App.fields.length, "without a filter every field of the district is listed");
 check(rows[0].area_ha >= 0, "the sort produced a row");
-check(csv.split("\n").length === 6002, "the CSV has a header, 6 000 rows and a final newline");
+check(csv.split("\n").length === App.fields.length + 2,
+      "the CSV has a header, every field and a final newline");
+/* the ranking columns exist and only the visit set carries values */
+check(csv.split("\n")[0] ===
+      "id,area_ha,area_class,crop_class,peak_ndvi,sos_doy,gsl_days,n_windows_above,rank,ranking_residual,district_risk,fused",
+      "the CSV header carries all twelve columns");
+check(csv.split("\n").slice(1).filter(function (l) {
+  var parts = l.split(",");
+  return parts[8] !== undefined && parts[8] !== "" && parts[8] !== "-";
+}).length === 10,
+      "exactly the visit set (ten rows) carries a rank");
 check(csv.indexOf(",other,") >= 0 || csv.indexOf(",cotton,") >= 0 ||
       csv.indexOf(",paddy,") >= 0 || csv.indexOf(",maize,") >= 0,
       "the CSV should carry the crop names, not the class codes");
-check(csv.split("\n")[0] === "id,area_ha,area_class,crop_class,peak_ndvi,sos_doy,gsl_days,n_windows_above",
-      "the CSV header is wrong");
 
 console.log(problems.length ? "  FAILED: " + problems.join("; ") : "  all the table checks passed");
 process.exit(problems.length ? 1 : 0);
