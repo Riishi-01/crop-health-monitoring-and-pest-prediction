@@ -563,7 +563,17 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
 .notes h3 { font-family: var(--font-display); font-size: var(--type-lg); margin: var(--space-6) 0 var(--space-2); }
 .notes h4 { font-family: var(--font-mono); font-size: var(--type-xs); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--color-ink-muted); margin: var(--space-4) 0 var(--space-1); }
-.notes table { margin: var(--space-3) 0 var(--space-5); }
+.visit { list-style: none; padding: 0; margin: var(--space-3) 0; counter-reset: visit; }
+.visit__row {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0; border-bottom: var(--rule);
+  font-family: var(--font-mono); font-size: var(--type-sm); line-height: 1.6;
+  cursor: pointer; transition: background 120ms, padding 120ms;
+}
+.visit__row:hover { background: var(--color-bg-raised); padding-left: var(--space-2); }
+.visit__row:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.visit__row b { color: var(--color-ink); }
+.visit__row .muted { color: var(--color-ink-muted); }
 .notes td:first-child { font-family: var(--font-ui); }
 .notes dl { display: grid; grid-template-columns: minmax(180px, auto) 1fr; gap: var(--space-2) var(--space-5); }
 .notes dt { font-family: var(--font-mono); font-size: var(--type-sm); color: var(--color-ink-muted); }
@@ -575,7 +585,55 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
 }
 .tag--false { color: var(--color-danger); border-color: var(--color-danger); }
 
-/* ------------------------------------------------------------------ the footer */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin: var(--space-4) 0 var(--space-5);
+  border-top: 2px solid var(--color-ink);
+  border-bottom: var(--rule);
+}
+.kpi { padding: var(--space-3) var(--space-2); border-right: var(--rule); }
+.kpi:last-child { border-right: none; }
+.kpi__value {
+  display: block; font-family: var(--font-mono); font-size: var(--type-xl);
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.kpi__label {
+  display: block; font-family: var(--font-mono); font-size: var(--type-xs);
+  letter-spacing: 0.06em; color: var(--color-ink-muted); margin-top: var(--space-1);
+}
+@media (max-width: 768px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .kpi:nth-child(2) { border-right: none; }
+  .kpi:nth-child(3) { border-top: var(--rule); }
+}
+
+/* ------------------------------------------------------------------ the entrance motion
+ *
+ * One orchestrated wave per route render: 80 ms stagger, out-expo, transform + opacity
+ * only. No hover animations beyond colour/stroke, no loops, no per-field stagger
+ * (6 044 polygons as one group). See the delight-motion skill.
+ */
+@keyframes motion-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.view.motion-enter > *, .view.motion-enter .panel, .view.motion-enter .kpi {
+  animation: motion-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.view > *:nth-child(1) { animation-delay:  60ms; }
+.view > *:nth-child(2) { animation-delay: 140ms; }
+.view > *:nth-child(3) { animation-delay: 220ms; }
+.view > *:nth-child(4) { animation-delay: 300ms; }
+.view > *:nth-child(5) { animation-delay: 380ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 .footer {
   max-width: var(--measure); margin: 0 auto;
   padding: var(--space-5) var(--space-5) var(--space-8);

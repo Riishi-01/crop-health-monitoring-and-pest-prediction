@@ -240,15 +240,14 @@ no build step, no network request at view time; open the file and it works.
 | the table | the fields, sortable by any column, filterable by id and by facet, exportable as CSV; the table and the map are two views of one selection |
 | the overview | the landing route: the six advisory districts shaded by the model's above-ETL probability for the selected pest and week, the model's own cross-validated performance against the baseline, and the season week by week |
 | the mechanism | the bespoke SVG chart: the advisory's **own** rainfall (solid) and what it **forecast** (hatched), the above-ETL verdict for each pest as a filled or hollow marker, one shared x-axis, and a direction of association computed by the pipeline from the published numbers |
-| the priority | the model's metrics with **the scheme printed inline**, the label corpus and what was held back from it, the fused visit list with the reason for each rank, and the flight plan against the blanket survey of the district |
+| the priority | the model's metrics with **the scheme printed inline**, the label corpus and what was held back from it, and the fused visit list with the reason for each rank |
 | the notes | the validation, the provenance and the limits — every number with the artefact it came from |
 
 The **pest** routes of the design of record are now built: the advisory parser, the
-label audit, the feature table, the per-pest model, the fusion and the UAV plan. What is
-still absent is stated rather than faked — the satellite layer exists for **Warangal
-only**, so the ranking and the flight plan cover Warangal, and the four tiered
-districts the English advisory does not write about have no prose and therefore no
-labels. The three faces are **vendored** (220 KB, SIL OFL), so the page makes no
+label audit, the feature table, the per-pest model, the fusion. What is still absent is
+stated rather than faked — the satellite layer exists for **Warangal only**, so the
+ranking covers Warangal, and the four tiered districts the English advisory does not
+write about have no prose and therefore no labels. The three faces are **vendored** (220 KB, SIL OFL), so the page makes no
 request to a font host either.
 
 The full description — the routes, the payload, the contracts CI enforces — is in
@@ -366,19 +365,10 @@ report (`data/curated/water_model.json`) carries the number to read first: the
 the forest did not see, so the in-sample fit (R² 0.547) is memorisation. The residual
 is published with that caveat everywhere it appears.
 
-**The flight plan**, from the ten fields the ranking puts first, at the 0.1 ha floor:
-
-| | the targeted survey | the blanket survey |
-|---|---|---|
-| the area | **8.98 ha** (10 fields) | 80 707 ha (55 193 fields) |
-| the flight time | **91 minutes** (11 sorties) | 6 828 hours (16 388 sorties) as one block |
-| as the same area, one block | 46 minutes | — |
-
-The per-field computation charges every field four flight lines and three turns,
-whatever its size, so flying small fields one at a time costs more than flying the
-same hectares as a block: the plan reports both, and an operator would group the
-adjacent fields. At the 0.5 ha and 1.0 ha floors the targeted set falls to 5 and 2
-fields (the floors were a decision, and they are reported at all three).
+**The flight plan** (the UAV survey plan) **is out of scope in this build** — the
+author dropped it. The fused visit list remains the deliverable the plan would have
+flown, and the area reconciliation at the 0.5 ha and 1.0 ha floors is reported in
+the area table on the validation page.
 
 ---
 

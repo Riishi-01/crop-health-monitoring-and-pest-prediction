@@ -538,18 +538,6 @@ def build_bundle() -> dict:
          "recommendation": r.get("recommendation")}
         for r in ranking if int(r.get("rank") or 0) <= 10
     ]
-    uav = _read_csv(CURATED / "uav_plan.csv")
-    uav_plan = [
-        {"field_id": r.get("field_id"), "district": r.get("district_slug"),
-         "area_ha": _num(r.get("area_ha")),
-         "lines": _num(r.get("n_lines")), "line_length_m": _num(r.get("line_length_m")),
-         "total_length_m": _num(r.get("total_length_m")),
-         "minutes": _num(r.get("flight_minutes")), "sorties": _num(r.get("sorties")),
-         "plan_type": r.get("plan_type"), "row_type": r.get("row_type"),
-         "floor_ha": _num(r.get("floor_ha")), "week": r.get("week_index"),
-         "pest": r.get("pest"), "rank": r.get("rank")}
-        for r in uav
-    ]
     quality = []
     delineation = read_json(CURATED / "delineation_report.json", {}) or {}
     for w, cf in (delineation.get("windows_clear_fraction") or {}).items():
@@ -602,7 +590,6 @@ def build_bundle() -> dict:
                 "removal step, not a validated decomposition, and every layer that "
                 "ramps by it carries the same caveat."),
         },
-        "uav_plan": uav_plan,
         "model_metrics": model_metrics,
         "district_risk": [
             {"district": r.get("district_slug"), "pest": r.get("pest"),
@@ -613,7 +600,6 @@ def build_bundle() -> dict:
         ],
         "label_audit": read_json(CURATED / "label_audit.json", {}) or {},
         "fusion_report": read_json(CURATED / "fusion_report.json", {}) or {},
-        "uav_report": read_json(CURATED / "uav_report.json", {}) or {},
         "mechanism": {
             "the series": mechanism.get("the series", []),
             "the directions": mechanism.get("the directions", []),
@@ -671,7 +657,6 @@ def publish() -> dict:
         "bundle_js": {"path": str(BUNDLE_JS), "bytes": BUNDLE_JS.stat().st_size,
                       "field_features": len(bundle["field_features"]),
                       "field_ranking": len(bundle["field_ranking"]),
-                      "uav_plan": len(bundle["uav_plan"]),
                       "window_quality": len(bundle["window_quality"])},
         "budget": {"geo_js_mb": round(GEO_JS.stat().st_size / 1e6, 2),
                    "bundle_js_mb": round(BUNDLE_JS.stat().st_size / 1e6, 2),

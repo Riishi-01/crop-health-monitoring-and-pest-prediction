@@ -4,10 +4,14 @@
  * re-derived in the browser: the page is a report of an executed run.
  *
  * The view says three things, in this order:
- *   1. what the model can actually do (the cross-validation scheme printed inline,
+ *   1. the fields the fused ranking puts first — the visit set — with the reason
+ *      for each rank, following the pest · week · district filters;
+ *   2. what the model can actually do (the cross-validation scheme printed inline,
  *      the fold spread, and whether the model beats the prevalence baseline);
- *   2. the fields the fused ranking puts first, with the reason for each;
- *   3. the flight plan for those fields, against the blanket survey of the district.
+ *   3. the label corpus those numbers stand on.
+ *
+ * The UAV flight plan is OUT OF SCOPE (dropped by the author's decision): the
+ * computed artefact stays in the repository, but nothing is published here.
  *
  * The labels are the advisory's own above-ETL statements. There is no crop-level
  * ground truth in this build, and the view says so at the top.
@@ -150,93 +154,43 @@
   function rankingSection() {
     var rows = DATA.field_ranking || [];
     if (!rows.length) {
-      return "<h3>The visit list</h3><p>No ranking was published in this build.</p>";
+      return "<h3>The visit set</h3><p>No ranking was published in this build.</p>";
     }
-    var week = rows.reduce(function (m, r) { return Math.max(m, r.week || 0); }, 0);
-    var here = rows.filter(function (r) { return r.week === week; });
-    here.sort(function (a, b) {
-      if (a.pest !== b.pest) return a.pest < b.pest ? -1 : 1;
-      return (a.rank || 0) - (b.rank || 0);
+    var state = App.state;
+    var week = state.week;
+    var scope = rows.filter(function (r) {
+      return r.week === week && r.pest === state.pest && r.district === state.district;
     });
-    var html = "<h3>The visit list</h3>";
-    html += "<p>The fused score is <b>w × the district's above-ETL probability + " +
+    var html = "<h3>The visit set</h3>";
+    if (!scope.length) {
+      /* the selected (pest, week, district) has no rows: the newest week this pest
+       * was ranked in is shown instead, and the substitution is stated */
+      week = rows.reduce(function (m, r) { return Math.max(m, r.week || 0); }, 0);
+      scope = rows.filter(function (r) {
+        return r.week === week && r.pest === state.pest && r.district === state.district;
+      });
+      html += "<p class=\"muted\">week " + week + " is the newest the ranking carries " +
+        "for " + esc(state.pest) + " in " + esc(state.district) + ".</p>";
+    }
+    if (!scope.length) {
+      html += "<p>No fields are ranked for this pest and district in this build.</p>";
+      return html;
+    }
+    scope.sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
+    /* one line of method, then the list. The long form lives on #/limits. */
+    html += "<p class=\"muted\">fused = w × the district's above-ETL probability + " +
       "(1 − w) × the field's within-district percentile of the candidate biotic " +
-      "residual</b>, with w = 0.5. The residual is the field's NDVI in the composite " +
-      "window minus the district's median NDVI in the same window — the field's own " +
-      "condition against its neighbours'. It is a <em>candidate</em>: the system does " +
-      "not detect pests from imagery, and every column of the ranking says so. The " +
-      "ranking is computed within (district, pest, week) and is never mixed across " +
-      "pests. It is a <b>heuristic</b>, not a model.</p>";
-    html += "<p>The newest advisory week in the ranking is <b>week " + week + "</b>. " +
-      "The composite window behind it is the last one that was <em>complete</em> " +
-      "before the advisory's own end date; where the corpus has a cloud hole the most " +
-      "recent available window is used and its age is published.</p>";
-    var body = here.map(function (r) {
-      return [
-        "<b>" + esc(r.field_id) + "</b>",
-        esc(r.pest),
-        num(r.rank),
-        num(r.risk, 3),
-        num(r.pct, 3),
-        num(r.residual, 4),
-        "w" + num(r.window) + " (" + num(r.window_age_days) + " d old)",
-        num(r.score, 4)
-      ];
+      "residual, w = 0.5 — a heuristic, not a model. ⓘ</p>";
+    var list = scope.map(function (r) {
+      return '<li class="visit__row" data-field="' + esc(r.field_id) + '" tabindex="0" role="button">' +
+        "<b>" + num(r.rank) + "</b> " + esc(r.field_id) +
+        " <b>fused " + num(r.score, 3) + "</b>" +
+        " = risk " + num(r.risk, 3) + " + residual pct " + num(r.pct, 2) +
+        ' <span class="muted">· residual ' + num(r.residual, 3) +
+        " · w" + num(r.window) + " (" + num(r.window_age_days) + " d old)</span></li>";
     });
-    html += table(["field", "pest", "rank", "the district's risk",
-                   "the residual's percentile", "the residual (NDVI)",
-                   "the composite window", "the fused score"], body);
-    return html;
-  }
-
-  /* ------------------------------------------------------------------ the plan */
-  function planSection() {
-    var plan = DATA.uav_plan || [];
-    if (!plan.length) {
-      return "<h3>The flight plan</h3><p>No flight plan was published in this build.</p>";
-    }
-    var report = DATA.uav_report || {};
-    var geo = report["the flight geometry"] || {};
-    var totals = plan.filter(function (r) { return r.row_type === "total"; });
-    var floors = {};
-    totals.forEach(function (r) {
-      floors[r.floor_ha] = floors[r.floor_ha] || {};
-      floors[r.floor_ha][r.plan_type] = r;
-    });
-    var html = "<h3>The flight plan</h3>";
-    html += "<p>The plan is computed from the visit list against the flight geometry " +
-      "of the math engine: " + num(geo.altitude_agl_m, 0) + " m above ground, a " +
-      "ground sample distance of <b>" + num(geo.gsd_cm, 1) + " cm/px</b>, a swath of " +
-      "<b>" + num(geo.swath_m, 1) + " m</b> and a flight-line spacing of <b>" +
-      num(geo.line_spacing_m, 1) + " m</b>, at " + num(geo.flight_speed_m_s, 1) +
-      " m/s. The turn and the sortie limit are <b>operating assumptions</b>, not " +
-      "citations, and are named as such in the report.</p>";
-    var rows = Object.keys(floors).sort().map(function (floor) {
-      var f = floors[floor];
-      var t = f.targeted, b = f.blanket, bb = f.blanket_block, tb = f.targeted_block;
-      var saving = (t && b && b.minutes) ? (1 - t.minutes / b.minutes) * 100 : null;
-      return [
-        floor + " ha",
-        num(t && t.area_ha, 1) + " ha / " + num(t && t.n_fields) + " fields",
-        num(t && t.minutes, 1) + " min",
-        num(t && t.sorties),
-        num(b && b.minutes / 60, 0) + " h",
-        num(bb && bb.minutes / 60, 0) + " h",
-        num(tb && tb.minutes, 1) + " min",
-        saving === null ? "—" : num(saving, 3) + " %"
-      ];
-    });
-    html += table(["the retain floor", "the targeted survey", "the targeted minutes",
-                   "the targeted sorties", "the blanket survey (per field)",
-                   "the blanket survey (one block)", "the target as one block",
-                   "the saving"], rows);
-    html += "<p>The blanket survey is the identical computation over the district's " +
-      "whole mapped cotton area. The <em>one block</em> column is what a drone would " +
-      "actually fly: the per-field computation charges every field four flight lines " +
-      "and three turns, whatever its size, so a district of small fields costs more " +
-      "than its area needs. The <em>target as one block</em> column is the like-for-like " +
-      "number for the targeted set: an operator would group the adjacent fields, and " +
-      "for the small fields the per-field plan is the more expensive of the two.</p>";
+    html += '<ol class="visit">' + list.join("") + "</ol>";
+    html += "<p class=\"muted\">click or press Enter to see a field on the map.</p>";
     return html;
   }
 
@@ -247,17 +201,23 @@
     var html = '<div class="notes">';
     html += "<h3>What this is</h3>";
     html += "<p>This page ranks the fields to visit first, and shows the evidence for " +
-      "each rank: the model's own cross-validated performance, the label corpus it " +
-      "was trained on, the fused ranking, and the flight plan for the fields at the " +
-      "top. <b>The satellite field layer exists for Warangal only</b>, so the ranking " +
-      "and the plan cover Warangal; the model itself was trained on every advisory " +
-      "location that carries labels.</p>";
+      "each rank: the fused ranking, the model's own cross-validated performance, " +
+      "and the label corpus it was trained on. <b>The satellite field layer exists " +
+      "for Warangal only</b>, so the ranking covers Warangal; the model itself was " +
+      "trained on every advisory location that carries labels. The UAV flight plan " +
+      "is out of scope in this build.</p>";
+    html += rankingSection();
     html += modelSection();
     html += auditSection();
-    html += rankingSection();
-    html += planSection();
     html += "</div>";
     host.innerHTML = html;
+    host.querySelectorAll("[data-field]").forEach(function (li) {
+      function go() { App.set({ selected: li.dataset.field }); window.location.hash = "#/fields"; }
+      li.addEventListener("click", go);
+      li.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+    });
   }
 
   window.App = window.App || {};

@@ -34,7 +34,8 @@
      * than the water model explains — the operationally interesting tail. */
     { id: "residual", label: "Biotic residual (M-6)", ramp: "seq", unit: "NDVI units",
       windowed: true,
-      note: "the field's NDVI anomaly minus what the water-responsive bands explain in-sample; darker = the field looks worse than the water model expects. The forest's out-of-bag score is ≈ 0, so this is a removal step, not a validated decomposition.",
+      note: "OOB ≈ 0 — a removal step, not a decomposition ⓘ",
+      note_full: "the field's NDVI anomaly minus what the water-responsive bands explain in-sample; darker = the field looks worse than the water model expects. The forest's out-of-bag score is ≈ 0, so this is a removal step, not a validated decomposition.",
       get: function (f) { var v = App.at(f, "res"); return v === null ? null : -v; },
       fmt: function (v) { return v === null || v === undefined ? "—" : (-v).toFixed(3); } },
     { id: "ndre", label: "NDRE (window)", ramp: "seq", unit: "",
@@ -46,6 +47,11 @@
       windowed: true,
       note: "the canopy-moisture index of the selected composite window (the SWIR 22 band).",
       get: function (f) { return App.at(f, "ndmi"); },
+      fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(3); } },
+    { id: "ndvi", label: "NDVI (window)", ramp: "seq", unit: "",
+      windowed: true,
+      note: "the NDVI of the selected composite window, before the district median is removed.",
+      get: function (f) { return App.at(f, "ndvi"); },
       fmt: function (v) { return v === null || v === undefined ? "—" : v.toFixed(3); } }
   ];
 
@@ -437,6 +443,13 @@
     renderView();
     document.querySelectorAll("[data-view]").forEach(function (section) {
       section.hidden = section.dataset.view !== state.view;
+      if (!section.hidden) {
+        section.classList.remove("motion-enter");
+        void section.offsetWidth;
+        section.classList.add("motion-enter");
+      } else {
+        section.classList.remove("motion-enter");
+      }
     });
     document.querySelectorAll("[data-route]").forEach(function (a) {
       if (a.dataset.route === state.view) a.setAttribute("aria-current", "page");

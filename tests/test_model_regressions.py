@@ -543,14 +543,10 @@ def test_the_bundle_carries_the_model_the_ranking_and_the_plan() -> None:
         pytest.skip("the site has not been published")
     text = bundle.read_text()
     payload = json.loads(text[text.index("=") + 1:text.rindex(";")].strip())
-    for key in ("model_metrics", "field_ranking", "uav_plan", "district_risk",
+    for key in ("model_metrics", "field_ranking", "district_risk",
                 "label_audit"):
         assert key in payload, f"the bundle does not carry {key}"
     assert payload["field_ranking"], "the ranking is empty"
-    assert payload["uav_plan"], "the plan is empty"
-    # the plan's rows use the contract's column names
-    for row in payload["uav_plan"]:
-        assert "lines" in row and "minutes" in row and "plan_type" in row
 
 
 # ======================================================================= M-6 water

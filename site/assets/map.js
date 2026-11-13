@@ -10,6 +10,8 @@
 
   var App = window.App;
   var SVGNS = "http://www.w3.org/2000/svg";
+  function escAttr(s) { return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/"/g, "&quot;"); }
 
   var view = { x0: 0, y0: 0, x1: 1, y1: 1 };
   var base = null;             /* the fitted viewBox */
@@ -412,7 +414,8 @@
       '<span class="legend__scale"><span>' + layer.fmt(domain.lo) + "</span><span>" +
       layer.fmt(domain.hi) + "</span></span>" +
       (layer.unit ? "<span>in " + layer.unit + "</span>" : "") +
-      (layer.note ? '<span class="legend__note">' + layer.note + "</span>" : "");
+      (layer.note ? '<span class="legend__note" title="' + escAttr(layer.note_full || layer.note) +
+        '">' + layer.note + '</span>' : "");
   }
 
   /* ------------------------------------------------------------------ the controls */

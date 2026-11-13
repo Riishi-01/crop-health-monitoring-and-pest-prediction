@@ -57,7 +57,7 @@ sandbox.window.App.priority.render();
 
 const problems = [];
 if (!host) problems.push("the priority view rendered nothing");
-["The model", "The label corpus", "The visit list", "The flight plan"].forEach(function (h) {
+["The model", "The label corpus", "The visit list"].forEach(function (h) {
   if (host.indexOf(h) < 0) problems.push("the section is missing: " + h);
 });
 /* the cross-validation scheme must be printed inline, not in a footnote */
