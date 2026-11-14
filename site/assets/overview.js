@@ -338,9 +338,8 @@
     head.className = "panel__note";
     head.innerHTML = "The model's above-ETL probability for <b>" +
       App.state.pest.replace(/_/g, " ") + "</b> in advisory week <b>" + App.state.week +
-      "</b>, by district. The probabilities are the model's; the labels it was trained " +
-      "on are the advisory's own above-ETL statements — <b>weak supervision</b>, not " +
-      "crop-level ground truth.";
+      "</b>, by district. The labels are the advisory's own above-ETL statements — " +
+      "<b>weak supervision</b>, not crop-level ground truth.";
     host.appendChild(head);
 
     var grid = document.createElement("div");

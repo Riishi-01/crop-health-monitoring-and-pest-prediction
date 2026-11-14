@@ -5,17 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cotton Pest EWS — Warangal 2026</title>
 <meta name="description" content="What an open-data pipeline measured for the 2026 cotton season in the Warangal district of Telangana: the field layer, the independent cropland check, and the area reconciliation.">
-<script>
-  /* The theme is set before the first paint, so the page never flashes the wrong one. */
-  (function () {
-    try {
-      var saved = localStorage.getItem("cotton-ews-theme");
-      var dark = saved ? saved === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
-  })();
-</script>
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
@@ -24,17 +13,15 @@
 <header class="masthead">
   <div class="masthead__lead">
     <p class="masthead__eyebrow">Cotton Pest EWS · Telangana · the 2026 season</p>
-    <h1 class="masthead__title">Which fields to visit first, and why — from open data only</h1>
+    <h1 class="masthead__title">Cotton pest early warning — Warangal, 2026</h1>
   </div>
   <nav class="masthead__nav" aria-label="Views">
     <a href="#/overview" data-route="overview">Overview</a>
     <a href="#/fields" data-route="fields">Fields</a>
-    <a href="#/priority" data-route="priority">Priority</a>
-    <a href="#/mechanism" data-route="mechanism">Mechanism</a>
-    <a href="#/validation" data-route="validation">Validation</a>
+    <a href="#/mechanism" data-route="mechanism">ML Model</a>
+    <a href="#/validation" data-route="validation">ML model Evals</a>
     <a href="#/provenance" data-route="provenance">Provenance</a>
     <a href="#/limits" data-route="limits">Limits</a>
-    <button type="button" class="masthead__toggle" data-action="theme" aria-pressed="false">Dark</button>
   </nav>
 </header>
 
@@ -47,10 +34,6 @@
     <label class="field">
       <span class="field__label">Advisory week</span>
       <select id="f-week" class="field__control"></select>
-    </label>
-    <label class="field">
-      <span class="field__label">District</span>
-      <select id="f-district" class="field__control"></select>
     </label>
     <label class="field">
       <span class="field__label">Map layer</span>
@@ -115,29 +98,23 @@
       <p class="panel__note" id="table-note"></p>
     </section>
   </section>
-
-  <section class="view" data-view="priority" hidden>
-    <h2 class="view__title">Which fields first, and why</h2>
-    <div id="priority"></div>
-  </section>
-
   <section class="view" data-view="mechanism" hidden>
-    <h2 class="view__title">Why does the weather move one pest and not another?</h2>
+    <h2 class="view__title">ML Model</h2>
     <div id="mechanism"></div>
   </section>
 
   <section class="view" data-view="validation" hidden>
-    <h2 class="view__title">Can I trust this number?</h2>
+    <h2 class="view__title">ML model Evals</h2>
     <div id="validation"></div>
   </section>
 
   <section class="view" data-view="provenance" hidden>
-    <h2 class="view__title">Where did every number come from?</h2>
+    <h2 class="view__title">Provenance</h2>
     <div id="provenance"></div>
   </section>
 
   <section class="view" data-view="limits" hidden>
-    <h2 class="view__title">What can this not do?</h2>
+    <h2 class="view__title">Limits</h2>
     <div id="limits"></div>
   </section>
 </main>
@@ -161,7 +138,6 @@
 <script src="assets/detail.js"></script>
 <script src="assets/overview.js"></script>
 <script src="assets/mechanism.js"></script>
-<script src="assets/risk.js"></script>
 <script src="assets/notes.js"></script>
 </body>
 </html>

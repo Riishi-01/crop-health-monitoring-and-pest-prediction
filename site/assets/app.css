@@ -7,7 +7,7 @@
  */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* --- the palette: ink on paper, one accent, three status colours */
   --color-bg: #fbfaf7;
@@ -72,35 +72,6 @@
   --rule: 1px solid var(--color-rule);
 }
 
-html[data-theme="dark"] {
-  --color-bg: #14140f;
-  --color-surface: #1c1c16;
-  --color-map-bg: #10100c;
-  --color-ink: #f0ece1;
-  --color-ink-muted: #b0ab99;
-  --color-ink-faint: #97937f;
-  --color-rule: #33322a;
-  --color-rule-strong: #4d4b3e;
-  --color-accent: #e09a63;
-  --color-accent-soft: #2a2118;
-  --color-warn: #d9a441;
-  --color-danger: #e2705f;
-  --color-ok: #74b57f;
-
-  --color-seq-0: #4a3d29;
-  --color-seq-1: #5c4930;
-  --color-seq-2: #6f5637;
-  --color-seq-3: #836440;
-  --color-seq-4: #98734a;
-  --color-seq-5: #af8454;
-  --color-seq-6: #c89a66;
-  --color-seq-7: #e0b57f;
-
-  --color-cat-1: #e09a63;
-  --color-cat-2: #63b6b6;
-  --color-cat-3: #d9a441;
-  --color-cat-4: #a9a79c;
-}
 
 /* ------------------------------------------------------------------ the faces
  *

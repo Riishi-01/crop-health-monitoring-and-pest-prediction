@@ -86,9 +86,9 @@
     }
 
     html += "<h3>The area reconciliation</h3>";
-    html += "<p>The mapped layer is a <em>cotton candidate</em> layer, so it is compared " +
-      "with the official cotton area, and with the total cropped area for the size of the " +
-      "gap it leaves.</p>";
+    html += "<p>The mapped layer is cropland detected from imagery, so it is compared " +
+      "with the official cotton area and with the total cropped area, to show the size " +
+      "of the gap between what the imagery sees and what the official figures record.</p>";
     html += table(["against", "the official figure", "mapped", "the difference"], [
       ["the DES " + (area.des_year || "") + " cotton area",
         num(area.des_cotton_ha) + " ha", num(area.mapped_ha) + " ha",

@@ -159,10 +159,9 @@
       params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
     });
     var view = path || "overview";
-    if (["overview", "fields", "priority", "mechanism", "validation", "provenance",
+    if (["overview", "fields", "mechanism", "validation", "provenance",
          "limits"].indexOf(view) < 0) view = "overview";
     state.view = view;
-    if (params.district) state.district = params.district;
     if (params.layer) state.layer = params.layer;
     if (params.window !== undefined && params.window !== "") state.window = parseInt(params.window, 10);
     if (params.pest) state.pest = params.pest;
@@ -180,7 +179,6 @@
   function writeHash() {
     var facets = Object.keys(state.facets).filter(function (f) { return state.facets[f]; });
     var parts = [
-      "district=" + encodeURIComponent(state.district),
       "pest=" + encodeURIComponent(state.pest),
       "week=" + encodeURIComponent(state.week),
       "layer=" + encodeURIComponent(state.layer),
@@ -266,10 +264,6 @@
   }
 
   function renderFilters() {
-    fillSelect("f-district", App.districts.map(function (d) {
-      return { value: d.slug, label: d.slug + " · " + d.area_km2 + " km²" };
-    }), state.district);
-
     fillSelect("f-pest", App.pests.map(function (p) {
       return { value: p, label: p.replace(/_/g, " ") };
     }), state.pest);
@@ -341,8 +335,8 @@
       host.innerHTML =
         kpi(d && d.area_km2 ? d.area_km2.toLocaleString("en-IN") + " km²" : "—",
             "the district", "the resolved boundary, from geoBoundaries ADM2") +
-        kpi("—", "cotton candidate layer",
-            "the satellite stage has not run for this district") +
+        kpi("—", "mapped cropland",
+            "no satellite layer for this district") +
         kpi("—", "precision / recall vs ESA WorldCover",
             "no field layer, so no independent check") +
         kpi("—", "components published", "no field layer in this build");
@@ -355,7 +349,7 @@
 
     host.innerHTML =
       kpi(mapped === null ? "—" : mapped.toLocaleString("en-IN") + " ha",
-          "cotton candidate layer",
+          "mapped cropland",
           "the delineation stage, inside the district polygon") +
       kpi(diff === undefined || diff === null ? "—" : (diff > 0 ? "+" : "") + diff + " %",
           "against the official cotton area",
@@ -410,8 +404,6 @@
       } else if (state.view === "overview") {
         renderKpis();
         if (App.overview) App.overview.render();
-      } else if (state.view === "priority") {
-        if (App.priority) App.priority.render();
       } else if (state.view === "mechanism") {
         if (App.mechanism) App.mechanism.render();
       } else if (App.notes) {
@@ -462,9 +454,6 @@
   function wire() {
     window.addEventListener("hashchange", function () { parseHash(); render(); });
 
-    document.getElementById("f-district").addEventListener("change", function (e) {
-      App.set({ district: e.target.value, selected: null });
-    });
     document.getElementById("f-pest").addEventListener("change", function (e) {
       App.set({ pest: e.target.value });
     });
@@ -502,13 +491,6 @@
           if (App.pests.length) state.pest = App.pests[0];
           if (App.weeks.length) state.week = App.weeks[App.weeks.length - 1].week;
           writeHash(); render();
-        } else if (action === "theme") {
-          var dark = document.documentElement.getAttribute("data-theme") === "dark";
-          document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-          try { localStorage.setItem("cotton-ews-theme", dark ? "light" : "dark"); } catch (e) { /* private mode */ }
-          btn.textContent = dark ? "Dark" : "Light";
-          btn.setAttribute("aria-pressed", dark ? "false" : "true");
-          if (App.map) App.map.render();
         } else if (action === "basemap" && App.map) {
           App.set({ basemap: !state.basemap });
         } else if (action === "csv" && App.table) {
@@ -571,13 +553,7 @@
         if (App.detail) App.detail.render();
       });
     });
-    /* the theme button says what it will do, not what it is */
-    var themeBtn = document.querySelector('[data-action="theme"]');
-    if (themeBtn) {
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      themeBtn.textContent = isDark ? "Light" : "Dark";
-      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
-    }
+    /* the theme is light only; nothing to initialise */
   }
 
   if (document.readyState === "loading") {

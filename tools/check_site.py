@@ -32,14 +32,14 @@ BUNDLE_BUDGET_MB = 3.0
 
 #: The ids the scripts reach for.
 REQUIRED_IDS = [
-    "f-pest", "f-week", "f-district", "f-layer", "f-window", "f-search",
+    "f-pest", "f-week", "f-layer", "f-window", "f-search",
     "status", "kpis", "map", "map-desc", "legend", "detail",
-    "tablewrap", "table-note", "overview", "priority", "mechanism", "validation",
+    "tablewrap", "table-note", "overview", "mechanism", "validation",
     "provenance", "limits", "footer-meta",
 ]
 
 #: The routes the router knows about.
-ROUTES = ["overview", "fields", "priority", "mechanism", "validation", "provenance",
+ROUTES = ["overview", "fields", "mechanism", "validation", "provenance",
           "limits"]
 
 #: The phrases that mark the loading, empty and error states.
