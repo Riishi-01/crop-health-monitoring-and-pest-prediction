@@ -143,6 +143,22 @@ def _read_parquet(path: Path) -> list[dict]:
     return pq.read_table(path).to_pylist()
 
 
+def _roman_to_int(s) -> int | None:
+    roman = {"I": 1, "V": 5, "X": 10, "L": 50}
+    s = (s or "").strip().upper()
+    if not s or any(c not in roman for c in s):
+        return None
+    total, prev = 0, 0
+    for c in reversed(s):
+        v = roman[c]
+        if v < prev:
+            total -= v
+        else:
+            total += v
+        prev = v
+    return total
+
+
 def _num(value, default=None):
     try:
         if value in ("", None):
@@ -604,7 +620,8 @@ def build_bundle() -> dict:
         "spectral_weekly": _read_csv(CURATED / "spectral_weekly.csv"),
         "spectral_model": read_json(CURATED / "spectral_model.json", {}) or {},
         "pesticide": [
-            {"issue_id": r.get("issue_id"), "location_raw": r.get("location_raw"),
+            {"issue_id": r.get("issue_id"), "week": _roman_to_int(r.get("issue_id")),
+             "location_raw": r.get("location_raw"),
              "pest": r.get("pest"), "product": r.get("product"),
              "dose_value": _num(r.get("dose_value")),
              "dose_unit": r.get("dose_unit"),

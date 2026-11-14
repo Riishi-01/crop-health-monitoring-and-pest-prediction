@@ -342,6 +342,111 @@
     return wrap;
   }
 
+  /* ------------------------------------------------------------------ the pesticide panel */
+  function fmtAcres(ha) {
+    if (ha === null || ha === undefined) return "";
+    return (ha * 2.47105).toFixed(2);
+  }
+
+  function pesticidePanel() {
+    var state = App.state;
+    var rows = (DATA.pesticide || []).filter(function (r) {
+      return r.pest === state.pest && (r.week === state.week || Number(r.week) === Number(state.week));
+    });
+    var panel = document.createElement("section");
+    panel.className = "panel pesticide-panel";
+    var head = document.createElement("div");
+    head.className = "panel__head";
+    head.innerHTML = "<h2 class=\"panel__title\">Pesticide suggestion</h2>";
+    panel.appendChild(head);
+
+    if (!rows.length) {
+      var empty = document.createElement("p");
+      empty.className = "panel__note";
+      empty.textContent = "No pesticide recommendation was published for " +
+        state.pest.replace(/_/g, " ") + " in advisory week " + state.week + ".";
+      panel.appendChild(empty);
+      return panel;
+    }
+
+    // deduplicate by product (same product from multiple locations)
+    var seen = {};
+    var uniq = [];
+    rows.forEach(function (r) {
+      if (seen[r.product]) return;
+      seen[r.product] = true;
+      uniq.push(r);
+    });
+
+    var note = document.createElement("p");
+    note.className = "panel__note";
+    var issue = uniq[0].issue_id;
+    note.innerHTML = "From the CICR advisory, issue <b>" + esc(issue) + "</b> (" +
+      state.pest.replace(/_/g, " ") + "). The dose is the advisory's own number, " +
+      "re-published with its source — not a prescription from this model.";
+    panel.appendChild(note);
+
+    var perAcre = uniq.filter(function (r) { return r.per_acre === 1; });
+    var perLitre = uniq.filter(function (r) { return r.per_acre !== 1; });
+
+    if (perAcre.length) {
+      var acreRow = document.createElement("div");
+      acreRow.className = "pesticide__acres";
+      acreRow.innerHTML = '<label class="field"><span class="field__label">Field size (acres)</span>' +
+        '<input type="number" class="input pesticide__acres-input" value="1" min="0.1" step="0.1" ' +
+        'aria-label="Field size in acres"></label>';
+      panel.appendChild(acreRow);
+
+      var table = document.createElement("table");
+      table.className = "pesticide__table";
+      var thead = document.createElement("thead");
+      thead.innerHTML = "<tr><th>product</th><th>dose / acre</th><th class=\"pesticide__total\">total for field</th></tr>";
+      table.appendChild(thead);
+      var tbody = document.createElement("tbody");
+      perAcre.forEach(function (r) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + esc(r.product) + "</td>" +
+          "<td>" + num(r.dose_value, r.dose_value % 1 === 0 ? 0 : 1) + " " + esc(r.dose_unit) + "</td>" +
+          "<td class=\"pesticide__total\" data-dose=\"" + r.dose_value + "\" data-unit=\"" + esc(r.dose_unit) + "\">" +
+          num(r.dose_value, r.dose_value % 1 === 0 ? 0 : 1) + " " + esc(r.dose_unit) + "</td>";
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      panel.appendChild(table);
+
+      var input = acreRow.querySelector(".pesticide__acres-input");
+      function recompute() {
+        var acres = parseFloat(input.value);
+        if (isNaN(acres) || acres <= 0) acres = 0;
+        tbody.querySelectorAll(".pesticide__total").forEach(function (td) {
+          var dose = parseFloat(td.dataset.dose);
+          var unit = td.dataset.unit;
+          var total = dose * acres;
+          td.textContent = (total % 1 === 0 ? total.toFixed(0) : total.toFixed(1)) + " " + unit;
+        });
+      }
+      input.addEventListener("input", recompute);
+      recompute();
+    }
+
+    if (perLitre.length) {
+      var mix = document.createElement("p");
+      mix.className = "panel__note";
+      mix.innerHTML = "<b>Tank mix (per litre of water):</b> " +
+        perLitre.map(function (r) {
+          return esc(r.product) + " @ " + num(r.dose_value, r.dose_value % 1 === 0 ? 0 : 1) + " " + esc(r.dose_unit);
+        }).join(" · ");
+      panel.appendChild(mix);
+    }
+
+    var src = document.createElement("p");
+    src.className = "panel__note panel__note--attribution";
+    src.textContent = "Source: CICR advisory issue " + issue + " (span provenance on every row).";
+    panel.appendChild(src);
+
+    return panel;
+  }
+
   /* ------------------------------------------------------------------ the view */
   function render() {
     var host = document.getElementById("overview");
@@ -361,6 +466,8 @@
     head.innerHTML = "Growth of " + App.state.pest.replace(/_/g, " ") + " this week: " +
       _above + " of " + _total + " locations above ETL.";
     host.appendChild(head);
+
+    host.appendChild(pesticidePanel());
 
     var grid = document.createElement("div");
     grid.className = "grid overview__grid";

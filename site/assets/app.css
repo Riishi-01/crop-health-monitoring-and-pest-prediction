@@ -556,8 +556,14 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
 }
 .tag--false { color: var(--color-danger); border-color: var(--color-danger); }
 
-.kpi-row {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+.pesticide-panel { margin: var(--space-4) 0; }
+.pesticide__acres { margin: var(--space-3) 0; }
+.pesticide__acres .field { max-width: 200px; }
+.pesticide__table { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; }
+.pesticide__table th, .pesticide__table td { padding: var(--space-2) var(--space-3); border-bottom: var(--rule); text-align: left; }
+.pesticide__table th { font-family: var(--font-mono); font-size: var(--type-xs); letter-spacing: 0.06em; color: var(--color-ink-muted); }
+.pesticide__table td { font-family: var(--font-mono); font-size: var(--type-sm); }
+.pesticide__total { font-weight: 600; }
   gap: 0; margin: var(--space-4) 0 var(--space-5);
   border-top: 2px solid var(--color-ink);
   border-bottom: var(--rule);
