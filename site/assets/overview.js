@@ -114,11 +114,8 @@
   function whyPanel(pest, week) {
     var panel = document.createElement("section");
     panel.className = "panel panel--detail overview__why";
-    panel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Why " +
-      esc(pest.replace(/_/g, " ")) + " is " + (function () {
-        var r = App.risk("warangal", pest, week);
-        return r ? num(r.risk, 3) : "—";
-      })() + "?</h2></div>";
+    panel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Conditions predicting " +
+      esc(pest.replace(/_/g, " ")) + "</h2></div>";
 
     var risk = App.risk("warangal", pest, week);
     var weather = (DATA.weather_weekly || []).filter(function (w) {
@@ -148,7 +145,8 @@
       });
     });
 
-    var dl = document.createElement("dl");
+    var box = document.createElement("div");
+    box.className = "why-box";
     var rows = [];
     if (weather) {
       rows.push(["Avg temperature (7d)", num(weather.tmean_c, 1) + " °C (max " + num(weather.tmax_c, 1) + ")"]);
@@ -161,21 +159,20 @@
       rows.push(["NDMI (moisture)", num(parseFloat(spectral.ndmi_median), 3)]);
     }
     if (mechWeek) {
-      var pest = (mechWeek.pests || {})[pest] || {};
-      rows.push(["Growth stage", pest.stage || "—"]);
-      rows.push(["DAS", pest.das || "—"]);
+      var pestInfo = (mechWeek.pests || {})[pest] || {};
+      rows.push(["Growth stage", pestInfo.stage || "—"]);
+      rows.push(["DAS", pestInfo.das || "—"]);
     }
     rows.push(["Model output", (risk ? num(risk.risk, 3) : "—") + " (" + (risk && risk.observed === "1" ? "above" : "below") + " ETL)"]);
 
     rows.forEach(function (r) {
-      var dt = document.createElement("dt");
-      dt.textContent = r[0];
-      var dd = document.createElement("dd");
-      dd.textContent = r[1];
-      dl.appendChild(dt);
-      dl.appendChild(dd);
+      var cell = document.createElement("div");
+      cell.className = "why-box__cell";
+      cell.innerHTML = '<span class="why-box__label">' + esc(r[0]) + "</span>" +
+        '<span class="why-box__value">' + esc(r[1]) + "</span>";
+      box.appendChild(cell);
     });
-    panel.appendChild(dl);
+    panel.appendChild(box);
 
     var note = document.createElement("p");
     note.className = "panel__note";

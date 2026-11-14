@@ -174,8 +174,8 @@
       rankMarkers.push(marker);
     });
 
-    // fit bounds
-    try { map.fitBounds(fieldLayer.getBounds(), { padding: [20, 20] }); } catch (e) {}
+    // fit bounds, then zoom in one level so field values are visible
+    try { map.fitBounds(fieldLayer.getBounds(), { padding: [20, 20] }); map.setZoom(map.getZoom() + 1); } catch (e) {}
 
     // legend
     renderLegend(layerObj, { lo: lo, hi: hi });

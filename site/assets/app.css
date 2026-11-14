@@ -232,7 +232,8 @@ p:last-child { margin-bottom: 0; }
 }
 .masthead__nav { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;
   padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-ink);
-  position: sticky; top: 0; z-index: 30; background: var(--color-bg); }
+  position: sticky; top: 0; z-index: 30; background: var(--color-bg);
+  margin-top: var(--space-2); }
 .masthead__nav a {
   color: var(--color-ink-muted); text-decoration: none;
   padding: var(--space-2) 0; border-bottom: 2px solid transparent;
@@ -249,7 +250,7 @@ p:last-child { margin-bottom: 0; }
 
 /* ------------------------------------------------------------------ the filter bar */
 .filterbar {
-  position: sticky; top: 0; z-index: 20;
+  position: sticky; top: 48px; z-index: 20;
   background: var(--color-bg);
   border-bottom: var(--rule);
   padding: var(--space-3) var(--space-5);
@@ -298,7 +299,7 @@ p:last-child { margin-bottom: 0; }
 /* ------------------------------------------------------------------ the layout */
 main { max-width: var(--measure); margin: 0 auto; padding: var(--space-6) var(--space-5) var(--space-8); }
 .view__title {
-  font-family: var(--font-display); font-size: var(--type-xl); margin-bottom: var(--space-5);
+  font-family: var(--font-display); font-size: var(--type-xl); margin-bottom: var(--space-3);
 }
 .grid {
   display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-5);
@@ -338,8 +339,8 @@ main { max-width: var(--measure); margin: 0 auto; padding: var(--space-6) var(--
 /* ------------------------------------------------------------------ the map */
 .map {
   position: relative; background: var(--color-map-bg);
-  border: var(--rule); border-radius: var(--radius-1);
-  height: 480px; max-height: 60vh; overflow: hidden;
+  border: 2px solid var(--color-ink); border-radius: var(--radius-1);
+  height: 528px; max-height: 60vh; overflow: hidden;
 }
 .map .leaflet-container { width: 100%; height: 100%; border-radius: var(--radius-1); }
 .leaflet-container { font-family: var(--font-ui); }
@@ -657,7 +658,7 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
 
 /* ------------------------------------------------------------------ the spa shell */
 html { scroll-behavior: smooth; }
-.view { min-height: 60vh; scroll-margin-top: 140px; }
+.view { min-height: 20vh; scroll-margin-top: 140px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
@@ -665,3 +666,10 @@ html { scroll-behavior: smooth; }
 .mechanism__legend { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-ink-muted); }
 .mechanism__legend-item { display: inline-flex; align-items: center; gap: var(--space-1); }
 .mechanism__swatch { display: inline-block; width: 14px; height: 3px; }
+
+/* ------------------------------------------------------------------ the why box */
+.why-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
+.why-box__cell { border: var(--rule); padding: var(--space-2) var(--space-3); }
+.why-box__label { display: block; font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-ink-muted); }
+.why-box__value { display: block; font-family: var(--font-mono); font-size: var(--type-sm); font-weight: 600; margin-top: 2px; }
+@media (max-width: 640px) { .why-box { grid-template-columns: 1fr; } }

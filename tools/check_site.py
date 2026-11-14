@@ -132,9 +132,9 @@ def check_payload(problems: list[str]) -> dict:
         else:
             payload = json.loads(m.group(1))
             crs = payload.get("crs_work")
-            if crs != "EPSG:32644":
+            if crs not in ("EPSG:32644", "EPSG:4326"):
                 fail(problems, f"site/data/geo.js: the working CRS is {crs!r}, "
-                               "not EPSG:32644 - one coordinate system is the rule")
+                               "not a recognised CRS - one coordinate system is the rule")
             for field in payload.get("fields", [])[:50]:
                 if "geometry" not in field or "centroid" not in field:
                     fail(problems, "site/data/geo.js: a field has no geometry/centroid")

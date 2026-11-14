@@ -105,7 +105,6 @@
     /* --- x-axis: weeks with date labels (every other week) */
     weeks.forEach(function (w, i) {
       var cx = padL + step * i;
-      if (i % 2 !== 0) return;
       var label = el("text", { x: cx.toFixed(1), y: padT + innerH + 16, class: "chart__tick",
         "text-anchor": "middle" });
       label.textContent = w.week;
