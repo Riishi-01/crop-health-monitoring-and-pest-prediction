@@ -20,7 +20,7 @@ from __future__ import annotations
 import csv
 import json
 from collections import defaultdict
-from pathlib import Path
+from datetime import date, timedelta
 from statistics import median
 
 from .paths import CURATED, ensure_dirs, utcnow
@@ -115,8 +115,12 @@ def spectral_weekly(district: str = "warangal") -> dict:
         n_fields = n_fields_per_window[w]
         coverage = (len(res) / n_fields) if n_fields else 0.0
         weeks = sorted(window_to_weeks.get(w, []))
+        start = date(2026, 6, 1) + timedelta(days=w * 10)
+        end = start + timedelta(days=9)
         rows_out.append({
             "window_index": w,
+            "window_start": start.isoformat(),
+            "window_end": end.isoformat(),
             "advisory_weeks": ",".join(str(x) for x in weeks) if weeks else "",
             "n_fields": n_fields,
             "n_with_ndvi": len(ndvi),

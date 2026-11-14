@@ -35,7 +35,7 @@ REQUIRED_IDS = [
     "f-pest", "f-week", "f-layer", "f-window", "f-search",
     "status", "kpis", "map", "map-desc", "legend", "detail",
     "tablewrap", "table-note", "overview", "mechanism", "validation",
-    "provenance", "limits", "footer-meta",
+    "provenance", "limits", "footer-meta", "spectral",
 ]
 
 #: The routes the router knows about.

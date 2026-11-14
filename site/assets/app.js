@@ -399,6 +399,7 @@
       if (state.view === "fields") {
         renderKpis();
         if (App.map) App.map.render();
+        if (App.spectral) App.spectral.render();
         if (App.table) App.table.render();
         if (App.detail) App.detail.render();
       } else if (state.view === "overview") {
@@ -433,9 +434,13 @@
     renderFilters();
     renderBasemapControl();
     renderStatus();
-    renderView();
     document.querySelectorAll("[data-view]").forEach(function (section) {
       section.hidden = section.dataset.view !== state.view;
+    });
+    // force reflow so Leaflet sees the container's height
+    void document.body.offsetHeight;
+    renderView();
+    document.querySelectorAll("[data-view]").forEach(function (section) {
       if (!section.hidden) {
         section.classList.remove("motion-enter");
         void section.offsetWidth;

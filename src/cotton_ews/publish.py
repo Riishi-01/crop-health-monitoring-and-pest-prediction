@@ -392,29 +392,27 @@ def build_geo() -> dict:
       lost) and the JSON is written compactly, which takes the payload from 28 MB to
       about a quarter of that.
     """
+    from rasterio.warp import transform as _crs_transform
     aoi = read_json(GEO / "aoi.geojson", {"features": []})
     districts = []
     for f in aoi.get("features", []):
         p = f.get("properties", {})
         geom = f.get("geometry") or {}
+        # WGS84 (EPSG:4326) — the district outline as published by geoBoundaries.
+        # Leaflet needs lon/lat; the UTM working CRS is no longer published.
         districts.append({
             "slug": p.get("slug"),
             "area_km2": p.get("area_km2"),
-            "geometry": _to_working_crs(geom),
-            # the basemap tiles are computed from the **display** geometry, before the
-            # transform: the tile grid is a Web Mercator grid, so it needs lon/lat
-            "_display": geom,
+            "geometry": geom,
         })
 
-    # the optional online basemap: the tiles that cover each district, with their
-    # matrices in the working CRS
+    # the optional online basemap: the tiles that cover each district
     basemap = {"url": OSM_TILE_URL, "attribution": OSM_ATTRIBUTION, "tiles": {}}
     for d in districts:
         zooms = BASEMAP_ZOOMS + (BASEMAP_ZOOMS_EXTRA if d["slug"] == "warangal" else ())
-        tiles = _basemap_tiles(d.get("_display") or {}, zooms)
+        tiles = _basemap_tiles(d.get("geometry") or {}, zooms)
         if tiles:
             basemap["tiles"][d["slug"]] = tiles
-        d.pop("_display", None)
 
     classes = _crop_classes()
     fields = []
@@ -429,13 +427,20 @@ def build_geo() -> dict:
         # they cost 8 MB of payload. 30 m is three pixels - the shape stays recognisable.
         ring = _simplify_ring(ring, MAP_TOLERANCE_M)
         cx, cy = _ring_centroid(ring)
+        # WGS84 (EPSG:4326) ring for Leaflet: [lon, lat] pairs.
+        xs = [p[0] for p in ring]
+        ys = [p[1] for p in ring]
+        lons, lats = _crs_transform(f"EPSG:{WORKING_EPSG}", "EPSG:4326", xs, ys)
+        ring_wgs84 = [[round(lons[i], 5), round(lats[i], 5)] for i in range(len(ring))]
+        cxs, cys = _crs_transform(f"EPSG:{WORKING_EPSG}", "EPSG:4326", [cx], [cy])
+        centroid_wgs84 = [round(cxs[0], 5), round(cys[0], 5)]
         fields.append({
             "id": p.get("field_id"),
             "district": p.get("field_id", "").split("-")[0],
             "area_ha": _num(p.get("area_ha")),
             "area_class": p.get("area_class", "field"),
-            "geometry": [[int(round(x)), int(round(y))] for x, y in ring],
-            "centroid": [int(round(cx)), int(round(cy))],
+            "geometry": ring_wgs84,
+            "centroid": centroid_wgs84,
             "peak_ndvi": _num(p.get("peak_ndvi")),
             "sos_doy": p.get("sos_doy"),
             "sos_source": p.get("sos_source"),
@@ -466,9 +471,10 @@ def build_geo() -> dict:
         published = published + extra
         published.sort(key=lambda f: f["id"])
     return {
-        # the CRS identifiers are strings, as the data contract says: "EPSG:32644"
-        "crs_work": f"EPSG:{WORKING_EPSG}",
-        "crs_display": f"EPSG:{DISPLAY_EPSG}",
+        # the CRS is now WGS84 (EPSG:4326): Leaflet needs lon/lat, and the district
+        # outlines from geoBoundaries are already in this CRS.
+        "crs_work": "EPSG:4326",
+        "crs_display": "EPSG:4326",
         "districts": districts,
         "basemap": basemap,
         "fields": published,
