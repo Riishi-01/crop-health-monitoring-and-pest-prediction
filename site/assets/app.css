@@ -230,10 +230,11 @@ p:last-child { margin-bottom: 0; }
   font-size: var(--type-display); letter-spacing: -0.015em;
   max-width: 56ch; margin: 0;
 }
-.masthead__nav { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;
+.masthead__nav { display: flex; flex-wrap: nowrap; gap: var(--space-4); align-items: center;
   padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-ink);
   position: sticky; top: 0; z-index: 30; background: var(--color-bg);
-  margin-top: var(--space-2); }
+  margin-top: var(--space-2); overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.masthead__nav::-webkit-scrollbar { display: none; }
 .masthead__nav a {
   color: var(--color-ink-muted); text-decoration: none;
   padding: var(--space-2) 0; border-bottom: 2px solid transparent;

@@ -460,6 +460,7 @@
     /* scroll-spy: highlight the nav item of the section most in view */
     if (window.IntersectionObserver) {
       var spy = new IntersectionObserver(function (entries) {
+        if (window._scrolling) return;
         entries.forEach(function (e) {
           if (e.isIntersecting) {
             var view = e.target.dataset.view;
@@ -467,13 +468,29 @@
               if (a.dataset.route === view) a.setAttribute("aria-current", "page");
               else a.removeAttribute("aria-current");
             });
-            state.view = view;
-            writeHash();
+            if (state.view !== view) {
+              state.view = view;
+              writeHash();
+            }
           }
         });
-      }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+      }, { rootMargin: "-10% 0px -80% 0px", threshold: 0 });
       document.querySelectorAll("[data-view]").forEach(function (s) { spy.observe(s); });
     }
+
+    /* nav clicks: smooth scroll, prevent default hash jump */
+    document.querySelectorAll("[data-route]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var view = a.dataset.route;
+        state.view = view;
+        window._scrolling = true;
+        var sec = document.getElementById("sec-" + view);
+        if (sec && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        writeHash();
+        setTimeout(function () { window._scrolling = false; }, 800);
+      });
+    });
 
     document.getElementById("f-pest").addEventListener("change", function (e) {
       App.set({ pest: e.target.value });
