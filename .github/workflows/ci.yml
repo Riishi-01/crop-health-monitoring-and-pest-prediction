@@ -67,7 +67,7 @@ jobs:
       - name: The site contracts
         run: python tools/check_site.py
 
-      - name: The table logic: the filter, the sort and the CSV
+      - name: "The table logic: the filter, the sort and the CSV"
         run: node tools/check_table.js
 
       - name: The overview, the mechanism chart and the map
