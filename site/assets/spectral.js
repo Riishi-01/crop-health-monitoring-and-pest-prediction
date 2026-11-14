@@ -90,7 +90,8 @@
       }
     }
 
-    // district median line
+    var lineColor = state.layer === "ndre" ? "#74a9cf" : state.layer === "ndmi" ? "#6baed6" : "#31a354";
+    // median line
     var lineD = "";
     var hasLine = false;
     windows.forEach(function (w, i) {
@@ -103,7 +104,7 @@
       var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("d", lineD);
       path.setAttribute("fill", "none");
-      path.setAttribute("stroke", "var(--color-accent)");
+      path.setAttribute("stroke", lineColor);
       path.setAttribute("stroke-width", "2");
       svg.appendChild(path);
     }
@@ -174,8 +175,7 @@
 
     var note = document.createElement("p");
     note.className = "panel__note";
-    note.textContent = "district median per composite window · IQR band (NDVI only) · " +
-      "click a field on the map to overlay its own series · gaps are missing windows, not zeros";
+    note.textContent = "district median · IQR band · click a field to overlay its series · gaps are missing windows";
     host.appendChild(note);
   }
 

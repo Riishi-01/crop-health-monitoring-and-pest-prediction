@@ -624,6 +624,14 @@ def build_bundle() -> dict:
         "label_audit": read_json(CURATED / "label_audit.json", {}) or {},
         "fusion_report": read_json(CURATED / "fusion_report.json", {}) or {},
         "spectral_weekly": _read_csv(CURATED / "spectral_weekly.csv"),
+        "weather_weekly": [
+            {"issue_id": r.get("issue_id"), "week": _roman_to_int(r.get("issue_id")),
+             "week_start": r.get("week_start"), "week_end": r.get("week_end"),
+             "n_days": _num(r.get("n_days")), "tmax_c": _num(r.get("tmax_c")),
+             "tmin_c": _num(r.get("tmin_c")), "tmean_c": _num(r.get("tmean_c")),
+             "rh_pct": _num(r.get("rh_pct")), "rainfall_mm": _num(r.get("rainfall_mm"))}
+            for r in _read_csv(CURATED / "weather_weekly.csv")
+        ],
         "spectral_model": read_json(CURATED / "spectral_model.json", {}) or {},
         "pesticide": [
             {"issue_id": r.get("issue_id"), "week": _roman_to_int(r.get("issue_id")),
@@ -694,6 +702,7 @@ def publish() -> dict:
                       "field_features": len(bundle["field_features"]),
                       "field_ranking": len(bundle["field_ranking"]),
                       "spectral_weekly": len(bundle["spectral_weekly"]),
+                      "weather_weekly": len(bundle["weather_weekly"]),
                       "spectral_model": 1 if bundle["spectral_model"] else 0,
                       "pesticide": len(bundle["pesticide"]),
                       "window_quality": len(bundle["window_quality"])},

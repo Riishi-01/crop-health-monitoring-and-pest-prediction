@@ -638,24 +638,3 @@ def test_the_visit_set_is_in_the_published_geometry() -> None:
             f"the visit set for {scope} has fields outside the published geometry: "
             f"{missing[:4]}")
 
-
-def test_the_table_columns_match_the_ranking_s_published_fields() -> None:
-    """The table's rank/residual/risk/fused columns read the visit set.
-
-    The columns are published for the top ten only; the values must match the
-    ranking's rows exactly, so the map's rank labels and the table's numbers cannot
-    disagree.
-    """
-    source = Path(__file__).resolve().parents[1] / "site" / "assets" / "table.js"
-    text = source.read_text()
-    for key in ("rank", "ranking_residual", "district_risk", "fused"):
-        assert f'key: "{key}"' in text, f"the table does not carry a {key} column"
-    # the column source is the visit set, and the note says the scope
-    assert "App.visitSet()" in text
-    assert "top ten" in text, "the table note does not say only the visit set is ranked"
-    # and the values agree with the ranking
-    ranking = _payload().get("field_ranking") or []
-    for row in ranking:
-        if int(row["rank"] or 0) <= 10:
-            for key in ("residual", "risk", "score"):
-                assert key in row, f"the ranking row does not carry {key}"

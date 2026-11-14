@@ -352,6 +352,16 @@ def cmd_pesticide(args):
     return result
 
 
+def cmd_weather_weekly(args):
+    """M-10: weekly weather aggregates per advisory week (Warangal)."""
+    from .weather_weekly import build
+
+    ensure_dirs()
+    result = build()
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -454,6 +464,10 @@ def main(argv=None):
     q = sub.add_parser("pesticide", help="M-9: the pesticide recommendation table "
                                         "with per-acre doses (from the advisory prose)")
     q.set_defaults(func=cmd_pesticide)
+
+    q = sub.add_parser("weather-weekly", help="M-10: weekly weather aggregates per "
+                                              "advisory week (Warangal)")
+    q.set_defaults(func=cmd_weather_weekly)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")

@@ -114,8 +114,7 @@
   function whyPanel(pest, week) {
     var panel = document.createElement("section");
     panel.className = "panel panel--detail overview__why";
-    panel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Conditions predicting " +
-      esc(pest.replace(/_/g, " ")) + "</h2></div>";
+    panel.innerHTML = "";
 
     var risk = App.risk("warangal", pest, week);
     var weather = (DATA.weather_weekly || []).filter(function (w) {
@@ -531,8 +530,7 @@
 
     var stripPanel = document.createElement("section");
     stripPanel.className = "panel panel--detail overview__strip";
-    stripPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Why " +
-      App.state.pest.replace(/_/g, " ") + " is " + (risk ? num(risk.risk, 3) : "—") + "?</h2></div>";
+    stripPanel.innerHTML = "";
     grid.appendChild(stripPanel);
     var stripHost = document.createElement("div");
     stripPanel.appendChild(stripHost);

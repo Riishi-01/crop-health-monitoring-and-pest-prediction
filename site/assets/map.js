@@ -79,6 +79,10 @@
     host.style.width = "100%";
     map = L.map(host, { zoomControl: false, attributionControl: false });
     L.control.zoom({ position: "topright" }).addTo(map);
+    map.on("zoomend", function () {
+      var el = document.getElementById("map-zoom");
+      if (el) el.textContent = map.getZoom();
+    });
   }
 
   function render() {
@@ -176,6 +180,8 @@
 
     // fit bounds, then zoom in one level so field values are visible
     try { map.fitBounds(fieldLayer.getBounds(), { padding: [20, 20] }); map.setZoom(map.getZoom() + 1); } catch (e) {}
+    var zel = document.getElementById("map-zoom");
+    if (zel && map) zel.textContent = map.getZoom();
 
     // legend
     renderLegend(layerObj, { lo: lo, hi: hi });

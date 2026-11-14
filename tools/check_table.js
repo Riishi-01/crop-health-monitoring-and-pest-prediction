@@ -81,6 +81,7 @@ console.log("  the first by the peak NDVI, ascending:",
  * visit set the way table.js reads them */
 App.state.q = "";
 App.state.facets.minarea = false;
+App.state.facets.cotton = false;
 rows = App.table.filtered();
 var cols = ["id", "area_ha", "area_class", "crop_class", "peak_ndvi", "sos_doy", "gsl_days", "n_windows_above"];
 var csv = cols.join(",") + "\n" + rows.map(function (f) {

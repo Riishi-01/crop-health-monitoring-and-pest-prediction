@@ -96,3 +96,6 @@ clean-dist: ## Remove the composites (keeps the ledger and the index)
 
 spectral-model: ## M-8: the spectral pest model (does the canopy signature add signal?)
 	$(PY) -m cotton_ews spectral-model
+
+weather-weekly: ## M-10: weekly weather aggregates per advisory week (Warangal)
+	$(PY) -m cotton_ews weather-weekly
