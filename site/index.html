@@ -38,10 +38,6 @@
       <select id="f-week" class="field__control"></select>
     </label>
     <label class="field">
-      <span class="field__label">Map layer</span>
-      <select id="f-layer" class="field__control"></select>
-    </label>
-    <label class="field">
       <span class="field__label">Composite window</span>
       <select id="f-window" class="field__control"></select>
     </label>
@@ -63,6 +59,7 @@
         <div class="panel__head">
           <h2 class="panel__title" id="map-h">The field layer</h2>
           <div class="panel__tools">
+            <select id="f-layer" class="field__control field__control--inline" aria-label="Map layer"></select>
             <button type="button" class="button button--icon" data-action="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" class="button button--icon" data-action="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" class="button" data-action="fit">Fit</button>

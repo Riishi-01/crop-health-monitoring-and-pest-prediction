@@ -7,7 +7,7 @@
   "use strict";
 
   var App = window.App;
-  var MAX_ROWS = 200;
+  var INITIAL = 5, STEP = 10;
 
   var COLUMNS = [
     { key: "id", label: "Field", align: "left", get: function (f) { return f.id; } },
@@ -20,22 +20,7 @@
     { key: "peak_ndvi", label: "Peak NDVI", align: "right", get: function (f) { return f.peak_ndvi; } },
     { key: "sos_doy", label: "SOS (day)", align: "right", get: function (f) { return f.sos_doy; } },
     { key: "gsl_days", label: "GSL (d)", align: "right", get: function (f) { return f.gsl_days; } },
-    { key: "n_windows_above", label: "Windows above", align: "right", get: function (f) { return f.n_windows_above; } },
-    /* the ranking's columns, for the selected (pest, week). Only the visit set — the
-     * top ten — carries them, because only the visit set is published; every other
-     * field shows an em dash rather than a zero. */
-    { key: "rank", label: "Rank", align: "right",
-      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.rank : null; },
-      csv: function (f) { var r = App.visitSet()[f.id]; return r ? r.rank : ""; } },
-    { key: "ranking_residual", label: "Residual (ranked)", align: "right",
-      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.residual : null; },
-      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.residual !== null ? r.residual : ""; } },
-    { key: "district_risk", label: "District risk", align: "right",
-      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.risk : null; },
-      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.risk !== null ? r.risk : ""; } },
-    { key: "fused", label: "Fused score", align: "right",
-      get: function (f) { var r = App.visitSet()[f.id]; return r ? r.score : null; },
-      csv: function (f) { var r = App.visitSet()[f.id]; return r && r.score !== null ? r.score : ""; } }
+    { key: "n_windows_above", label: "Windows above", align: "right", get: function (f) { return f.n_windows_above; } }
   ];
 
   function filtered() {
@@ -69,8 +54,6 @@
     if (v === null || v === undefined) return "—";
     if (col.key === "area_ha") return Number(v).toFixed(2);
     if (col.key === "peak_ndvi") return Number(v).toFixed(3);
-    if (col.key === "ranking_residual" || col.key === "fused" ||
-        col.key === "district_risk") return Number(v).toFixed(3);
     if (col.key === "crop_class") {
       return '<span class="swatch" style="background:' + cropColor(f.crop_class) + '"></span>' + v;
     }
@@ -88,6 +71,9 @@
     var note = document.getElementById("table-note");
     if (!host) return;
     var state = App.state;
+    var sig = state.district + "|" + state.pest + "|" + state.week + "|" + state.q + "|" +
+      JSON.stringify(state.facets) + "|" + state.sort + "|" + state.dir;
+    if (state._tableSig !== sig) { state.rowsVisible = INITIAL; state._tableSig = sig; }
     var rows = filtered();
 
     if (!rows.length) {
@@ -108,7 +94,8 @@
     });
     head += "</tr></thead>";
 
-    var shown = rows.slice(0, MAX_ROWS);
+    if (state.rowsVisible === undefined) state.rowsVisible = INITIAL;
+    var shown = rows.slice(0, state.rowsVisible || INITIAL);
     var body = "<tbody>";
     shown.forEach(function (f) {
       var sel = f.id === state.selected ? ' aria-selected="true"' : "";
@@ -120,7 +107,15 @@
     });
     body += "</tbody>";
 
-    host.innerHTML = "<table>" + head + body + "</table>";
+    var moreBtn = "";
+    if ((state.rowsVisible || INITIAL) < rows.length) {
+      moreBtn = '<button type="button" class="button" data-action="more" style="margin-top:var(--space-3)">Load 10 more</button>';
+    }
+    host.innerHTML = "<table>" + head + body + "</table>" + moreBtn;
+    var mb = host.querySelector("[data-action=more]");
+    if (mb) mb.addEventListener("click", function () {
+      App.set({ rowsVisible: (state.rowsVisible || INITIAL) + STEP });
+    });
 
     host.querySelectorAll("[data-sort]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -138,14 +133,12 @@
 
     if (note) {
       var parts = [];
-      parts.push(rows.length > MAX_ROWS
-        ? "showing the first " + MAX_ROWS + " of " + rows.length.toLocaleString("en-IN") +
-          " matching fields — refine the filter, or export the CSV for the whole set"
-        : rows.length.toLocaleString("en-IN") + " fields");
-      parts.push("rank · residual (ranked) · district risk · fused score belong to " +
-        "<b>" + state.pest.replace(/_/g, " ") + "</b> in advisory week <b>" +
-        state.week + "</b>, and only the visit set — the top ten — carries them: " +
-        "every other field shows an em dash");
+      var parts = [];
+      var shownN = state.rowsVisible || INITIAL;
+      parts.push(shownN >= rows.length
+        ? rows.length.toLocaleString("en-IN") + " fields"
+        : "showing " + shownN + " of " + rows.length.toLocaleString("en-IN") +
+          " matching fields");
       if (state.selected && !shown.some(function (f) { return f.id === state.selected; })) {
         parts.push("the selected field " + state.selected +
           " is outside this view — sort or filter to bring it into view");

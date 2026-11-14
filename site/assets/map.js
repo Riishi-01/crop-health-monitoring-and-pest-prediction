@@ -24,6 +24,36 @@
     return "rgb(" + r + "," + g + "," + b + ")";
   }
 
+  // named scientific ramps, one per index — the legend uses the same resolver
+  var RAMPS = {
+    ndvi:     [["#d9c9a0",0],["#addd8e",0.5],["#31a354",1]],
+    ndre:     [["#f7fbff",0],["#74a9cf",0.5],["#053061",1]],
+    ndmi:     [["#eff3ff",0],["#6baed6",0.5],["#08519c",1]],
+    residual: [["#35978f",0],["#f7f7f7",0.5],["#bf812d",1]],
+    seq:      [["#e8e4d8",0],["#8c8570",1]]
+  };
+
+  function rampColor(layerId, t) {
+    if (t < 0) t = 0; if (t > 1) t = 1;
+    var stops = RAMPS[layerId] || RAMPS.seq;
+    // find the segment
+    for (var i = 0; i < stops.length - 1; i++) {
+      if (t >= stops[i][1] && t <= stops[i+1][1]) {
+        var t0 = stops[i][1], t1 = stops[i+1][1];
+        var f = (t1 - t0) === 0 ? 0 : (t - t0) / (t1 - t0);
+        var c0 = stops[i][0], c1 = stops[i+1][0];
+        // parse hex
+        function hex(h) { return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; }
+        var a = hex(c0), b = hex(c1);
+        var r = Math.round(a[0] + (b[0]-a[0])*f);
+        var g = Math.round(a[1] + (b[1]-a[1])*f);
+        var bl = Math.round(a[2] + (b[2]-a[2])*f);
+        return "rgb(" + r + "," + g + "," + bl + ")";
+      }
+    }
+    return stops[stops.length-1][0];
+  }
+
   function catColor(v) {
     var colors = ["#d9d9d9", "#a6cee3", "#1f78b4", "#b2df8a", "#33a02c", "#fb9a99", "#e31a1c", "#fdbf6f"];
     return colors[v] || "#d9d9d9";
@@ -113,7 +143,7 @@
           var v = layerObj.get(f);
           var t = (v === null || v === undefined) ? 0 : (v - lo) / (hi - lo);
           if (t < 0) t = 0; if (t > 1) t = 1;
-          var color = layerObj.ramp === "cat" ? catColor(v) : seqColor(t);
+          var color = layerObj.ramp === "cat" ? catColor(v) : rampColor(layerObj.id, t);
           var isVisit = !!visit[f.id];
           return {
             fillColor: color, fillOpacity: 0.75,
@@ -185,7 +215,7 @@
     }
     var ramp = "";
     for (var i = 0; i <= 7; i++) {
-      ramp += '<span class="legend__step" style="background:' + seqColor(i / 7) + '"></span>';
+      ramp += '<span class="legend__step" style="background:' + rampColor(layerObj.id, i / 7) + '"></span>';
     }
     var note = layerObj.note ? '<span class="legend__note" title="' +
       esc(layerObj.note_full || layerObj.note) + '">' + layerObj.note + '</span>' : "";

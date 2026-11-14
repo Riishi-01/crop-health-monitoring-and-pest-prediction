@@ -54,7 +54,79 @@
     for (var i = 0; i < coords.length; i++) walk(coords[i], visit);
   }
 
-  /* ------------------------------------------------------------------ the choropleth */
+  /* ------------------------------------------------------------------ the warangal risk panel (Warangal only) */
+  function warangalRisk(host) {
+    var risk = App.risk("warangal", App.state.pest, App.state.week);
+    var t = risk && risk.risk !== null ? Math.max(0, Math.min(1, risk.risk)) : 0;
+    var color = seqColor(t);
+    host.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "warangal-risk";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 200 200");
+    svg.setAttribute("class", "warangal-risk__svg");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    // Warangal outline from the district geometry (first district)
+    var d = null;
+    (App.districts || []).forEach(function (x) { if (x.slug === "warangal") d = x; });
+    if (d && d.geometry && d.geometry.coordinates) {
+      var ring = [];
+      function walk(c) { if (typeof c[0] === "number") { ring.push(c); } else { c.forEach(walk); } }
+      walk(d.geometry.coordinates);
+      if (ring.length) {
+        var xs = ring.map(function (p) { return p[0]; });
+        var ys = ring.map(function (p) { return p[1]; });
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+        var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+        var pad = Math.max(x1-x0, y1-y0) * 0.05;
+        var s = 180 / Math.max(x1-x0+2*pad, y1-y0+2*pad);
+        var mx = (200 - (x1-x0+2*pad)*s)/2, my = (200 - (y1-y0+2*pad)*s)/2;
+        var pathD = ring.map(function (p, i) {
+          return (i ? "L" : "M") + ((p[0]-x0+pad)*s+mx).toFixed(1) + "," + ((y1+pad-p[1])*s+my).toFixed(1);
+        }).join(" ") + " Z";
+        path.setAttribute("d", pathD);
+      }
+    }
+    path.setAttribute("fill", risk ? color : "var(--color-map-bg)");
+    path.setAttribute("stroke", "var(--color-ink)");
+    path.setAttribute("stroke-width", "1.5");
+    svg.appendChild(path);
+    var val = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    val.setAttribute("x", "100"); val.setAttribute("y", "100");
+    val.setAttribute("text-anchor", "middle"); val.setAttribute("dominant-baseline", "middle");
+    val.setAttribute("font-family", "var(--font-mono)"); val.setAttribute("font-size", "18");
+    val.setAttribute("font-weight", "600");
+    val.textContent = risk ? num(risk.risk, 3) : "—";
+    svg.appendChild(val);
+    wrap.appendChild(svg);
+
+    var legend = document.createElement("div");
+    legend.className = "legend";
+    var ramp = document.createElement("div");
+    ramp.className = "legend__ramp";
+    for (var i = 0; i <= 7; i++) {
+      var step = document.createElement("span");
+      step.className = "legend__step";
+      step.style.background = seqColor(i / 7);
+      ramp.appendChild(step);
+    }
+    var scale = document.createElement("div");
+    scale.className = "legend__scale";
+    scale.innerHTML = "<span>0</span><span>predicted growth ⓘ</span><span>1</span>";
+    legend.appendChild(ramp);
+    legend.appendChild(scale);
+    wrap.appendChild(legend);
+
+    var note = document.createElement("p");
+    note.className = "panel__note";
+    note.textContent = (risk && risk.observed === "1" ? "Above ETL this week" : "Below ETL this week") +
+      " · probability " + (risk ? num(risk.risk, 3) : "—");
+    wrap.appendChild(note);
+
+    host.appendChild(wrap);
+  }
+
+  /* ------------------------------------------------------------------ the choropleth (legacy, unused) */
   function choropleth(host) {
     var districts = App.districts;
     if (!districts.length) {
@@ -309,38 +381,6 @@
     return (parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0]);
   }
 
-  function kpiRow() {
-    var wrap = document.createElement("div");
-    wrap.className = "kpi-row";
-    var state = App.state;
-    var risk = App.risk(state.district, state.pest, state.week);
-    var visit = App.visitSet();
-    var visitN = Object.keys(visit).filter(function (k) { return k !== "__key"; }).length;
-    var q = (DATA.window_quality || []).filter(function (w) { return w.window === state.window; })[0];
-    var clear = q ? (q.clear_fraction * 100).toFixed(0) + " % clear" : "—";
-    /* N of M locations above ETL this week */
-    var rows = (DATA.district_risk || []).filter(function (r) {
-      return r.pest === state.pest && (r.week === state.week || Number(r.week) === Number(state.week));
-    });
-    var above = rows.filter(function (r) { return r.observed === "1" || r.observed === 1; }).length;
-    var total = rows.length;
-    var weekInfo = App.week ? App.week(state.week) : null;
-    var endDate = weekInfo && weekInfo.end ? " · " + fmtDate(weekInfo.end) : "";
-    var kpis = [
-      { v: above + " of " + total, l: "Pest growth · " + state.pest.replace(/_/g, " ") },
-      { v: visitN, l: "Fields to visit first" },
-      { v: (App.fields.length || 0).toLocaleString("en-IN"), l: "Fields mapped" },
-      { v: "Composite window · " + state.window + " (" + clear + ")" + endDate, l: "advisory week " + state.week }
-    ];
-    kpis.forEach(function (k) {
-      var cell = document.createElement("div");
-      cell.className = "kpi";
-      cell.innerHTML = '<span class="kpi__value">' + k.v + "</span>" +
-        '<span class="kpi__label">' + k.l + "</span>";
-      wrap.appendChild(cell);
-    });
-    return wrap;
-  }
 
   /* ------------------------------------------------------------------ the pesticide panel */
   function fmtAcres(ha) {
@@ -453,18 +493,13 @@
     if (!host) return;
     host.innerHTML = "";
 
-    host.appendChild(kpiRow());
-
-    var _rows = (DATA.district_risk || []).filter(function (r) {
-      return r.pest === App.state.pest && (r.week === App.state.week || Number(r.week) === Number(App.state.week));
-    });
-    var _above = _rows.filter(function (r) { return r.observed === "1" || r.observed === 1; }).length;
-    var _total = _rows.length;
+    var risk = App.risk("warangal", App.state.pest, App.state.week);
 
     var head = document.createElement("p");
     head.className = "panel__note";
-    head.innerHTML = "Growth of " + App.state.pest.replace(/_/g, " ") + " this week: " +
-      _above + " of " + _total + " locations above ETL.";
+    head.innerHTML = "Growth of " + App.state.pest.replace(/_/g, " ") + " in Warangal this week: " +
+      (risk && risk.observed === "1" ? "above ETL" : "below ETL") + " · probability " +
+      (risk ? num(risk.risk, 3) : "—") + ".";
     host.appendChild(head);
 
     host.appendChild(pesticidePanel());
@@ -479,7 +514,7 @@
     grid.appendChild(mapPanel);
     var mapHost = document.createElement("div");
     mapPanel.appendChild(mapHost);
-    choropleth(mapHost);
+    warangalRisk(mapHost);
 
     var stripPanel = document.createElement("section");
     stripPanel.className = "panel panel--detail overview__strip";
