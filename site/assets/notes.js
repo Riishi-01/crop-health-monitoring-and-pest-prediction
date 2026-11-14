@@ -54,6 +54,8 @@
     var wc = DATA.worldcover || {};
     var domain = wc.cropland_domain || {};
     var area = (DATA.area_validation || [])[0] || {};
+    var water = DATA.water || {};
+    var wm = water["the model"] || {};
     var rad = DATA.radiometry || {};
     var cls = DATA.crop_classification || {};
     var quality = DATA.window_quality || [];
@@ -103,57 +105,6 @@
     html += "<p>Both anchors are published, with their vintages: a check that only one " +
       "number can disagree with is not a check.</p>";
 
-    html += "<h3>The physics</h3>";
-    html += "<p>The radiometry assertion is applied to the densest window of the " +
-      "season: over the vegetation pixels the median red reflectance is <b>" +
-      num(rad.strong_median_red, 4) + "</b> and the median NDVI is <b>" +
-      num(rad.strong_median_ndvi, 4) + "</b> (window " + rad.strong_window + "). " +
-      "A wrong radiometric offset is a constant shift that would move both.</p>";
-
-    html += "<h3>The observation record</h3>";
-    html += table(["window", "clear fraction", "confidence"], quality.map(function (w) {
-      return ["w" + w.window, pct(w.clear_fraction),
-        w.low_confidence ? '<span class="tag tag--false">low</span>' : '<span class="tag">ok</span>'];
-    }));
-    html += "<p>The 2026 monsoon closed the optical record from 21 June to 8 September: " +
-      "10 of the season's 19 windows could be observed at all. The phenology is " +
-      "reconstructed through the hole by a Whittaker upper envelope, whose λ was " +
-      "chosen by held-out cross-validation.</p>";
-
-    if (cls.areas) {
-      html += "<h3>The per-pixel crop classification</h3>";
-      html += "<p>The classification is unsupervised — there is no crop-level ground truth " +
-        "in the project — and the cluster-to-crop assignment is made by published " +
-        "spectral and phenological rules, never by matching the official areas. The " +
-        "clusters separate at a silhouette of <b>" + num(cls.silhouette, 3) + "</b>.</p>";
-      html += table(["class", "mapped", "the official 2024-25 figure", "the difference"],
-        Object.keys(cls.areas).filter(function (k) {
-          return ["cotton", "paddy", "maize"].indexOf(k) >= 0;
-        }).map(function (k) {
-          var chk = (cls.official_area_check || {}).des || {};
-          var c = (chk.crops || {})[k] || {};
-          return [k, num(cls.areas[k].area_ha) + " ha", num(c.official_ha) + " ha",
-            c.difference_pct === undefined ? "—" : num(c.difference_pct, 1) + " %"];
-        }));
-      html += "<p>The split does <em>not</em> reproduce the official areas, and that is " +
-        "published rather than tuned away: the cropland extent is validated " +
-        "independently, the crop split is not.</p>";
-    }
-
-    html += "<h3>What was not executed</h3><ul>";
-    (report.not_executed || []).forEach(function (s) {
-      html += "<li>" + s + "</li>";
-    });
-    if (!(report.not_executed || []).length) {
-      html += "<li>Nothing: every section of the validation report was measured.</li>";
-    }
-    html += "</ul>";
-
-    html += modelDetail();
-
-    /* --- the water model (M-6): the removal step behind the residual layer */
-    var water = DATA.water || {};
-    var wm = water["the model"] || {};
     if (wm["the rows"] !== undefined) {
       html += "<h3>The water model (M-6)</h3>";
       html += "<p>A random forest predicts each field's NDVI anomaly from the " +
@@ -296,81 +247,9 @@
       "UTM 44 N (EPSG:32644); the display CRS is EPSG:4326</dd>" +
       "</dl>";
 
-    html += "<h3>The sections of the validation report</h3>";
-    html += table(["section", "status"], (report.sections || []).map(function (s) {
-      return [s.section, s.status || "measured"];
-    }));
-
-    html += "<h3>The artefacts</h3><table><thead><tr><th>artefact</th><th>what it carries</th></tr></thead><tbody>";
-    var artefacts = [
-      ["field_geometry.geojson", "the full field layer: 55 193 polygons with their attributes"],
-      ["field_table.csv", "the same layer as a table: the attributes of every component"],
-      ["field_series.csv", "the per-field, per-window NDVI series"],
-      ["delineation_report.json", "the criteria, the AOI clip, the phenology, the size floors"],
-      ["radiometry_assertion.json", "the physical assertion over the vegetation pixels"],
-      ["worldcover_validation.json", "the independent cropland check, with every denominator"],
-      ["crop_classification.json", "the per-pixel crop classification and its assignment rules"],
-      ["crop_class.tif", "the class raster: 1 cotton, 2 paddy, 3 maize, 4 other"],
-      ["area_validation.csv", "the reconciliation against both official anchors"],
-      ["validation_report.json", "every metric, with the section it came from"]
-    ];
-    artefacts.forEach(function (a) {
-      html += "<tr><td>" + a[0] + "</td><td>" + a[1] + "</td></tr>";
-    });
-    html += "</tbody></table>";
-
     html += "<h3>What is not built</h3><ul>";
     (meta.not_built || []).forEach(function (s) { html += "<li>" + s + "</li>"; });
     html += "</ul>";
-
-    /* --- the advisory corpus: every issue, its languages and its hashes */
-    var prov = DATA.provenance || {};
-    var issues = prov["the advisories"] || [];
-    if (issues.length) {
-      html += "<h3>The advisory corpus</h3>";
-      html += "<p>" + issues.length + " issues of the ICAR-CICR weekly advisory, in " +
-        "the languages the corpus carries. The hash is of the file itself, so a " +
-        "reader can identify the exact source of a number whatever happens to the " +
-        "link.</p>";
-      html += table(["issue", "the week it covers", "the languages", "the files", "the bytes",
-                     "the SHA-256 (the first four)"], issues.map(function (i) {
-        var languages = Object.keys(i.languages || {}).sort().map(function (l) {
-          return l + " × " + i.languages[l];
-        }).join(", ");
-        var hashes = (i.sha256 || []).map(function (h) {
-          return "<code>" + h.slice(0, 16) + "…</code>";
-        }).join("<br>");
-        return [i.issue, (i.week_start || "—") + " → " + (i.week_end || "—"), languages,
-                num(i.files), num(i.bytes), hashes || "—"];
-      }));
-    }
-
-    /* --- the extraction audit */
-    var audit = DATA.label_audit || {};
-    if (audit.rows) {
-      html += "<h3>The extraction audit</h3>";
-      html += "<p>" + num(audit.rows) + " label rows were read from the advisory's " +
-        "prose; <b>" + num(audit["the rows eligible for training"]) + "</b> are usable " +
-        "for training and <b>" + num(audit["the rows quarantined"]) + "</b> were held " +
-        "back. Nothing was dropped silently: every held-back row carries its reason.</p>";
-      var reasons = audit["the quarantine reasons"] || {};
-      var reasonRows = Object.keys(reasons).map(function (k) { return [k, num(reasons[k])]; });
-      if (reasonRows.length) html += table(["why a row was held back", "rows"], reasonRows);
-    }
-
-    /* --- the artefact manifest */
-    var manifest = prov["the manifest"] || [];
-    if (manifest.length) {
-      html += "<h3>The artefact manifest</h3>";
-      html += "<p>Every curated artefact, its row count and its SHA-256. A row that " +
-        "could not be read is reported as such rather than omitted, so the gap is " +
-        "visible.</p>";
-      html += table(["artefact", "the format", "the rows", "the bytes", "the SHA-256"],
-        manifest.map(function (a) {
-          return [a.name, a.format, num(a.rows), num(a.bytes),
-            "<code>" + a.sha256.slice(0, 16) + "…</code>"];
-        }));
-    }
 
     html += "</div>";
     return html;
@@ -388,10 +267,8 @@
     });
 
     html += "<h3>Prohibited claims</h3>";
-    html += "<p>These claims are false and are prohibited everywhere in the project.</p>";
-    html += table(["the claim", "the status", "why"], (meta.prohibited_claims || []).map(function (c) {
-      return ['"' + c.claim + '"', '<span class="tag tag--false">' + c.status + "</span>", c.why];
-    }));
+    html += "<p>These claims are false and are prohibited everywhere in the project. " +
+      "See the README's Honesty section for the full list.</p>";
 
     html += "<h3>References</h3><dl>";
     (meta.references || []).forEach(function (r) {
