@@ -144,7 +144,7 @@
     }
     var scale = document.createElement("div");
     scale.className = "legend__scale";
-    scale.innerHTML = "<span>0</span><span>the model's above-ETL probability</span><span>1</span>";
+    scale.innerHTML = "<span>0</span><span title=\"the model's P(above ETL) per district, from the advisory's own above-ETL labels (weak supervision)\">above-ETL probability ⓘ</span><span>1</span>";
     legend.appendChild(ramp);
     legend.appendChild(scale);
     host.appendChild(legend);
@@ -301,6 +301,14 @@
   }
 
   /* ------------------------------------------------------------------ the kpi row */
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var p = String(iso).split("-");
+    if (p.length !== 3) return iso;
+    return (parseInt(p[2], 10) + " " + m[parseInt(p[1], 10) - 1] + " " + p[0]);
+  }
+
   function kpiRow() {
     var wrap = document.createElement("div");
     wrap.className = "kpi-row";
@@ -310,11 +318,19 @@
     var visitN = Object.keys(visit).filter(function (k) { return k !== "__key"; }).length;
     var q = (DATA.window_quality || []).filter(function (w) { return w.window === state.window; })[0];
     var clear = q ? (q.clear_fraction * 100).toFixed(0) + " % clear" : "—";
+    /* N of M locations above ETL this week */
+    var rows = (DATA.district_risk || []).filter(function (r) {
+      return r.pest === state.pest && (r.week === state.week || Number(r.week) === Number(state.week));
+    });
+    var above = rows.filter(function (r) { return r.observed === "1" || r.observed === 1; }).length;
+    var total = rows.length;
+    var weekInfo = App.week ? App.week(state.week) : null;
+    var endDate = weekInfo && weekInfo.end ? " · " + fmtDate(weekInfo.end) : "";
     var kpis = [
-      { v: risk ? num(risk.risk, 3) : "—", l: "P(above ETL) · " + state.pest.replace(/_/g, " ") },
-      { v: visitN, l: "fields in the visit set" },
-      { v: (App.fields.length || 0).toLocaleString("en-IN"), l: "fields mapped" },
-      { v: clear, l: "window " + state.window + " · " + state.week + " advisory week" }
+      { v: above + " of " + total, l: "Pest growth · " + state.pest.replace(/_/g, " ") },
+      { v: visitN, l: "Fields to visit first" },
+      { v: (App.fields.length || 0).toLocaleString("en-IN"), l: "Fields mapped" },
+      { v: "Composite window · " + state.window + " (" + clear + ")" + endDate, l: "advisory week " + state.week }
     ];
     kpis.forEach(function (k) {
       var cell = document.createElement("div");
@@ -334,12 +350,16 @@
 
     host.appendChild(kpiRow());
 
+    var _rows = (DATA.district_risk || []).filter(function (r) {
+      return r.pest === App.state.pest && (r.week === App.state.week || Number(r.week) === Number(App.state.week));
+    });
+    var _above = _rows.filter(function (r) { return r.observed === "1" || r.observed === 1; }).length;
+    var _total = _rows.length;
+
     var head = document.createElement("p");
     head.className = "panel__note";
-    head.innerHTML = "The model's above-ETL probability for <b>" +
-      App.state.pest.replace(/_/g, " ") + "</b> in advisory week <b>" + App.state.week +
-      "</b>, by district. The labels are the advisory's own above-ETL statements — " +
-      "<b>weak supervision</b>, not crop-level ground truth.";
+    head.innerHTML = "Growth of " + App.state.pest.replace(/_/g, " ") + " this week: " +
+      _above + " of " + _total + " locations above ETL.";
     host.appendChild(head);
 
     var grid = document.createElement("div");
