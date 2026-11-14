@@ -58,9 +58,10 @@
     var pests = [];
     weeks.forEach(function (w) {
       Object.keys(w.pests || {}).forEach(function (p) {
-        if (pests.indexOf(p) < 0) pests.push(p);
+        if (pests.indexOf(p) < 0 && w.pests[p].probability !== null && w.pests[p].probability !== undefined) pests.push(p);
       });
     });
+    var pestList = pests.map(function (p) { return p.replace(/_/g, " "); }).join(", ");
 
     var width = 960;
     var padL = 56, padR = 56, padT = 28, padB = 48;
@@ -75,7 +76,7 @@
 
     var step = innerW / Math.max(1, weeks.length - 1);
     var svg = el("svg", { viewBox: "0 0 " + width + " " + height, role: "img",
-      "aria-label": entry.location + ": weekly rainfall and predicted pest growth" });
+      "aria-label": entry.location + ": weekly rainfall and predicted growth for " + pestList });
 
     /* --- axes */
     // left y: probability 0-1
