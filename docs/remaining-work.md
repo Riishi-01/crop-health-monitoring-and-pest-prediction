@@ -12,7 +12,8 @@ The plan (as of 2026-11-12):
 | | |
 |---|---|
 | **now** | nothing is open in the build: the AOI is **Warangal only**, the dashboard, the model and the M-6 residual are done, and the five-district acquisition was taken and then stopped by the author (see C) |
-| **open** | the districts the advisory does not write about (D2); the artefacts the contract lists but the build does not produce (D4) |
+| **next** | the practical tool: WP5 (prediction → pesticide join + acreage calculator) and WP6 (dashboard reframe) from section F |
+| **open** | the districts the advisory does not write about (D2); the artefacts the contract lists but the build does not produce (D4); WP3 (thermal windows, deferred) |
 
 ---
 
@@ -84,7 +85,16 @@ The standing state:
 
 ---
 
-## E · The housekeeping
+## F · The spectral pest model and the pesticide suggestion (the corrected framing)
+
+| # | what | why | done when | state |
+|---|---|---|---|---|
+| **F1** | WP1 — the district spectral weekly table | the enabler for the spectral model and the inputs panel | `spectral_weekly.csv` exists (AD-024) | **done** (`spectral.py`, 10 windows) |
+| **F2** | WP2 — the spectral pest model (two-model comparison) | the research thesis: does the spectral signature add signal beyond weather + stage? | `spectral_model.json` exists (AD-025) | **done** — the single-class finding is published: above-ETL has one class in Warangal's weeks, so the model comparison is not computable; the correlation (NDMI ρ = +0.53 for jassid, NDVI ρ ≈ 0) is the honest evidence |
+| **F3** | WP3 — pest-specific thermal windows | the literature says the temperature effect is pest-specific and non-linear | the main model retrains with thermal-window features and reports A vs A′ | **deferred** — only worth the churn if WP2 justifies it; the weather model already beats the baselines for jassid and thrips |
+| **F4** | WP4 — the pesticide table with per-acre doses | the per-acre suggestion is extraction, not modelling; the data is in the corpus | `pesticide_table.csv` exists (AD-026) with span provenance | **done** (`pesticide.py`, 424 rows, 195 per-acre, 58 products) |
+| **F5** | WP5 — the prediction → suggestion join + the acreage calculator | the practical deliverable: dose × acres, client-side | the overview shows the advisory's pesticide with per-acre dose and a quantity calculator | **open** |
+| **F6** | WP6 — the dashboard as the practical tool | the corrected framing: stage + temp + humidity + spectral → predicted pest → pesticide with dose | the overview states the §3 sentence; the ML Model page carries the inputs panel; the visit-set framing is demoted | **open** |
 
 | # | what | why | state |
 |---|---|---|---|

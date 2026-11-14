@@ -1,0 +1,425 @@
+issue_id,location_raw,pest,product,dose_value,dose_unit,per_acre,source_page,span
+I,Bathinda,pink_bollworm,Cobalt chloride solution,1.0,g,0,1, of parawilt in cotton crop. Spray Cobalt chloride solution @ 1g/100 litre of water immediately after the appearance of 
+II,Bathinda,pink_bollworm,Cobalt chloride solution,1.0,g,0,1,parawilt in the cotton crop. Spray Cobalt chloride solution @ 1g/100 litre of water immediately after the appearance of 
+III,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2, Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre if the infestation of pink bollworm is above E
+IV,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if the infestation "
+IV,Sirsa,thrips,NSKE 5 %,1.0,litre,1,3,nagement of whitefly and thrips- apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days
+IX,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+IX,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+IX,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @200g per acre. To control jassids population above ETL , sp"
+IX,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L , spray Dinotefuran 20SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+IX,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+IX,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2," with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. At 60 days after sowing, spray Profenopho"
+IX,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"ml per acre to control thrips and PBW, and Flonicamid 50%WG @ 80g per acre using 200 litres of water for control ling wh"
+IX,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,". If whitefly incidence exceeds ETL, spray Flonicamid 50 WG @ 80g/acre or Dinotefuran 20SG @60g/acre; in case of higher "
+IX,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"l population, prefer Ethion50 EC @800ml/acre or Afidopyropen@ 400ml/acre alternately with Pyriproxyfen @500ml/acre. Nitr"
+IX,Hisar,whitefly,Flonicamid 50WG,80.0,g,1,3,"ids. To control jassids and whitefly, spray Flonicamid 50WG @ 80 g per acre and Afidopyropen 50G/L DC @ 400 ml. Since th"
+IX,Hisar,whitefly,Afidopyropen 50G/L DC,400.0,ml,0,3,y Flonicamid 50WG @ 80 g per acre and Afidopyropen 50G/L DC @ 400 ml. Since the infestation of pink bollworm started app
+IX,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,3,G @ 60 gm or Flonicamid 50 WG @ 80 gm or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+IX,Sirsa,jassid,Fenpyroximate 5EC,300.0,ml,0,3, apply Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5EC @ 300 ml or Dinotefuran 20 SG @ 60 gm /acre in 150 litres of
+IX,Banswara,pink_bollworm,Spinetoram 11.7 % SC,0.84,ml,0,4,"z., Profenophos 50%EC @ 2.00 ml/lit or Spinetoram 11.7 % SC @ 0.84 ml/lit of water for thrips. For PBW. Spray Emamectin "
+IX,Banswara,pink_bollworm,Afidopyropen 50DC,1.5,ml,0,4,ay of Flonicamid 50 WG @ 0.40 gm/ lit. or Afidopyropen 50DC @ 1.50 ml/lit. of water to control jassid and whitefly; whil
+IX,Banswara,aphid,Pyrithiobac sodium 10% EC,625.0,g,0,4,50 g ai/ha (for grassy weeds) and Pyrithiobac sodium 10% EC @ 625 g ai/ha (for broad leaf weeds). Regularly monitor the 
+IX,Adilabad,jassid,Fipronil + Imidacloprid,0.2,g,0,8,DAS for sucking pest control. Spray Fipronil + Imidacloprid @ 0.2g/liter water to control jassids and thrips. Spray Acep
+IX,Adilabad,thrips,Acephate + Imidacloprid,2.0,g,0,8,o control jassids and thrips. Spray Acephate + Imidacloprid @ 2g/liter water to control aphids and jassids. ANDHRA PRADE
+V,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"ml per acre to control thrips and PBW, and Flonicamid 50%WG @ 80 g per acre of water for controlling whitefly. If whitef"
+V,Sirsa,thrips,NSKE 5 %,1.0,litre,1,3,"sucking pests- whitefly, thrips- apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+V,Khandwa,thrips,NSKE 5 %,1.0,litre,1,6,"sucking pests- whitefly, thrips- apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VI,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"l per acre to con trol thrips and PBW, and Flonicamid 50%WG @ 80g per acre using 200 litres of water for controlling whi"
+VI,Sirsa,thrips,NSKE 5 %,1.0,litre,1,3,"ucking pests (whitefly, thrips), apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VI,Khandwa,thrips,NSKE 5 %,1.0,litre,1,6,"sucking pests- whitefly, thrips- apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VI,Adilabad,thrips,post emergence herbicide Quizalofop ethyl,2.0,ml,0,8,"incidence . Spray post emergence herbicide Quizalofop ethyl @ 2 ml or Propaquizofop @ 1.25 ml / lit for grassy weeds, Py"
+VI,Adilabad,thrips,Propaquizofop,1.25,ml,0,8,"mergence herbicide Quizalofop ethyl @ 2 ml or Propaquizofop @ 1.25 ml / lit for grassy weeds, Pyrithiobac sodium @ 1.25 "
+VII,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"l per acre t o control thrips and PBW, and Flonicamid 50%WG @ 80g per acre using 200 litres of water for controlling whi"
+VII,Hisar,whitefly,Flonicamid 50WG,80.0,g,1,3,"ds. To, control jassids and whitefly, spray Flonicamid 50WG @ 80 g per acre. Since the infestation of pink bollworm star"
+VII,Sirsa,thrips,NSKE 5 %,1.0,litre,1,3,"ucking pests (whitefly, thrips), apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VII,Banswara,pink_bollworm,Spinetoram 11.7 % SC,0.84,ml,0,4,"z., Profenophos 50%EC @ 2.00 ml/lit or Spinetoram 11.7 % SC @ 0.84 ml/lit of water for thrips. For PBW. Spray Emamectin "
+VII,Banswara,pink_bollworm,Afidopyropen 50DC,1.5,ml,0,4,ay of Flonicamid 50 WG @ 0.40 gm/ lit. or Afidopyropen 50DC @ 1.50 ml/lit. of water to control jassid and whitefly ; whi
+VII,Khandwa,thrips,NSKE 5 %,1.0,litre,1,6,"sucking pests whitefly, thrips), apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VIII,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50WG @ 80 g per acre or Clot"
+VIII,Bathinda,whitefly,Flonicamid 50WG,80.0,g,1,2,ray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+VIII,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @200g per acre. To control jassids population above ETL, spr"
+VIII,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"TL, spray Dinotefuran 20SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+VIII,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+VIII,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2," with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. At 60 days after sowing, spray Profenopho"
+VIII,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"ml per acre to control thrips and PBW, and Flonicamid 50%WG @ 80g per acre using 200 litres of water for controlling whi"
+VIII,Hisar,whitefly,Flonicamid 50WG,80.0,g,1,3,"ids. To control jassids and whitefly, spray Flonicamid 50WG @ 80 g per acre. Since the infestation of pink bollworm star"
+VIII,Sirsa,thrips,NSKE 5 %,1.0,litre,1,3,"ucking pests (whitefly, thrips), apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+VIII,Banswara,pink_bollworm,Spinetoram 11.7 % SC,0.84,ml,0,4,"z., Profenophos 50%EC @ 2.00 ml/lit or Spinetoram 11.7 % SC @ 0.84 ml/lit of water for thrips. For PBW. Spray Emamectin "
+VIII,Banswara,pink_bollworm,Afidopyropen 50DC,1.5,ml,0,4,ay of Flonicamid 50 WG @ 0.40 gm/ lit. or Afidopyropen 50DC @ 1.50 ml/lit. of water to control jassid and whitefly; whil
+VIII,Banswara,aphid,Pyrithiobac sodium 10% EC,625.0,g,0,4,50 g ai/ha (for grassy weeds) and Pyrithiobac sodium 10% EC @ 625 g ai/ha (for broad leaf weeds). Regularly monitor the 
+VIII,Banswara,aphid,Buprofezin,20.0,ml,0,4,"owth of seedlings. For controlling aphids, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+VIII,Khandwa,thrips,NSKE 5 %,1.0,litre,1,6,"sucking pests whitefly, thrips), apply neem oil or NSKE 5 % @ 1.0 litre per acre using 200 litres of water up to 60 days"
+X,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+X,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @200g per acre. To control jassids population above ETL, spr"
+X,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"TL, spray Dinotefuran 20SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+X,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+X,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,0,2," with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml pe r acre. At 60 days after sowing, spray Profenoph"
+X,Bathinda,pink_bollworm,Flonicamid 50%WG,80.0,g,1,2,"ml per acre to control thrips and PBW, and Flonicamid 50%WG @ 80g per acre using 200 litres of water for controlling whi"
+X,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,". If whitefly incidence exceeds ETL, spray Flonicamid 50 WG @ 80g/acre or Dinotefuran 20SG @60g/acre; in case of higher "
+X,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"l population, prefer Ethion50 EC @800ml/acre or Afidopyropen@ 400ml/acre alternately with Pyriproxyfen @5 00ml/acre. Nit"
+X,Hisar,whitefly,Flonicamid 50WG,80.0,g,1,3,"ids. To control jassids and whitefly, spray Flonicamid 50WG @ 80 g per acre and Afidopyropen 50G/L DC @ 400 ml. Since th"
+X,Hisar,whitefly,Afidopyropen 50G/L DC,400.0,ml,0,3,y Flonicamid 50WG @ 80 g per acre and Afidopyropen 50G/L DC @ 400 ml. Since the infestation of pink bollworm started app
+X,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,3,G @ 60 gm or Flonicamid 50 WG @ 80 gm or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+X,Sirsa,jassid,Fenpyroximate 5EC,300.0,ml,0,3,pplying Tolfenpyrad 15 EC @ 300-400 ml or Fenpyroximate 5EC @ 300 ml or Dinotefuran 20 SG @ 60 gm /acre in 150 litres of
+X,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,3,apply Emamectin benzoate 5SG @ 100 gm or Spinetoram 11.7 SC @ 170 ml or Profenophos 50 EC @ 500 ml per acre and use 150 
+X,Sirsa,pink_bollworm,Spinosad,75.0,ml,1,3, fruiting bodies) in Desi (arboreum) cotton; spray Spinosad @ 75 ml/acre in 150 litres of water. Under heavy rainfall an
+X,Banswara,jassid,Afidopyropen 50DC,1.5,ml,0,4,ay of Flonicamid 50 WG @ 0.40 gm/ lit. or Afidopyropen 50DC @ 1.50 ml/lit. of water or Thiamethoxam 24 WG @ 0.5 g/lit of
+X,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,opyropen 50DC @ 1.50 ml/lit. of water or Thiamethoxam 24 WG @ 0.5 g/lit of water to control jassids and whitefly while i
+X,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit. or Profenophos 50 EC @ 2 ml/ lit of water. "
+X,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,ides: Buperfezin 25 EC @ 1.25 lit/ha or Diafenthiuron 50 WP @625g/ha or Flonicamid 50 WG @200g/ha. Install pheromone tra
+X,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,4, lit/ha or Diafenthiuron 50 WP @625g/ha or Flonicamid 50 WG @200g/ha. Install pheromone traps for pink bollworm (5/ha). 
+X,Banswara,aphid,Pyrithiobac sodium 10% EC,625.0,g,0,4,0 g ai /ha (for grassy weeds) and Pyrithiobac sodium 10% EC @ 625 g ai/ha (for broad leaf weeds). Regularly monitor the 
+X,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+X,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,8,"s exceeds ET, Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4g per litre of water may "
+X,Dharwad,pink_bollworm,Difenthiuron 50 WP,1.2,g,0,9,ray Flonicamid 50 WG @ 0.4g per litre or Difenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XI,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XI,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XI,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @200 g per acre. To control jassid population above ETL, spr"
+XI,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XI,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XI,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,0,2, with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml pe r acre. If thrips and PBW population recorded ab
+XI,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XI,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,". If whitefly incidence exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @60 g/acre; in case of high"
+XI,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2," population, prefer Ethion 50 EC @800ml/acre or Afidopyropen@ 400 ml/acre alternately with Pyriproxyfen @500 ml/acre. Ni"
+XI,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"ds. To control jassids and whitefly, spray Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @ 400 ml. In case"
+XI,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3,Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @ 400 ml. In case of moderate to high infestation of whitefl
+XI,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @ 240 ml per acre. Do not fo"
+XI,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @ 240 ml per acre. Do not follow tank mixing of insecticides"
+XI,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,3," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP"
+XI,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,3, SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+XI,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,3,"ater. In the case of Sooty mould, spray Propiconazole 25 EC @ 1 ml/lit re or Copper oxychloride (COC) 50 WP @ 2.5 g/litr"
+XI,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,3,plying Tolfenpyrad 15 EC @ 300-400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 150 litres of w
+XI,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,3,pring Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @ 170 ml or Profenophos 50 EC @ 500 ml per acre and use 150 
+XI,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4, of Flonicamid 50 WG @ 0.40 gm/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XI,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XI,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4, Pyriproxyfen 10% EC @ 2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XI,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XI,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha o r Flonicamid 50 WG @200 g/ha. Install pheromone 
+XI,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+XI,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XI,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XI,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,6,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt dam
+XI,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XI,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,8,"s exceeds ET, Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4 g per litre of water may"
+XI,Dharwad,pink_bollworm,Difenthiuron 50 WP,1.2,g,0,9,ay Flonicamid 50 WG @ 0.4 g per litre or Difenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XII,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"ly adult population is ab ove ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XII,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XII,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XII,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XII,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XII,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2, with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XII,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XII,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre; in case of hig"
+XII,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"population, prefer Ethion 50 EC @ 800ml/acre or Afidopyropen@ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. N"
+XII,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3, Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XII,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not foll"
+XII,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not follow tank mixing of insecticides. "
+XII,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,3," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP"
+XII,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,3, SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+XII,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,3,"the case of sooty mould develops, spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychloride (COC) 50 WP @ 2.5 g/litre"
+XII,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,3,lying Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 150 litres of w
+XII,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,3,aying Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @ 170 ml or Profenophos 50 EC @ 500 ml per acre and use 150-
+XII,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4, of Flonicamid 50 WG @ 0.40 gm/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XII,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XII,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4, Pyriproxyfen 10% EC @ 2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XII,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XII,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha o r Flonicamid 50 WG @ 200 g/ha. Install pheromone
+XII,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+XII,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XII,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 ml/ litre of water. "
+XII,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,6,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt dam
+XII,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XII,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,9,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per litre of water. "
+XII,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,9,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4g per litre of water from"
+XII,Dharwad,pink_bollworm,Difenthiuron 50 WP,1.2,g,0,10,ray Flonicamid 50 WG @ 0.4g per litre or Difenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XII,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,10,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XIII,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XIII,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XIII,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XIII,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XIII,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spra "
+XIII,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2, with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XIII,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XIII,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,3,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre; in case of hig"
+XIII,Faridkot,whitefly,Afidopyropen,400.0,ml,1,3,"population, prefer Ethion 50 EC @ 800ml/acre or Afidopyropen@ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. N"
+XIII,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,4,"re. To control jassids and whitefly, spray Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of"
+XIII,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,4, Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XIII,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,4," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not foll"
+XIII,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,4,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not follow tank mixing of insecticides. "
+XIII,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,4," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP"
+XIII,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,4, SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+XIII,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,4,"ults. In the case of sooty mould, spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychloride (COC) 50 WP @ 2.5 g/litre"
+XIII,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,4,lying Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 150 litres of w
+XIII,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,5, of Flonicamid 50 WG @ 0.40 gm/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XIII,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,5,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XIII,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,5, Pyriproxyfen 10% EC @ 2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XIII,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 .5 ml/ litre of wate"
+XIII,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,5,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XIII,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,5,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm (5/ha)
+XIII,Banswara,thrips,Buprofezin,20.0,ml,0,5,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+XIII,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,7,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2 .5 ml/ litre of wate"
+XIII,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,7,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XIII,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,7,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt dam
+XIII,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,7,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XIII,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,11,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per litre of water. Farmers who adopted High -Densit"
+XIII,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,12,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4g per litre of water from"
+XIII,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,13,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weed"
+XIII,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,13,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weeds on the bunds to avoid "
+XIII,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,13," TSV virus. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Farmers who adopted "
+XIII,Dharwad,pink_bollworm,Di afenthiuron 50 WP,1.2,g,0,13,y Flonicamid 50 WG @ 0.4g per litre or Di afenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XIII,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,14,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XIV,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XIV,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clot hianidin 50 WG @ 20 g per acre or Di
+XIV,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XIV,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XIV,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XIV,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2,p with Profenophos 50 EC @500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XIV,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170ml/acre using 200 litres of water, if green boll infest"
+XIV,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,3,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre . I n case of h"
+XIV,Faridkot,whitefly,Afidopyropen,400.0,ml,1,3,"population, prefer Ethion 50 EC @ 800ml/acre or Afidopyropen@ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. N"
+XIV,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"re. To control jassids and whitefly, spray Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of"
+XIV,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3, Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XIV,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not foll"
+XIV,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not follow tank mixing of insecticides. "
+XIV,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,4," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50WP "
+XIV,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,4, SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50WP (wherever appropriate humidit
+XIV,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,4,"ults. In the case of sooty mold , spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychloride (COC) 50 WP @2.5 g/litre "
+XIV,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,4,plying Tolfenpyrad 15 EC @ 300-400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 20 0 litres of 
+XIV,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,4,aying Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @170 ml or Profenophos 50 EC @ 500 ml per acre and use 200 l
+XIV,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,5,ay of Flonicamid 50 WG @0.40gm/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam24 WG @ 0.5 g/litre 
+XIV,Banswara,jassid,Thiamethoxam24 WG,0.5,g,0,5,pyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XIV,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,5,y Pyriproxyfen 10% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XIV,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84ml/litre or Profenophos 50EC @2.5 ml/ litre of water. I"
+XIV,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,5,s: Bup rofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XIV,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,5,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XIV,Banswara,thrips,Buprofezin,20.0,ml,0,5,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+XIV,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,7,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XIV,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,7,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XIV,Junagadh,jassid,Diafenthiuron 50WP,625.0,g,1,7,des: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XIV,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,7,tre/ha or Diafenthiuron 50WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XIV,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,11,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per litre of water. Farmers who adopted High -Densit"
+XIV,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,11,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4g per litre of water from"
+XIV,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,12,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weed"
+XIV,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,12,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weeds on the bunds to avoid "
+XIV,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,12," TSV virus. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Farmers who adopted "
+XIV,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,13,ray Flonicamid 50 WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XIV,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,14,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XIX,Faridkot,pink_bollworm,Fenvalerate 20% EC,10.0,ml,0,2,lothrin 5% EC @ 10 mL/10L (500 mL/ha) or Fenvalerate 20% EC @ 10 mL/10L (500 mL/ha) will be helpful in managing pink bol
+XIX,Banswara,jassid,Flonic amid 50 WG,0.4,g,0,3,@ 1.0 ml/litre of water. Apply a spray of Flonic amid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of wate
+XIX,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,3,y of Flonic amid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XIX,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,3,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whit efly whil
+XIX,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,3,y Pyriproxyfen 10% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XIX,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,3,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @2.5 ml/ litre of water "
+XIX,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,3,s: Bup rofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XIX,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,3,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XIX,Banswara,thrips,Buprofezin,20.0,ml,0,3,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litres of water when aphid population is above ET"
+XIX,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XIX,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XIX,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,5,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XIX,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,5,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XIX,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,5,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. Apply chemical inputs only after assessi"
+XIX,Adilabad,thrips,Fipronil 5%,2.0,ml,0,7,"ommended management practices for thrips. Spray Fipronil 5% @ 2ml/liter water to control thrips, Flonicamid @ 0.3g/liter"
+XIX,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,8,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. If pink bol"
+XIX,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,8,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. If pink bollworm crosses ETL, spray"
+XIX,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,8,"t of water. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of wate r. Monitor the crop to"
+XIX,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,9,ray Flonicamid 50 WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XIX,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,9,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XIX,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,10,"p. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. The detailed info"
+XV,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XV,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XV,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XV,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XV,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XV,Bathinda,thrips,Spinetoram 11 .7 SC,170.0,ml,0,2, with Profenophos 50 EC @500 ml/acre or Spinetoram 11 .7 SC @ 170 ml pe r acre. If thrips and PBW population recorded ab
+XV,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170ml/acre using 200 litres of water, if green boll infest"
+XV,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre. In case of hig"
+XV,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"population, prefer Ethion 50 EC @ 800ml/acre or Afidopyropen@ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. N"
+XV,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"re. To control jassids and whitefly, spray Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of"
+XV,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3, Flonicamid 50 WG @ 80g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XV,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not foll"
+XV,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240ml per acre. Do not follow tank mixing of insecticides. "
+XV,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,3," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50WP "
+XV,Sirsa,whitefly,Afidopyropen 50G/L,400.0,ml,0,3, SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50G/L @ 400 ml or Diafenthiuron 50WP (wherever appropriate humidit
+XV,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,3,"ults. In the case of sooty mold , spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychloride (COC) 5 0 WP @2.5 g/litre"
+XV,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,3,lying Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 20 0 litres of 
+XV,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,3,aying Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @170 ml or Profenophos 50 EC @ 500 ml per acre a nd use 200 
+XV,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4,ay of Flonicamid 50 WG @0.40gm/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam24 WG @ 0.5 g/litre 
+XV,Banswara,jassid,Thiamethoxam24 WG,0.5,g,0,4,pyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XV,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4, Pyriproxyfen 1 0% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XV,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84ml/litre or Profenophos 50EC @2.5 ml/ litre of water. I"
+XV,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,n 25 EC @ 1.25 Page 5 of 12 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XV,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,4,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XV,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litre of water when aphid population is above ETL"
+XV,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XV,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XV,Junagadh,jassid,Diafenthiuron 50WP,625.0,g,1,6,des: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XV,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,tre/ha or Diafenthiuron 50WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XV,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,9,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per litre of water. Farmers who adopted High -Densit"
+XV,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,9,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4g per litre of water from"
+XV,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,10,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weed"
+XV,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,10,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weeds on the bunds to avoid "
+XV,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,10," TSV virus. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Farmers who adopted "
+XV,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,10,ray Flonicamid 50 WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XV,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,11,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XV,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,12,"p. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. Drench the collar"
+XVI,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,0,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml pe r acre or Flonicamid 50 WG @ 80 g per acre or Cl"
+XVI,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,y Afidopyropen 50 DC @ 400 ml pe r acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XVI,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XVI,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XVI,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XVI,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2,p with Profenophos 50 EC @500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XVI,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XVI,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre. In case of hig"
+XVI,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"pulation, prefer Ethion 50 EC @ 800 ml/acre or Afidopyropen @ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. k"
+XVI,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"re. To control jassids and whitefly, spray Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case o"
+XVI,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3,Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XVI,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not fol"
+XVI,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not follow tank mixing of insecticides."
+XVI,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,4," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50 G/L @ 400 ml or Diafenthiuron 50 W"
+XVI,Sirsa,whitefly,Afidopyropen 50 G/L,400.0,ml,0,4,SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50 G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+XVI,Sirsa,whitefly,rainfall),200.0,g,0,4,riate humidity exists either due to irrigation or rainfall) @ 200 g or Profenophos 50 EC @ 500 ml/acre in 20 0 litres of
+XVI,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,4,"dults. In the case of sooty mold, spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychloride (COC) 50 WP @2.5 g/litre "
+XVI,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,4,lying Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 20 0 litres of 
+XVI,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,4,aying Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @170 ml or Profenophos 50 EC @ 500 ml per acre and use 200 l
+XVI,Banswara,jassid,Flonicamid 50 WG,0.4,g,0,4, @ 1.0 ml/litre of water. Apply a spray of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of wate
+XVI,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4,ay of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XVI,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XVI,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4,y Pyriproxyfen 10% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XVI,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @2.5 ml/ litre of water."
+XVI,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,s: Buprofezin 25 EC @ 1.25 lit re/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XVI,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,4, re/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XVI,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 lit res of water when aphid population is above E"
+XVI,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ lit re of water."
+XVI,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XVI,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,6,s: Buperfezin 25 EC @ 1.25 lit re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XVI,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XVI,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,9,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per lit re of water. Farmers who adopted High -Densi"
+XVI,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,10,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4 g per litre of water fro"
+XVI,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,11,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2 g per litre of water. Remove w"
+XVI,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,11,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2 g per litre of water. Remove weeds on the bunds to avo"
+XVI,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,11," TSV virus. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Farmers who adopted "
+XVI,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,11,ay Flonicamid 50 WG @0.4 g per litre or Diafenthiuron 50 WP @ 1.2 g per lit re of water to manage sucking pests if cross
+XVI,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,12,"Emamectin benzoate 5 SG @100 g per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XVI,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,13,"S. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25% WG 100 g/ha. Drench the colla"
+XVII,Bathinda,whitefly,Afidopyropen 50 DC,400.0,ml,1,2,"fly adult population is above ETL, spray Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clo"
+XVII,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XVII,Bathinda,jassid,Pyrifluquinazon,200.0,g,1,2,"cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre. To control jassid population above ETL, sp"
+XVII,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XVII,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XVII,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2, with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XVII,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2,"Emamec tin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XVII,Faridkot,whitefly,Flonicamid 50 WG,80.0,g,1,2,"If whitefly infestation exceeds ETL, spray Flonicamid 50 WG @ 80 g/acre or Dinotefuran 20 SG @ 60 g/acre. In case of hig"
+XVII,Faridkot,whitefly,Afidopyropen,400.0,ml,1,2,"pulation, prefer Ethion 50 EC @ 800 ml/acre or Afidopyropen @ 400 ml/acre alternately with Pyriproxyfen @ 500 ml/acre. I"
+XVII,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"es. To control jassids and whitefly, spray Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case o"
+XVII,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3,Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XVII,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not fol"
+XVII,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not follow tank mixing of insecticides."
+XVII,Sirsa,whitefly,Flonicamid 50 WG,80.0,g,0,3," adults, apply Dinotefuran 20 SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50 G/L @ 400 ml or Diafenthiuron 50 W"
+XVII,Sirsa,whitefly,Afidopyropen 50 G/L,400.0,ml,0,3,SG @ 60 g or Flonicamid 50 WG @ 80 g or Afidopyropen 50 G/L @ 400 ml or Diafenthiuron 50 WP (wherever appropriate humidi
+XVII,Sirsa,whitefly,rainfall),200.0,g,0,3,riate humidity exists either due to irrigation or rainfall) @ 200 g or Profenophos 50 EC @ 500 ml/acre in 20 0 litres of
+XVII,Sirsa,jassid,Propiconazole 25 EC,1.0,ml,0,3,"dults. In the case of sooty mold, spray Propiconazole 25 EC @ 1 ml/litre or Copper oxychlori de (COC) 50 WP @2.5 g/litre"
+XVII,Sirsa,jassid,Fenpyroximate 5 EC,300.0,ml,0,3,lying Tolfenpyrad 15 EC @ 300 -400 ml or Fenpyroximate 5 EC @ 300 ml or Dinotefuran 20 SG @ 60 g/acre in 20 0 litres of 
+XVII,Sirsa,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,0,3,aying Emamectin benzoate 5 SG @ 100 g or Spinetoram 11.7 SC @170 ml or Profenophos 50 EC @ 500 ml per acre and use 200 l
+XVII,Banswara,jassid,Flonicamid 50 WG,0.4,g,0,4, @ 1.0 ml/litre of water. Apply a spray of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of wate
+XVII,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4,ay of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XVII,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XVII,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4,y Pyriproxyfen 10% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XVII,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @2.5 ml/ litre of water."
+XVII,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,es: Buprofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XVII,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,4,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XVII,Banswara,thrips,Buprofezin,20.0,ml,0,4,"res of water. After 60 DAS of crop sta ge, spray Buprofezin @ 20 ml/10 litres of water when aphid population is above ET"
+XVII,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,6,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XVII,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6," of thrips infestation abov e ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XVII,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,6,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XVII,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XVII,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,6,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. MADHYA PRADESH Actual Rainfall in last w"
+XVII,Adilabad,pink_bollworm,Flonicamid 50 WG,0.4,g,0,9,"sucking pests exceeds ETL, give a spray of Flonicamid 50 WG @ 0.4 g per litre of water. Farmers who adopted High -Densit"
+XVII,Warangal,pink_bollworm,Diafenthiuron 50 WP,1.25,g,0,10,"ds ETL, spray Flonicamid 50 WG @ 0.4 or Diafenthiuron 50 WP @ 1.25 g or Dinotefuron 20 SG @ 0.4 g per litre of water fro"
+XVII,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,11,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weed"
+XVII,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,11,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. Remove weeds on the bunds to avoid "
+XVII,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,11," TSV virus. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Farmers who adopted "
+XVII,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,11,ray Flonicamid 50 WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XVII,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,12,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XVII,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,13,"p. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. Drench the collar"
+XVIII,Bathinda,whitefly,Flonicamid 50 WG,80.0,g,1,2,ay Afidopyropen 50 DC @ 400 ml per acre or Flonicamid 50 WG @ 80 g per acre or Clothianidin 50 WG @ 20 g per acre or Din
+XVIII,Bathinda,whitefly,Pyrifluquinazon,200.0,g,1,2,cre or Dinotefuran 20 SG @ 60 g per acre or Pyrifluquinazon @ 200 g per acre If the whitefly adult population is above E
+XVIII,Bathinda,jassid,Tolfenpyrad 15 EC,300.0,ml,1,2,"L, spray Dinotefuran 20 SG @ 60 g/acre or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case o"
+XVIII,Bathinda,jassid,Fenpyroximate 5 EC,300.0,ml,1,2,"re or Tolfenpyrad 15 EC @ 300 ml/acre or Fenpyroximate 5 EC @ 300 ml/acre. In case of thrips population above ETL, spray"
+XVIII,Bathinda,thrips,Spinetoram 11.7 SC,170.0,ml,1,2, with Profenophos 50 EC @ 500 ml/acre or Spinetoram 11.7 SC @ 170 ml per acre. If thrips and PBW population recorded abo
+XVIII,Bathinda,pink_bollworm,Spinetoram 11.7 SC,170.0,ml,1,2," Emamectin benzoate 5 SG @ 100 g/acre or Spinetoram 11.7 SC @ 170 ml/acre using 200 litres of water, if green boll infes"
+XVIII,Faridkot,pink_bollworm,fenvalerate 20% EC,10.0,ml,0,2,lothrin 5% EC @ 10 mL/10L (500 mL/ha) or fenvalerate 20% EC @ 10 mL/10L (500 mL/ha) will be helpful in managing pink bol
+XVIII,Hisar,whitefly,Flonicamid 50 WG,80.0,g,1,3,"on. To control jassids and whitefly, spray Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case o"
+XVIII,Hisar,whitefly,Afidopyropen 50 G/L DC,400.0,ml,0,3,Flonicamid 50 WG @ 80 g per acre and Afidopyropen 50 G/L DC @400ml. In case of moderate to high infestation of whitefly 
+XVIII,Hisar,whitefly,Pyriproxyfen 10 EC,400.0,ml,0,3," whitefly with nymphal population, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not fol"
+XVIII,Hisar,whitefly,Spiromesifen 240 SC,240.0,ml,1,3,"n, spray Pyriproxyfen 10 EC @ 400 ml or Spiromesifen 240 SC @240 ml per acre. Do not follow tank mixing of insecticides."
+XVIII,Banswara,jassid,Flonicamid 50 WG,0.4,g,0,4, @ 1.0 ml/litre of water. Apply a spray of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of wate
+XVIII,Banswara,jassid,Afidopyropen 50 DC,1.5,ml,0,4,ay of Flonicamid 50 WG @0.40 g/ litre or Afidopyropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre
+XVIII,Banswara,jassid,Thiamethoxam 24 WG,0.5,g,0,4,yropen 50 DC @ 1.50 ml/litre of water or Thiamethoxam 24 WG @ 0.5 g/litre of water to control jassids and whitefly while
+XVIII,Banswara,whitefly,Spiromesifen 22.9 SC,1.25,ml,0,4,y Pyriproxyfen 10% EC @2.5 ml/litre or Spiromesifen 22.9 SC @ 1.25 ml/litre of water. While in case of thrips infestatio
+XVIII,Banswara,thrips,Spinetoram 11.7 SC,0.84,ml,0,4,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @2.5 ml/ litre of water."
+XVIII,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,4,es: Buprofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XVIII,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,4,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XVIII,Banswara,thrips,Buprofezin,20.0,ml,0,4,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litres of water when aphid population is above ET"
+XVIII,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,5,"e of thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XVIII,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,6," of thrips infestation above ETL , spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XVIII,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,6,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XVIII,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,6,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XVIII,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,6,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. MADHYA PRADESH Actual Rainfall in last w"
+XVIII,Adilabad,thrips,Fipronil 5%,2.0,ml,0,8,"ommended management practices for thrips. Spray Fipronil 5% @ 2ml/liter water to control thrips, Flonicamid @ 0.3g/liter"
+XVIII,Nandyal,pink_bollworm,Imidacloprid,0.4,ml,0,10,"ater. Once it goes beyond ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. If pink bol"
+XVIII,Nandyal,pink_bollworm,Acetamiprid,0.2,g,0,10,"d ETL, give a spray of Imidacloprid @ 0.4 ml or Acetamiprid @ 0.2g per lit of water. If pink bollworm crosses ETL, spray"
+XVIII,Nandyal,pink_bollworm,Profenophos,500.0,ml,1,10,"t of water. If pink bollworm crosses ETL, spray Profenophos @500 ml/acre using 200 litres of water. Monitor the crop to "
+XVIII,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,10,ray Flonicamid 50 WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XVIII,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,10,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XVIII,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,11,"p. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. The detailed info"
+XX,Faridkot,pink_bollworm,Fenvalerate 20% EC,10.0,ml,0,2,lothrin 5% EC @ 10 mL/10L (500 mL/ha) or Fenvalerate 20% EC @ 10 mL/10L (500 mL/ha) will be helpful in managing pink bol
+XX,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,3,es: Buprofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XX,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,3,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XX,Banswara,thrips,Buprofezin,20.0,ml,0,3,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litres of water when aphid population is above ET"
+XX,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,5," o f thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XX,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,5," of thrips infestat ion above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ litre of water"
+XX,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,5,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XX,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,5,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XX,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,5,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. Apply chemical inputs only after assessi"
+XX,Adilabad,thrips,Fipronil 5%,2.0,ml,0,8,"ommended management practices for thrips. Spray Fipronil 5% @ 2ml/liter water to control thrips, Flonicamid @ 0.3g/liter"
+XX,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,9,ay Flonicamid 50 WG @0.4 g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XX,Dharwad,pink_bollworm,NAA,4.0,ml,0,9,"vae. If square drop is observed, go for foliar spray of NAA @ 4 ml /10 lit of water to avoid natural shedding of squares"
+XX,Chamarajanagar,pink_bollworm,Indoxacarb 15 EC,200.0,ml,1,9,"Emamectin benzoate 5SG @100 gm per acre or Indoxacarb 15 EC @ 200 ml per acre, if the incidence of pink bollworm is abov"
+XX,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,10,"S. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. To contro l S. li"
+XXI,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,3,es: Buprofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XXI,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,3,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XXI,Banswara,thrips,Buprofezin,20.0,ml,0,3,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 litres of water when aphid population is above ET"
+XXI,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,5," o f thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XXI,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,5," of thrips infestat ion above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ lit re of wate"
+XXI,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,5,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XXI,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,5,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XXI,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,5,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. Apply chemical inputs only after assessi"
+XXI,Adilabad,thrips,Fipronil 5%,2.0,ml,0,8,"ommended management practices for thrips. Spray Fipronil 5% @ 2ml/liter water to control thrips, Flonicamid @ 0.3g/liter"
+XXI,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,9,ay Flonicamid 50 WG @0.4g per litr e or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XXI,Dharwad,pink_bollworm,NAA,4.0,ml,0,9,"vae. If square drop is observed, go for foliar spray of NAA @ 4 ml /10 lit of water to avoid natural shedding of squares"
+XXI,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,10,"S. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. To contro l S. li"
+XXII,Banswara,jassid,Diafenthiuron 50 WP,625.0,g,1,3,es: Buprofezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone 
+XXII,Banswara,pink_bollworm,Flonicamid 50 WG,200.0,g,1,3,tre/ha or Diafenthiuron 50 WP @625 g/ha or Flonicamid 50 WG @ 200 g/ha. Install pheromone traps for pink bollworm monito
+XXII,Banswara,thrips,Buprofezin,20.0,ml,0,3,"tres of water. After 60 DAS of crop stage, spray Buprofezin @ 20 ml/10 lit res of water when aphid population is above E"
+XXII,Surat,thrips,Spinetoram 11.7 SC,0.84,ml,0,4," o f thrips infestation above ETL, spray Spinetoram 11.7 SC @0.84 ml/lit or Profenophos 50 EC @ 2.5 ml/ litre of water. "
+XXII,Junagadh,thrips,Spinetoram 11.7 SC,0.84,ml,0,5," of thrips infestat ion above ETL, spray Spinetoram 11.7 SC @0.84 ml/litre or Profenophos 50 EC @ 2.5 ml/ lit re of wate"
+XXII,Junagadh,jassid,Diafenthiuron 50 WP,625.0,g,1,5,es: Buperfezin 25 EC @ 1.25 litre/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt da
+XXII,Junagadh,jassid,Flonicamid 50 WG,200.0,g,1,5,re/ha or Diafenthiuron 50 WP @ 625 g/ha or Flonicamid 50 WG @200 g/ha. Manage parawilt damage by spraying water soluble 
+XXII,Junagadh,thrips,Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL,0.3,ml,0,5,"ll dropping, spray Alpha-Naphthyl Acetic Acid (NAA) 4.5% SL @ 0.3 ml/lit water. Apply chemical inputs only after assessi"
+XXII,Adilabad,thrips,Fipronil 5%,2.0,ml,0,7,"ommended management practices for thrips. Spray Fipronil 5% @ 2ml/liter water to control thrips, Flonicamid @ 0.3g/liter"
+XXII,Warangal,whitefly,Kresoxim Methyl,1.0,ml,0,8,"n. To control, farmers are advised to spray Kresoxim Methyl @ 1ml or Copper -Oxy-Chloride @ 3g + Paushamycin or Plantomy"
+XXII,Warangal,whitefly,Copper-Oxy-Chloride,3.0,g,0,8,ised to spray Kresoxim Methyl @ 1ml or Copper -Oxy-Chloride @ 3g + Paushamycin or Plantomycin @ 0.2g or Streptocycline @
+XXII,Warangal,whitefly,Plantomycin,0.2,g,0,8,l or Copper -Oxy-Chloride @ 3g + Paushamycin or Plantomycin @ 0.2g or Streptocycline @ 0.1g per liter of water. If white
+XXII,Warangal,whitefly,Streptocycline,0.1,g,0,8, @ 3g + Paushamycin or Plantomycin @ 0.2g or Streptocycline @ 0.1g per liter of water. If whitefly incidence goes above 
+XXII,Warangal,whitefly,Fipronil,2.0,ml,0,8,"water. If whitefly incidence goes above ETL, spray Fipronil @ 2 ml or Acetamiprid @ 0.2 g or Spiromesifen @ 1ml per lite"
+XXII,Warangal,whitefly,Acetamiprid,0.2,g,0,8,"idence goes above ETL, spray Fipronil @ 2 ml or Acetamiprid @ 0.2 g or Spiromesifen @ 1ml per liter of water. In case of"
+XXII,Warangal,whitefly,Spiromesifen,1.0,ml,0,8,pray Fipronil @ 2 ml or Acetamiprid @ 0.2 g or Spiromesifen @ 1ml per liter of water. In case of jassids and thrips inci
+XXII,Warangal,thrips,Fipronil,2.0,ml,0,8,"e of jassids and thrips incidence above ETL, spray Fipronil @2 ml or Diafenthiuron @1.25 g or Flonicamid @ 0.3 g or Sulf"
+XXII,Warangal,thrips,Diafenthiuron,1.25,g,0,8," incidence above ETL, spray Fipronil @2 ml or Diafenthiuron @1.25 g or Flonicamid @ 0.3 g or Sulfoxaflor @ 0.75g + Neem "
+XXII,Warangal,thrips,Flonicamid,0.3,g,0,8,spray Fipronil @2 ml or Diafenthiuron @1.25 g or Flonicamid @ 0.3 g or Sulfoxaflor @ 0.75g + Neem Oil 1500 ppm @ 5ml per
+XXII,Warangal,thrips,Sulfoxaflor,0.75,g,0,8, Diafenthiuron @1.25 g or Flonicamid @ 0.3 g or Sulfoxaflor @ 0.75g + Neem Oil 1500 ppm @ 5ml per litre of water for con
+XXII,Warangal,pink_bollworm,Profenophos,2.0,ml,0,8,es for 2-3 consecutive days are observed. Spray Profenophos @ 2 ml + Neem Oil 1500 ppm @ 5ml per liter of water. Take up
+XXII,Dharwad,pink_bollworm,Diafenthiuron 50 WP,1.2,g,0,9,pray Flonicamid 50WG @0.4g per litre or Diafenthiuron 50 WP @ 1.2 g per litre of water to manage sucking pests if crosse
+XXII,Dharwad,pink_bollworm,Thiodicarb 75 WP,1.0,ml,0,9,roy rosette flowers with PBW larvae. Spray Thiodicarb 75 WP @ 1.0 ml or Profenofos 50EC @ 2ml per litre of water in 70-8
+XXII,Srivilliputhur,jassid,Flonicamid 50% WG,150.0,g,1,10,"e. To manage thrips and leafhopper, spray Flonicamid 50% WG @ 150 g/ha or Thiamethoxam 25%WG 100 g/ha. To control S. lit"

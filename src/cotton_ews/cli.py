@@ -321,6 +321,37 @@ def cmd_water(args):
     return result
 
 
+def cmd_spectral(args):
+    """M-7: the district spectral weekly table (NDVI/NDRE/NDMI per composite window)."""
+    from .spectral import spectral_weekly
+
+    district = getattr(args, "district", None) or "warangal"
+    ensure_dirs()
+    result = spectral_weekly(district)
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
+def cmd_spectral_model(args):
+    """M-8: the spectral pest model — does the canopy signature add signal?"""
+    from .spectral_model import build
+
+    ensure_dirs()
+    result = build()
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
+def cmd_pesticide(args):
+    """M-9: the pesticide recommendation table with per-acre doses (from the advisory prose)."""
+    from .pesticide import build
+
+    ensure_dirs()
+    result = build()
+    print(json.dumps(result, indent=2, default=str))
+    return result
+
+
 def cmd_report(args):
     """The validation report: every metric, traceable to an executed run."""
     from .report import build_report
@@ -410,6 +441,19 @@ def main(argv=None):
                                      "forest, the candidate biotic residual)")
     q.add_argument("--district", default="warangal")
     q.set_defaults(func=cmd_water)
+
+    q = sub.add_parser("spectral", help="M-7: the district spectral weekly table "
+                                       "(NDVI/NDRE/NDMI per composite window)")
+    q.add_argument("--district", default="warangal")
+    q.set_defaults(func=cmd_spectral)
+
+    q = sub.add_parser("spectral-model", help="M-8: the spectral pest model "
+                                             "(does the canopy signature add signal?)")
+    q.set_defaults(func=cmd_spectral_model)
+
+    q = sub.add_parser("pesticide", help="M-9: the pesticide recommendation table "
+                                        "with per-acre doses (from the advisory prose)")
+    q.set_defaults(func=cmd_pesticide)
 
     q = sub.add_parser("worldcover", help="the independent ESA WorldCover check")
     q.add_argument("--district", default="warangal")

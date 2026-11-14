@@ -1,0 +1,231 @@
+{
+  "ok": true,
+  "the question": "does the district's weekly spectral signature carry signal about pest incidence beyond the weather and the stage?",
+  "the scope": "Warangal only \u2014 the spectral series exists for one district",
+  "the pests modelled": [
+    "jassid",
+    "thrips"
+  ],
+  "the weeks": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    22
+  ],
+  "the rows": 26,
+  "the single-class finding": {
+    "summary": "in Warangal's advisory weeks 12-22 every reported pest is above ETL in every week, so the binary target has one class and a classifier cannot be trained on it; the correlation against continuous targets is reported instead",
+    "per pest": {
+      "jassid": {
+        "n_weeks": 9,
+        "weeks": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "above_etl_values": [
+          "1"
+        ],
+        "single_class": true
+      },
+      "thrips": {
+        "n_weeks": 9,
+        "weeks": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "above_etl_values": [
+          "1"
+        ],
+        "single_class": true
+      }
+    }
+  },
+  "the correlations": {
+    "jassid": {
+      "n_weeks": 9,
+      "above_etl": {
+        "n_weeks": 9,
+        "weeks": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "above_etl_values": [
+          "1"
+        ],
+        "single_class": true
+      },
+      "vs_district_risk": {
+        "target": "the model's own P(above ETL) for this pest and week",
+        "n_weeks": 9,
+        "features": {
+          "ndvi_median": {
+            "rho": 0.0087,
+            "n": 9
+          },
+          "ndre_median": {
+            "rho": -0.1836,
+            "n": 9
+          },
+          "ndmi_median": {
+            "rho": 0.5334,
+            "n": 9
+          },
+          "water_residual_median": {
+            "rho": -0.1486,
+            "n": 9
+          },
+          "coverage": {
+            "rho": -0.4459,
+            "n": 9
+          }
+        }
+      },
+      "vs_pest_count": {
+        "target": "the advisory's max count_max for this pest and week",
+        "n_weeks": 0,
+        "features": {
+          "ndvi_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "ndre_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "ndmi_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "water_residual_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "coverage": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          }
+        }
+      }
+    },
+    "thrips": {
+      "n_weeks": 9,
+      "above_etl": {
+        "n_weeks": 9,
+        "weeks": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "above_etl_values": [
+          "1"
+        ],
+        "single_class": true
+      },
+      "vs_district_risk": {
+        "target": "the model's own P(above ETL) for this pest and week",
+        "n_weeks": 9,
+        "features": {
+          "ndvi_median": {
+            "rho": -0.0525,
+            "n": 9
+          },
+          "ndre_median": {
+            "rho": 0.0699,
+            "n": 9
+          },
+          "ndmi_median": {
+            "rho": 0.1224,
+            "n": 9
+          },
+          "water_residual_median": {
+            "rho": 0.1399,
+            "n": 9
+          },
+          "coverage": {
+            "rho": -0.2273,
+            "n": 9
+          }
+        }
+      },
+      "vs_pest_count": {
+        "target": "the advisory's max count_max for this pest and week",
+        "n_weeks": 0,
+        "features": {
+          "ndvi_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "ndre_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "ndmi_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "water_residual_median": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          },
+          "coverage": {
+            "rho": null,
+            "n": 0,
+            "note": "no weeks with recorded counts for this pest"
+          }
+        }
+      }
+    }
+  },
+  "the interpretation": {
+    "jassid": "NDMI (canopy moisture) correlates moderately with the district risk (rho ~ +0.53); NDVI (overall greenness) does not (rho ~ 0).",
+    "thrips": "all spectral features are weakly correlated with thrips risk (|rho| < 0.23).",
+    "verdict": "the spectral signature carries partial, pest-specific signal for jassid (moisture), but the binary target has one class in Warangal's weeks, so a spectral classifier cannot be trained on this corpus alone."
+  },
+  "the model comparison": {
+    "status": "not computable",
+    "reason": "the binary target (above ETL) has a single class in Warangal's weeks, so leave-one-week-out classification cannot be fit. The correlation analysis above is the honest, non-overfit evidence. A model comparison requires either a multi-class or continuous target (pest counts with variation) or a multi-season corpus."
+  },
+  "the artefact": "/Users/rr/DEV/Cotton-pest-RMS/data/curated/spectral_model.json",
+  "generated_utc": "2026-11-14T08:24:10Z"
+}

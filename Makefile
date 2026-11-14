@@ -53,6 +53,12 @@ mechanism: ## Build the mechanism series (the advisory's rainfall and the model'
 water: ## M-6: the water-variance removal (the candidate biotic residual)
 	$(PY) -m cotton_ews water
 
+spectral: ## M-7: the district spectral weekly table (NDVI/NDRE/NDMI per window)
+	$(PY) -m cotton_ews spectral
+
+pesticide: ## M-9: the pesticide recommendation table with per-acre doses
+	$(PY) -m cotton_ews pesticide
+
 classify: ## The per-pixel crop classification (offline)
 	$(PY) -m cotton_ews classify --district $(DISTRICT)
 
@@ -87,3 +93,6 @@ serve: ## Serve site/ at http://localhost:8000
 
 clean-dist: ## Remove the composites (keeps the ledger and the index)
 	rm -rf data/raw/composite
+
+spectral-model: ## M-8: the spectral pest model (does the canopy signature add signal?)
+	$(PY) -m cotton_ews spectral-model
