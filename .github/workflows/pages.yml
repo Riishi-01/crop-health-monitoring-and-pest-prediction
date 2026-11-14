@@ -16,6 +16,10 @@ concurrency:
 
 jobs:
   deploy:
+    # The canonical repository is the one Pages serves. A mirror or an archive copy
+    # has no Pages site (a private repo without a paid plan cannot have one), so the
+    # deploy must not run there - it would fail on a 404 that is not a defect.
+    if: github.repository == 'Riishi-01/remote-sensing-crop-health-and-pest-monitoring'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
