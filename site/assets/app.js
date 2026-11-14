@@ -336,7 +336,7 @@
         kpi(d && d.area_km2 ? d.area_km2.toLocaleString("en-IN") + " km²" : "—",
             "the district", "the resolved boundary, from geoBoundaries ADM2") +
         kpi("—", "mapped cropland",
-            "no satellite layer for this district") +
+            "No satellite layer for this district.") +
         kpi("—", "precision / recall vs ESA WorldCover",
             "no field layer, so no independent check") +
         kpi("—", "components published", "no field layer in this build");

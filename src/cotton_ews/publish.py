@@ -601,6 +601,18 @@ def build_bundle() -> dict:
         ],
         "label_audit": read_json(CURATED / "label_audit.json", {}) or {},
         "fusion_report": read_json(CURATED / "fusion_report.json", {}) or {},
+        "spectral_weekly": _read_csv(CURATED / "spectral_weekly.csv"),
+        "spectral_model": read_json(CURATED / "spectral_model.json", {}) or {},
+        "pesticide": [
+            {"issue_id": r.get("issue_id"), "location_raw": r.get("location_raw"),
+             "pest": r.get("pest"), "product": r.get("product"),
+             "dose_value": _num(r.get("dose_value")),
+             "dose_unit": r.get("dose_unit"),
+             "per_acre": 1 if r.get("per_acre") in ("1", 1, True) else 0,
+             "source_page": _num(r.get("source_page")),
+             "span": r.get("span")}
+            for r in _read_csv(CURATED / "pesticide_table.csv")
+        ],
         "mechanism": {
             "the series": mechanism.get("the series", []),
             "the directions": mechanism.get("the directions", []),
@@ -658,6 +670,9 @@ def publish() -> dict:
         "bundle_js": {"path": str(BUNDLE_JS), "bytes": BUNDLE_JS.stat().st_size,
                       "field_features": len(bundle["field_features"]),
                       "field_ranking": len(bundle["field_ranking"]),
+                      "spectral_weekly": len(bundle["spectral_weekly"]),
+                      "spectral_model": 1 if bundle["spectral_model"] else 0,
+                      "pesticide": len(bundle["pesticide"]),
                       "window_quality": len(bundle["window_quality"])},
         "budget": {"geo_js_mb": round(GEO_JS.stat().st_size / 1e6, 2),
                    "bundle_js_mb": round(BUNDLE_JS.stat().st_size / 1e6, 2),
