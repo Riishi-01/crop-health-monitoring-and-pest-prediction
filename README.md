@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Live site** | *(deployed on the first push to `main` — GitHub Pages)* |
+| **Live site** | [riishi-01.github.io/remote-sensing-crop-health-and-pest-monitoring](https://riishi-01.github.io/remote-sensing-crop-health-and-pest-monitoring/) |
 | **Stack** | Python pipeline + a static, offline-capable dashboard on GitHub Pages |
 | **Data** | 100 % open and public — no API key, no account, no credentials anywhere, including CI |
 | **Cost** | $0 |
