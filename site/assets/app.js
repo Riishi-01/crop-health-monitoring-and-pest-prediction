@@ -65,7 +65,7 @@
     pest: "jassid",
     week: 19,
     q: "",
-    facets: { minarea: false, blocks: false, crops: false },
+    facets: { minarea: false, blocks: false, crops: false, cotton: true },
     sort: "area_ha",
     dir: "desc",
     selected: null,
@@ -505,7 +505,7 @@
         var action = btn.dataset.action;
         if (action === "reset") {
           state.q = "";
-          state.facets = { minarea: false, blocks: false, crops: false };
+          state.facets = { minarea: false, blocks: false, crops: false, cotton: true };
           state.sort = "area_ha";
           state.dir = "desc";
           state.selected = null;

@@ -32,6 +32,7 @@
       if (state.facets.minarea && !(f.area_ha >= 0.5)) return false;
       if (state.facets.blocks && f.area_class !== "block") return false;
       if (state.facets.crops && !f.crop_class) return false;
+      if (state.facets.cotton && f.crop_class !== 1) return false;
       return true;
     });
     var dir = state.dir === "asc" ? 1 : -1;
@@ -78,7 +79,7 @@
 
     if (!rows.length) {
       host.innerHTML = '<p class="detail__empty" style="padding:24px">' +
-        (state.q || state.facets.minarea || state.facets.blocks || state.facets.crops
+        (state.q || state.facets.minarea || state.facets.blocks || state.facets.crops || state.facets.cotton
           ? "No field matches this filter. Clear the search or the facet chips."
           : "No fields are published for " + state.district + " in this build.") + "</p>";
       if (note) note.textContent = "";

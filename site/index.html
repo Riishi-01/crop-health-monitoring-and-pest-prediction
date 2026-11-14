@@ -55,14 +55,14 @@
   <section class="view" data-view="fields" id="sec-fields">
     <div class="kpis" id="kpis"></div>
     <div class="grid">
-      <section class="panel panel--map" aria-labelledby="map-h">
+      <section class="panel panel--map panel--full" aria-labelledby="map-h">
         <div class="panel__head">
           <h2 class="panel__title" id="map-h">The field layer</h2>
           <div class="panel__tools">
             <select id="f-layer" class="field__control field__control--inline" aria-label="Map layer"></select>
             <button type="button" class="button button--icon" data-action="zoom-in" aria-label="Zoom in">+</button>
             <button type="button" class="button button--icon" data-action="zoom-out" aria-label="Zoom out">−</button>
-            <button type="button" class="button" data-action="fit">Fit</button>
+            <button type="button" class="button" data-action="fit">Reset</button>
             <button type="button" class="button" data-action="print">Print</button>
             <button type="button" class="button" data-action="basemap" aria-pressed="false"
                     title="An optional online basemap. The map is complete without it, and
@@ -74,12 +74,9 @@
         <p class="panel__note" id="map-desc"></p>
         <p class="panel__note panel__note--attribution" id="map-attribution" hidden></p>
         <div class="legend" id="legend"></div>
+        <div id="detail"></div>
       </section>
 
-      <aside class="panel panel--detail" aria-labelledby="detail-h">
-        <h2 class="panel__title" id="detail-h">The selected field</h2>
-        <div id="detail"></div>
-      </aside>
     </div>
 
     <section class="panel panel--table" aria-labelledby="spectral-h">
@@ -97,6 +94,7 @@
           <button type="button" class="chip" data-facet="minarea" aria-pressed="false">≥ 0.5 ha</button>
           <button type="button" class="chip" data-facet="blocks" aria-pressed="false">blocks only</button>
           <button type="button" class="chip" data-facet="crops" aria-pressed="false">cropland only</button>
+          <button type="button" class="chip" data-facet="cotton" aria-pressed="true">cotton only</button>
           <button type="button" class="button" data-action="csv">CSV</button>
         </div>
       </div>
