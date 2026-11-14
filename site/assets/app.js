@@ -448,7 +448,7 @@
     if (!window._initialRender || prevView !== state.view) {
       window._initialRender = true;
       var sec = document.getElementById("sec-" + state.view);
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (sec && typeof sec.scrollIntoView === "function") sec.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     writeHash();
   }

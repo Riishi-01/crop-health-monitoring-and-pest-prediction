@@ -661,3 +661,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.mechanism__legend { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--type-xs); color: var(--color-ink-muted); }
+.mechanism__legend-item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.mechanism__swatch { display: inline-block; width: 14px; height: 3px; }

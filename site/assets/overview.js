@@ -54,78 +54,80 @@
     for (var i = 0; i < coords.length; i++) walk(coords[i], visit);
   }
 
-  /* ------------------------------------------------------------------ the warangal risk panel (Warangal only) */
-  function warangalRisk(host) {
-    var risk = App.risk("warangal", App.state.pest, App.state.week);
-    var t = risk && risk.risk !== null ? Math.max(0, Math.min(1, risk.risk)) : 0;
-    var color = seqColor(t);
-    host.innerHTML = "";
-    var wrap = document.createElement("div");
-    wrap.className = "warangal-risk";
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 200 200");
-    svg.setAttribute("class", "warangal-risk__svg");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    // Warangal outline from the district geometry (first district)
-    var d = null;
-    (App.districts || []).forEach(function (x) { if (x.slug === "warangal") d = x; });
-    if (d && d.geometry && d.geometry.coordinates) {
-      var ring = [];
-      function walk(c) { if (typeof c[0] === "number") { ring.push(c); } else { c.forEach(walk); } }
-      walk(d.geometry.coordinates);
-      if (ring.length) {
-        var xs = ring.map(function (p) { return p[0]; });
-        var ys = ring.map(function (p) { return p[1]; });
-        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
-        var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-        var pad = Math.max(x1-x0, y1-y0) * 0.05;
-        var s = 180 / Math.max(x1-x0+2*pad, y1-y0+2*pad);
-        var mx = (200 - (x1-x0+2*pad)*s)/2, my = (200 - (y1-y0+2*pad)*s)/2;
-        var pathD = ring.map(function (p, i) {
-          return (i ? "L" : "M") + ((p[0]-x0+pad)*s+mx).toFixed(1) + "," + ((y1+pad-p[1])*s+my).toFixed(1);
-        }).join(" ") + " Z";
-        path.setAttribute("d", pathD);
-      }
-    }
-    path.setAttribute("fill", risk ? color : "var(--color-map-bg)");
-    path.setAttribute("stroke", "var(--color-ink)");
-    path.setAttribute("stroke-width", "1.5");
-    svg.appendChild(path);
-    var val = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    val.setAttribute("x", "100"); val.setAttribute("y", "100");
-    val.setAttribute("text-anchor", "middle"); val.setAttribute("dominant-baseline", "middle");
-    val.setAttribute("font-family", "var(--font-mono)"); val.setAttribute("font-size", "18");
-    val.setAttribute("font-weight", "600");
-    val.textContent = risk ? num(risk.risk, 3) : "—";
-    svg.appendChild(val);
-    wrap.appendChild(svg);
+  /* ------------------------------------------------------------------ the why panel */
+  function whyPanel(pest, week) {
+    var panel = document.createElement("section");
+    panel.className = "panel panel--detail overview__why";
+    panel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Why " +
+      esc(pest.replace(/_/g, " ")) + " is " + (function () {
+        var r = App.risk("warangal", pest, week);
+        return r ? num(r.risk, 3) : "—";
+      })() + "?</h2></div>";
 
-    var legend = document.createElement("div");
-    legend.className = "legend";
-    var ramp = document.createElement("div");
-    ramp.className = "legend__ramp";
-    for (var i = 0; i <= 7; i++) {
-      var step = document.createElement("span");
-      step.className = "legend__step";
-      step.style.background = seqColor(i / 7);
-      ramp.appendChild(step);
+    var risk = App.risk("warangal", pest, week);
+    var weather = (DATA.weather_weekly || []).filter(function (w) {
+      return (w.week === week || Number(w.week) === Number(week));
+    })[0];
+
+    // composite window for this week
+    var uw = (DATA.fusion_report || {})["the advisory week -> the composite window"] || {};
+    // map week number -> roman issue
+    var weekToIssue = {};
+    (DATA.mechanism && DATA.mechanism["the series"] || []).forEach(function (loc) {
+      if (loc.district !== "warangal") return;
+      (loc.weeks || []).forEach(function (w) { weekToIssue[w.week] = w.issue; });
+    });
+    var issue = weekToIssue[week];
+    var windowIdx = issue ? uw[issue] : null;
+    var spectral = (DATA.spectral_weekly || []).filter(function (s) {
+      return Number(s.window_index) === Number(windowIdx);
+    })[0];
+
+    // stage/das from mechanism
+    var mechWeek = null;
+    (DATA.mechanism && DATA.mechanism["the series"] || []).forEach(function (loc) {
+      if (loc.district !== "warangal") return;
+      (loc.weeks || []).forEach(function (w) {
+        if (w.week === week || Number(w.week) === Number(week)) mechWeek = w;
+      });
+    });
+
+    var dl = document.createElement("dl");
+    var rows = [];
+    if (weather) {
+      rows.push(["Avg temperature (7d)", num(weather.tmean_c, 1) + " °C (max " + num(weather.tmax_c, 1) + ")"]);
+      rows.push(["Relative humidity (7d)", num(weather.rh_pct, 0) + " %"]);
+      rows.push(["Rainfall (7d)", num(weather.rainfall_mm, 1) + " mm"]);
     }
-    var scale = document.createElement("div");
-    scale.className = "legend__scale";
-    scale.innerHTML = "<span>0</span><span>predicted growth ⓘ</span><span>1</span>";
-    legend.appendChild(ramp);
-    legend.appendChild(scale);
-    wrap.appendChild(legend);
+    if (spectral) {
+      rows.push(["NDVI (composite)", num(parseFloat(spectral.ndvi_median), 3)]);
+      rows.push(["NDRE (red-edge)", num(parseFloat(spectral.ndre_median), 3)]);
+      rows.push(["NDMI (moisture)", num(parseFloat(spectral.ndmi_median), 3)]);
+    }
+    if (mechWeek) {
+      var pest = (mechWeek.pests || {})[pest] || {};
+      rows.push(["Growth stage", pest.stage || "—"]);
+      rows.push(["DAS", pest.das || "—"]);
+    }
+    rows.push(["Model output", (risk ? num(risk.risk, 3) : "—") + " (" + (risk && risk.observed === "1" ? "above" : "below") + " ETL)"]);
+
+    rows.forEach(function (r) {
+      var dt = document.createElement("dt");
+      dt.textContent = r[0];
+      var dd = document.createElement("dd");
+      dd.textContent = r[1];
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    });
+    panel.appendChild(dl);
 
     var note = document.createElement("p");
     note.className = "panel__note";
-    note.textContent = (risk && risk.observed === "1" ? "Above ETL this week" : "Below ETL this week") +
-      " · probability " + (risk ? num(risk.risk, 3) : "—");
-    wrap.appendChild(note);
+    note.textContent = "Inputs the model read. NDVI/NDRE/NDMI are district medians of the composite window.";
+    panel.appendChild(note);
 
-    host.appendChild(wrap);
+    return panel;
   }
-
   /* ------------------------------------------------------------------ the choropleth (legacy, unused) */
   function choropleth(host) {
     var districts = App.districts;
@@ -220,48 +222,6 @@
     legend.appendChild(ramp);
     legend.appendChild(scale);
     host.appendChild(legend);
-  }
-
-  /* ------------------------------------------------------------------ the validation strip */
-  function validationStrip(host) {
-    var metrics = DATA.model_metrics || {};
-    var results = metrics.results || {};
-    var pests = App.pests.length ? App.pests : Object.keys(results);
-    var html = "";
-    pests.forEach(function (pest) {
-      var res = results[pest];
-      if (!res || res.error) {
-        html += "<div class=\"strip__row\"><span class=\"strip__name\">" +
-          esc(pest.replace(/_/g, " ")) + "</span><span class=\"strip__value\">—</span>" +
-          "<span class=\"strip__note\">not modelled</span></div>";
-        return;
-      }
-      var schemes = res.results || {};
-      var model = (schemes.hist_gradient_boosting || {}).leave_one_location_out;
-      var logistic = (schemes.logistic_regression || {}).leave_one_location_out;
-      var base = (schemes.baseline_prevalence || {}).leave_one_location_out;
-      if (!model && !logistic) return;
-      /* the better of the two models, as the metric object (not as a number) */
-      var best = model && logistic
-        ? ((model.pr_auc || 0) >= (logistic.pr_auc || 0) ? model : logistic)
-        : (model || logistic);
-      var beats = base && best ? (best.pr_auc > base.pr_auc) : null;
-      html += "<div class=\"strip__row\"><span class=\"strip__name\">" +
-        esc(pest.replace(/_/g, " ")) + "</span>" +
-        "<span class=\"strip__value\">" + num(best.pr_auc, 3) + "</span>" +
-        "<span class=\"strip__note\">against " + num(base ? base.pr_auc : null, 3) +
-        " — " + (beats === null ? "no baseline" : (beats ? "beats the baseline" :
-          "<b>does not beat the baseline</b>")) + "</span></div>" +
-        "<div class=\"strip__meta\">leave-one-location-out · " + num(best.folds) +
-        " folds · " + num(best.fold_mean, 2) + " ± " + num(best.fold_std, 2) + "</div>";
-    });
-    if (!html) {
-      host.innerHTML = '<p class="detail__empty">No model metrics in this build.</p>';
-      return;
-    }
-    host.innerHTML = "<div class=\"strip\">" + html + "</div>" +
-      "<p class=\"panel__note\">The scheme and the fold spread are printed on every " +
-      "row, and the full table is on the <a href=\"#/validation\">Validation</a> page.</p>";
   }
 
   /* ------------------------------------------------------------------ the season timeline */
@@ -508,21 +468,14 @@
     grid.className = "grid overview__grid";
     host.appendChild(grid);
 
-    var mapPanel = document.createElement("section");
-    mapPanel.className = "panel panel--map overview__map";
-    mapPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Where the risk is</h2></div>";
-    grid.appendChild(mapPanel);
-    var mapHost = document.createElement("div");
-    mapPanel.appendChild(mapHost);
-    warangalRisk(mapHost);
-
     var stripPanel = document.createElement("section");
     stripPanel.className = "panel panel--detail overview__strip";
-    stripPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Can the model be trusted?</h2></div>";
+    stripPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Why " +
+      App.state.pest.replace(/_/g, " ") + " is " + (risk ? num(risk.risk, 3) : "—") + "?</h2></div>";
     grid.appendChild(stripPanel);
     var stripHost = document.createElement("div");
     stripPanel.appendChild(stripHost);
-    validationStrip(stripHost);
+    stripHost.appendChild(whyPanel(App.state.pest, App.state.week));
 
     var timePanel = document.createElement("section");
     timePanel.className = "panel panel--table";

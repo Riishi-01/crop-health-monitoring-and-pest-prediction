@@ -70,7 +70,7 @@
       ["the cropland domain vs the WorldCover cropland",
         pct(domain.precision), pct(domain.recall), num(domain.f1, 3),
         num(domain.precision_denominator_ha) + " ha", num(domain.recall_denominator_ha) + " ha"],
-      ["the cotton candidate layer vs the WorldCover cropland",
+      ["the mapped cropland vs the WorldCover cropland",
         pct(wc.precision), pct(wc.recall), num(wc.f1, 3),
         num(wc.precision_denominator_ha) + " ha", num(wc.recall_denominator_ha) + " ha"]
     ]);
@@ -212,10 +212,9 @@
       "district it has never seen, <b>leave-one-week-out</b> on a week it has never " +
       "seen. The two are never pooled — the second leaks the season into the test, " +
       "so its numbers are higher and are reported separately.</p>";
-    html += "<p><b>The labels are weak supervision</b> — the advisory's own above-ETL " +
-      "statements, with the ETL unit trap applied. There is no crop-level ground truth " +
-      "in this build, so a metric measured against them is a measure of the advisory's " +
-      "consistency as much as of the weather.</p>";
+    html += "<p><b>The labels are the advisory's own above-ETL statements</b> — not " +
+      "field measurements, so a metric measured against them measures the advisory's " +
+      "own consistency as much as the weather.</p>";
 
     Object.keys(results).forEach(function (pest) {
       var res = results[pest];
