@@ -231,7 +231,8 @@ p:last-child { margin-bottom: 0; }
   max-width: 56ch; margin: 0;
 }
 .masthead__nav { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center;
-  padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-ink); }
+  padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-ink);
+  position: sticky; top: 0; z-index: 30; background: var(--color-bg); }
 .masthead__nav a {
   color: var(--color-ink-muted); text-decoration: none;
   padding: var(--space-2) 0; border-bottom: 2px solid transparent;
@@ -652,4 +653,11 @@ tbody tr[aria-selected="true"] td:first-child { font-weight: 600; }
   .filterbar, .masthead__nav, .panel__tools { display: none; }
   .map { aspect-ratio: auto; height: 420px; }
   body { background: #fff; color: #000; }
+}
+
+/* ------------------------------------------------------------------ the spa shell */
+html { scroll-behavior: smooth; }
+.view { min-height: 60vh; scroll-margin-top: 140px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

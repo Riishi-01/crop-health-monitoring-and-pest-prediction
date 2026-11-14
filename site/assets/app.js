@@ -396,20 +396,15 @@
   /* ------------------------------------------------------------------ the router */
   function renderView() {
     try {
-      if (state.view === "fields") {
-        renderKpis();
-        if (App.map) App.map.render();
-        if (App.spectral) App.spectral.render();
-        if (App.table) App.table.render();
-        if (App.detail) App.detail.render();
-      } else if (state.view === "overview") {
-        renderKpis();
-        if (App.overview) App.overview.render();
-      } else if (state.view === "mechanism") {
-        if (App.mechanism) App.mechanism.render();
-      } else if (App.notes) {
-        App.notes.render(state.view);
-      }
+      // SPA mode: render every section, not just the active one.
+      renderKpis();
+      if (App.overview) App.overview.render();
+      if (App.map) App.map.render();
+      if (App.spectral) App.spectral.render();
+      if (App.table) App.table.render();
+      if (App.detail) App.detail.render();
+      if (App.mechanism) App.mechanism.render();
+      if (App.notes) { App.notes.render("validation"); App.notes.render("provenance"); App.notes.render("limits"); }
     } catch (err) {
       /* A view that throws must not take the page with it (AM-016): the error is
        * shown in place, and the chrome keeps working. */
@@ -431,33 +426,54 @@
   }
 
   function render() {
+    var prevView = state.view;
     renderFilters();
     renderBasemapControl();
     renderStatus();
     document.querySelectorAll("[data-view]").forEach(function (section) {
-      section.hidden = section.dataset.view !== state.view;
+      section.hidden = false;
     });
     // force reflow so Leaflet sees the container's height
     void document.body.offsetHeight;
     renderView();
     document.querySelectorAll("[data-view]").forEach(function (section) {
-      if (!section.hidden) {
-        section.classList.remove("motion-enter");
-        void section.offsetWidth;
-        section.classList.add("motion-enter");
-      } else {
-        section.classList.remove("motion-enter");
-      }
+      section.classList.remove("motion-enter");
+      void section.offsetWidth;
+      section.classList.add("motion-enter");
     });
     document.querySelectorAll("[data-route]").forEach(function (a) {
       if (a.dataset.route === state.view) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    if (!window._initialRender || prevView !== state.view) {
+      window._initialRender = true;
+      var sec = document.getElementById("sec-" + state.view);
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    writeHash();
   }
 
   /* ------------------------------------------------------------------ the wiring */
   function wire() {
     window.addEventListener("hashchange", function () { parseHash(); render(); });
+
+    /* scroll-spy: highlight the nav item of the section most in view */
+    if (window.IntersectionObserver) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            var view = e.target.dataset.view;
+            document.querySelectorAll("[data-route]").forEach(function (a) {
+              if (a.dataset.route === view) a.setAttribute("aria-current", "page");
+              else a.removeAttribute("aria-current");
+            });
+            state.view = view;
+            writeHash();
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+      document.querySelectorAll("[data-view]").forEach(function (s) { spy.observe(s); });
+    }
 
     document.getElementById("f-pest").addEventListener("change", function (e) {
       App.set({ pest: e.target.value });
