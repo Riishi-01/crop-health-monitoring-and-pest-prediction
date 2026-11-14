@@ -108,6 +108,8 @@ def test_the_grid_is_rebuilt_from_the_positions_not_the_flat_text() -> None:
     This is the property the whole parser rests on, so it is asserted directly: the flat
     extraction of the Punjab table is ambiguous, and the positioned one is not.
     """
+    if not XIX.exists():
+        pytest.skip(f"the advisory is not on disk: {XIX}")
     import pypdf
 
     reader = pypdf.PdfReader(str(XIX))

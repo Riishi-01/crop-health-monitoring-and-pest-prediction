@@ -1,9 +1,9 @@
 /* A DOM-free harness for the overview and the mechanism views.
  *
  * The page is plain scripts with no build step, so the modules are loaded in node with a
- * stubbed `window`/`document`. It checks that both views render, that the choropleth
- * carries one path per district, and that the mechanism chart carries the rainfall
- * bars and the above-ETL markers.
+ * stubbed `window`/`document`. It checks that both views render: the overview's Warangal
+ * risk shape and pesticide panel, and the mechanism chart's weekly grid, its one line per
+ * pest and its legend.
  */
 const fs = require("fs");
 const path = require("path");
@@ -19,7 +19,50 @@ const readPayload = function (name) {
 const GEO = readPayload("geo.js");
 const DATA = readPayload("bundle.js");
 
-/* A minimal element: enough for the SVG the views build. */
+/* A minimal element: enough for the SVG the views build.
+ *
+ * The views also build small fragments as strings (`innerHTML`) and then reach into them
+ * with `querySelector` - the pesticide panel's acre input and its per-row totals. So the
+ * stub keeps the markup it is given, as a flat list of child elements, and answers the
+ * two selectors the views use (`.class` and `tag.class`).
+ */
+function parseFragment(html) {
+  const out = [];
+  const tagRe = /<([a-zA-Z][\w-]*)([^>]*)>/g;
+  let tag;
+  while ((tag = tagRe.exec(html))) {
+    const node = makeElement(tag[1]);
+    const attrRe = /([\w-]+)\s*=\s*"([^"]*)"/g;
+    let attr;
+    while ((attr = attrRe.exec(tag[2] || ""))) {
+      if (attr[1] === "class") node.className = attr[2];
+      else if (attr[1].indexOf("data-") === 0) node.dataset[attr[1].slice(5)] = attr[2];
+      else if (attr[1] === "value") node.value = attr[2];
+      else node.setAttribute(attr[1], attr[2]);
+    }
+    out.push(node);
+  }
+  return out;
+}
+
+function matchesSelector(node, selector) {
+  const parts = selector.split(".");
+  const tag = parts[0];
+  const classes = parts.slice(1).filter(Boolean);
+  if (tag && node.tagName !== tag) return false;
+  const own = String(node.className || "").split(/\s+/).filter(Boolean);
+  return classes.every(function (c) { return own.indexOf(c) >= 0; });
+}
+
+function descendants(node) {
+  const out = [];
+  const visit = function (n) {
+    (n.children || []).forEach(function (c) { out.push(c); visit(c); });
+  };
+  visit(node);
+  return out;
+}
+
 function makeElement(name) {
   const node = {
     tagName: name,
@@ -27,18 +70,26 @@ function makeElement(name) {
     children: [],
     style: {},
     dataset: {},
-    innerHTML: "",
     textContent: "",
     className: "",
     hidden: false,
+    value: "",
     setAttribute: function (k, v) { this.attributes[k] = v; },
     getAttribute: function (k) { return this.attributes[k]; },
     appendChild: function (child) { this.children.push(child); return child; },
     addEventListener: function () {},
-    querySelector: function () { return null; },
-    querySelectorAll: function () { return []; },
+    querySelector: function (sel) {
+      return descendants(this).filter(function (c) { return matchesSelector(c, sel); })[0] || null;
+    },
+    querySelectorAll: function (sel) {
+      return descendants(this).filter(function (c) { return matchesSelector(c, sel); });
+    },
     focus: function () {}
   };
+  Object.defineProperty(node, "innerHTML", {
+    get: function () { return this._innerHTML || ""; },
+    set: function (html) { this._innerHTML = html; this.children = parseFragment(html); }
+  });
   Object.defineProperty(node, "firstChild", { get: function () { return this.children[0]; } });
   return node;
 }
@@ -119,36 +170,41 @@ try {
   problems.push("the mechanism threw: " + err.message + "\n" + err.stack);
 }
 
-/* The overview: the choropleth must carry one path per district. */
+/* The overview: the Warangal risk shape, its panel, and the pesticide panel. */
 const overview = hosts["overview"];
 const walk = function (node, visit) {
   visit(node);
   (node.children || []).forEach(function (c) { walk(c, visit); });
 };
-let paths = 0, labels = 0;
+const classOf = function (node) {
+  return String((node.attributes && node.attributes.class) || node.className || "");
+};
+let riskPaths = 0, riskPanels = 0, pesticidePanels = 0;
 walk(overview, function (node) {
-  if (node.tagName === "path") paths++;
-  if (node.tagName === "text") labels++;
+  const cls = classOf(node);
+  if (cls.indexOf("warangal-risk") >= 0 && node.tagName === "svg") riskPaths++;
+  if (cls.indexOf("overview__risk") >= 0) riskPanels++;
+  if (cls.indexOf("pesticide-panel") >= 0) pesticidePanels++;
 });
-if (!paths) problems.push("the choropleth drew no district");
-if (paths < (sandbox.window.App.districts || []).length) {
-  problems.push("the choropleth drew " + paths + " districts of " +
-    sandbox.window.App.districts.length);
-}
-if (!labels) problems.push("the choropleth drew no labels");
+if (!riskPaths) problems.push("the overview drew no Warangal risk shape");
+if (!riskPanels) problems.push("the overview drew no risk panel");
+if (!pesticidePanels) problems.push("the overview drew no pesticide panel");
 
-/* The mechanism: the bars and the markers. */
+/* The mechanism: the weekly grid, the pest lines and the legend. */
 const mechanism = hosts["mechanism"];
-let bars = 0, markers = 0, notes = 0;
+let grid = 0, ticks = 0, pestLines = 0, legendItems = 0;
 walk(mechanism, function (node) {
-  const cls = node.attributes && node.attributes.class ? node.attributes.class : "";
-  if (cls.indexOf("chart__bar") >= 0) bars++;
-  if (cls.indexOf("chart__marker") >= 0) markers++;
-  if (cls.indexOf("chart__note") >= 0) notes++;
+  const cls = classOf(node);
+  const attrs = node.attributes || {};
+  if (cls.indexOf("chart__grid") >= 0) grid++;
+  if (cls.indexOf("chart__tick") >= 0) ticks++;
+  if (attrs["data-pest"]) pestLines++;
+  if (cls.indexOf("mechanism__legend-item") >= 0) legendItems++;
 });
-if (!bars) problems.push("the mechanism chart drew no rainfall bars");
-if (!markers) problems.push("the mechanism chart drew no above-ETL markers");
-if (!notes) problems.push("the mechanism chart drew no direction annotations");
+if (!grid) problems.push("the mechanism chart drew no weekly grid");
+if (!ticks) problems.push("the mechanism chart drew no axis ticks");
+if (!pestLines) problems.push("the mechanism chart drew no pest lines");
+if (!legendItems) problems.push("the mechanism chart drew no legend");
 
 if (problems.length) {
   console.error(JSON.stringify({ ok: false, problems: problems }, null, 2));
@@ -156,9 +212,11 @@ if (problems.length) {
 }
 console.log(JSON.stringify({
   ok: true,
-  the_districts_drawn: paths,
-  the_labels_drawn: labels,
-  the_rainfall_bars: bars,
-  the_above_etl_markers: markers,
-  the_annotations: notes
+  the_risk_shapes: riskPaths,
+  the_risk_panels: riskPanels,
+  the_pesticide_panels: pesticidePanels,
+  the_grid_lines: grid,
+  the_axis_ticks: ticks,
+  the_pest_lines: pestLines,
+  the_legend_items: legendItems
 }, null, 2));

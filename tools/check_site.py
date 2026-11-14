@@ -60,6 +60,12 @@ def fail(problems: list[str], message: str) -> None:
 #: payload, not in the site's own source, so nothing is requested until then.
 ALLOWED_REMOTE = ("tile.openstreetmap.org",)
 
+#: The vendored third-party library is not the site's own source: it ships in the
+#: repository so that the page never fetches it, and its minified body carries the
+#: upstream attribution string (``href="https://leafletjs.com"``). Scanning it would
+#: report that string as a CDN reference when nothing is ever requested from it.
+VENDORED = (SITE / "assets" / "leaflet",)
+
 
 def check_no_cdn(problems: list[str]) -> None:
     """No remote reference in the site's **source**.
@@ -71,6 +77,8 @@ def check_no_cdn(problems: list[str]) -> None:
     sources = [SITE / "index.html"] + sorted((SITE / "assets").rglob("*"))
     for path in sources:
         if path.is_dir() or path.suffix not in (".html", ".css", ".js"):
+            continue
+        if any(v in path.parents or path == v for v in VENDORED):
             continue
         text = path.read_text(errors="replace")
         for m in re.finditer(r"""(?:src|href)\s*=\s*["'](https?://[^"']+)""", text):

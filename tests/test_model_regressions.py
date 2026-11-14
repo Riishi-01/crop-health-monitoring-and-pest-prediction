@@ -299,6 +299,12 @@ def test_the_label_panel_resolves_its_districts_through_the_crosswalk() -> None:
     panel = CURATED / "label_panel.csv"
     if not panel.exists():
         pytest.skip("the label panel has not been built")
+    from cotton_ews.kapas import read_kapas_csv
+
+    if not read_kapas_csv():
+        # the crosswalk is the project's own map **plus** the Kapas Kanti list, which is
+        # the advisory's vocabulary; without it the panel's districts cannot be checked
+        pytest.skip("the Kapas Kanti table has not been built")
     with open(panel, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     unmapped = [r for r in rows if not r["district_slug"]]
@@ -340,6 +346,8 @@ def test_the_target_date_is_the_advisory_s_own_end_date() -> None:
     """
     from cotton_ews.labels import advisory_weeks
 
+    if not (RAW / "advisory_manifest.csv").exists():
+        pytest.skip("the advisory manifest has not been built")
     weeks = advisory_weeks()
     assert weeks, "the manifest carries no advisory weeks"
     issue, end = sorted(weeks.items(), key=lambda kv: kv[1])[-1]
@@ -384,6 +392,8 @@ def test_the_window_is_the_last_one_complete_before_the_advisory() -> None:
     assert fusion.window_before(date(2026, 6, 1)) == 0
     # and the cutoff is the manifest's week start, not its end
     ranges = fusion.advisory_week_ranges()
+    if not ranges:
+        pytest.skip("the advisory manifest has not been built")
     issue = sorted(ranges.items(), key=lambda kv: kv[1][0])[-1][0]
     start, end = ranges[issue]
     assert fusion.window_before(start) < fusion.window_before(end)
