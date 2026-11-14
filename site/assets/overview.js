@@ -54,6 +54,62 @@
     for (var i = 0; i < coords.length; i++) walk(coords[i], visit);
   }
 
+  /* ------------------------------------------------------------------ the warangal risk panel (Warangal only) */
+  function warangalRisk(host) {
+    var risk = App.risk("warangal", App.state.pest, App.state.week);
+    var t = risk && risk.risk !== null ? Math.max(0, Math.min(1, risk.risk)) : 0;
+    var color = seqColor(t);
+    host.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "warangal-risk";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 200 200");
+    svg.setAttribute("class", "warangal-risk__svg");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    var d = null;
+    (App.districts || []).forEach(function (x) { if (x.slug === "warangal") d = x; });
+    if (d && d.geometry && d.geometry.coordinates) {
+      var ring = [];
+      function walk(c) { if (typeof c[0] === "number") { ring.push(c); } else { c.forEach(walk); } }
+      walk(d.geometry.coordinates);
+      if (ring.length) {
+        var xs = ring.map(function (p) { return p[0]; });
+        var ys = ring.map(function (p) { return p[1]; });
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+        var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+        var pad = Math.max(x1 - x0, y1 - y0) * 0.05;
+        var sc = 180 / Math.max(x1 - x0 + 2 * pad, y1 - y0 + 2 * pad);
+        var mx = (200 - (x1 - x0 + 2 * pad) * sc) / 2;
+        var my = (200 - (y1 - y0 + 2 * pad) * sc) / 2;
+        var pathD = ring.map(function (p, i) {
+          return (i ? "L" : "M") + ((p[0] - x0 + pad) * sc + mx).toFixed(1) + "," +
+            ((y1 + pad - p[1]) * sc + my).toFixed(1);
+        }).join(" ") + " Z";
+        path.setAttribute("d", pathD);
+      }
+    }
+    path.setAttribute("fill", risk ? color : "var(--color-map-bg)");
+    path.setAttribute("stroke", "var(--color-ink)");
+    path.setAttribute("stroke-width", "1.5");
+    svg.appendChild(path);
+    var val = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    val.setAttribute("x", "100"); val.setAttribute("y", "100");
+    val.setAttribute("text-anchor", "middle"); val.setAttribute("dominant-baseline", "middle");
+    val.setAttribute("font-family", "var(--font-mono)"); val.setAttribute("font-size", "20");
+    val.setAttribute("font-weight", "600");
+    val.textContent = risk ? num(risk.risk, 3) : "—";
+    svg.appendChild(val);
+    wrap.appendChild(svg);
+
+    var note = document.createElement("p");
+    note.className = "panel__note";
+    note.textContent = (risk && risk.observed === "1" ? "Above ETL this week" : "Below ETL this week") +
+      " · " + App.state.pest.replace(/_/g, " ") + " · probability " + (risk ? num(risk.risk, 3) : "—");
+    wrap.appendChild(note);
+
+    host.appendChild(wrap);
+  }
+
   /* ------------------------------------------------------------------ the why panel */
   function whyPanel(pest, week) {
     var panel = document.createElement("section");
@@ -467,6 +523,14 @@
     var grid = document.createElement("div");
     grid.className = "grid overview__grid";
     host.appendChild(grid);
+
+    var riskPanel = document.createElement("section");
+    riskPanel.className = "panel panel--detail overview__risk";
+    riskPanel.innerHTML = "<div class=\"panel__head\"><h2 class=\"panel__title\">Warangal risk</h2></div>";
+    grid.appendChild(riskPanel);
+    var riskHost = document.createElement("div");
+    riskPanel.appendChild(riskHost);
+    warangalRisk(riskHost);
 
     var stripPanel = document.createElement("section");
     stripPanel.className = "panel panel--detail overview__strip";
